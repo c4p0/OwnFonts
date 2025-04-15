@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Importar SVGs a Capas</name>
+  <id>org.inkscape.import_svg_to_layers</id>
+  <effect>
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Examples"/>
+    </effects-menu>
+  </effect>
+  <script>
+    <command location="inx" interpreter="python">import_svg_to_layers.py</command>
+  </script>
+  <param name="input_dir" type="string" gui-text="Directorio con archivos SVG:">
+    <description>Ruta al directorio con los SVGs a importar.</description>
+  </param>
+</inkscape-extension>
