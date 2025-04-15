@@ -1,7 +1,11 @@
-# script para igualar la imagen de entrada con la plantilla
-# apt install python3-opencv 
-# uso: python3 align_markers.py --input imagen.jpg --reference referencia.jpg  --output salida.jpg
-# by c4p0 
+#!/usr/bin/env python3
+
+## script para igualar rotacion, escala y perspectiva de foto respecto a referencia.jpg
+## requiere opencv y numpy
+## sudo apt install python3-numpy
+## sudo apt install python3-opencv 
+##### uso: python3 align_markers.py --input imagen.jpg --reference referencia.jpg  --output salida.jpg
+#### by c4p0 
 
 import cv2
 import numpy as np
