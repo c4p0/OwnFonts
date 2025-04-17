@@ -118,4 +118,4 @@ def recortar_matriz_imagen(imagen_path, directorio_salida='celdas_recortadas', r
     print(f"Se han generado {columnas * filas} archivos en el directorio '{directorio_salida}'")
 
 # Ejemplo de uso
-recortar_matriz_imagen('tu_imagen.jpg')  # Cambiar por tu archivo JPG/PNG
+recortar_matriz_imagen('../images/referencia.jpg')  # Cambiar por tu archivo JPG/PNG
