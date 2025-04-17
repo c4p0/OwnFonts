@@ -1,7 +1,7 @@
 def generar_cuadricula_perfecta(
     columnas=8,
     filas=10,
-    grosor_linea=2,          # px (grosor de las líneas divisorias)
+    grosor_linea=1,          # px (grosor de las líneas divisorias)
     margen=50,               # px (espacio alrededor de la matriz)
     division_superior=60,    # px (distancia desde el borde superior de cada celda)
     distancias_px=[52, 64, 108, 64],  # líneas de referencia
@@ -110,5 +110,5 @@ generar_cuadricula_perfecta(
     margen=50,
     division_superior=15,
     distancias_px=[12.9, 16.72, 26.67, 15.57],
-    archivo_salida="Matrix8x10_2400x4000_perfect.svg"
+    archivo_salida="Matrix8x10_2400x4000_perfectMarco1.svg"
 )
