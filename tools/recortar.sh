@@ -4,6 +4,8 @@
 
 INPUT="$1"
 
+mkdir -p svg
+
 if [ -z "$INPUT" ]; then
   echo "Uso: $0 archivo_imagen"
   exit 1
@@ -35,3 +37,22 @@ convert procesame.png -crop ${TILE_WIDTH}x${TILE_HEIGHT} +repage -scene 0 "${NAM
 
 # Recorta x píxeles por cada lado. # 
 mogrify -crop 267x324+10+62 +repage "${NAME}_*.png"
+
+# vectorizar
+for i in $(seq -w 0 79); do
+    input="resultado_${i}.png"
+    pbm="${i}.pbm"
+    svg="${i}.svg"
+
+    # Convertir PNG a PBM
+    convert "$input" "$pbm"
+
+    # Opcional: mejorar el bitmap antes de trazarlo
+    # https://potrace.sourceforge.net/mkbitmap.html
+    # mkbitmap "$pbm" -x -t 0.5 -o "$pbm"
+
+    # Vectorizar usando potrace
+    potrace -s "$pbm" -o "$svg"
+done
+
+mv *svg svg 2> /dev/null
