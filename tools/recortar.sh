@@ -43,9 +43,9 @@ mogrify -crop 267x324+10+62 +repage "${NAME}_*.png"
 # generamos el endash (150) a partir del hypen (45)
 cp resultado_45.png resultado_150.png
 
-for i in $(seq -w 0 254); do
+for i in $(seq 0 254); do
 #for i in $(seq -w 0 79); do
-    base=$((10#$i + 33))
+    base=$((i + 33))
 
     # Aplicar reglas de desplazamiento para los carácteres que nos saltamos:
     if [ "$base" -ge 188 ]; then       # ¼, ½, ¾
