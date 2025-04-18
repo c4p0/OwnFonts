@@ -2,6 +2,9 @@
 
 # Uso: ./recortar.sh imagen.png
 
+rm -f resultado_*
+rm -f *pbm
+
 INPUT="$1"
 
 rm -rf svg
@@ -40,35 +43,11 @@ convert procesame.png -crop ${TILE_WIDTH}x${TILE_HEIGHT} +repage -scene 0 "${NAM
 mogrify -crop 267x324+10+62 +repage "${NAME}_*.png"
 
 
-# generamos el endash (150) a partir del hypen (45)
-cp resultado_45.png resultado_150.png
+# generamos el endash (150-34=116) a partir del hypen (45-34=11)
+#cp resultado_11.png resultado_110.png
 
 for i in $(seq 0 254); do
-#for i in $(seq -w 0 79); do
-    base=$((i + 33))
-
-    # Aplicar reglas de desplazamiento para los carácteres que nos saltamos:
-    if [ "$base" -ge 188 ]; then       # ¼, ½, ¾
-        extra=13
-    elif [ "$base" -ge 173 ]; then     # Soft Hyphen (SHY)
-        extra=10
-    elif [ "$base" -ge 160 ]; then     # Non-breaking space (NBSP)
-        extra=9
-    elif [ "$base" -ge 157 ]; then     # Unused
-        extra=8
-    elif [ "$base" -ge 143 ]; then     # 2× Unused
-        extra=7
-    elif [ "$base" -ge 141 ]; then     # Unused
-        extra=3
-    elif [ "$base" -ge 129 ]; then     # Unused
-        extra=2
-    elif [ "$base" -ge 127 ]; then     # DEL (Delete)
-        extra=1
-    else
-        extra=0
-    fi
-
-    n=$((base + extra))
+    n=$((i + 33))
 
     input="resultado_${i}.png"
     pbm="${n}.pbm"
