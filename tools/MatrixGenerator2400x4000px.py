@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 def generar_cuadricula_perfecta(
     columnas=8,
     filas=10,
