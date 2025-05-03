@@ -1,5 +1,4 @@
-#!/bin/python3
-
+#!/usr/bin/env python3
 
 
 ### convierte archivos .ttf o .otf en imágenes PNG binarias de 64x64 píxeles, 

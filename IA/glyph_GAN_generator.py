@@ -1,3 +1,7 @@
+
+
+###Generador de Glifos con GAN (Generative Adversarial Network)
+
 import tensorflow as tf
 from tensorflow.keras import layers, Model
 
