@@ -129,7 +129,7 @@ fi
 echo "[DEBUG] Archivos SVG generados en: $SVG_SUBDIR" >&2
 
 # Eliminar archivos SVG vacíos
-find "$SVG_SUBDIR" -type f -name "*.svg" -size -523c -exec rm -v {} \;
+find "$SVG_SUBDIR" -type f -name "*.svg" -size -523c -exec rm -v {} \; >&2
 echo "[DEBUG] Archivos SVG vacíos eliminados." >&2
 # Verificar que los archivos SVG no estén vacíos
 if [[ $(find "$SVG_SUBDIR" -type f -name "*.svg" -size 0 | wc -l) -gt 0 ]]; then
@@ -165,7 +165,7 @@ echo "$FONT_FILE"
 
 # Limpiar el sistema de archivos temporal
 rm -rf "$TMP_DIR"
-#rm -rf "$SVG_SUBDIR"
+rm -rf "$SVG_SUBDIR"
 echo "[DEBUG] Carpeta temporal eliminada: $TMP_DIR" >&2
 echo "[DEBUG] Carpeta SVG eliminada: $SVG_SUBDIR" >&2
 echo "✅ Limpieza de archivos temporales completada." >&2

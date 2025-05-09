@@ -1,0 +1,1 @@
+bash: ./startOKram.sh: No such file or directory
