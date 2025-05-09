@@ -155,3 +155,8 @@ echo "🆗 Fuente generada: $FONT_FILE" >&2
 
 # Limpiar el sistema de archivos temporal
 rm -rf "$TMP_DIR"
+rm -rf "$SVG_SUBDIR"
+echo "[DEBUG] Carpeta temporal eliminada: $TMP_DIR" >&2
+echo "[DEBUG] Carpeta SVG eliminada: $SVG_SUBDIR" >&2
+echo "✅ Limpieza de archivos temporales completada." >&2
+echo "🗑️ Archivos temporales eliminados." >&2
