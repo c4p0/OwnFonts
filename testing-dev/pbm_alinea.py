@@ -3,6 +3,7 @@
 import cv2
 import numpy as np
 import argparse
+import os
 
 def detect_and_match_features(img1, img2):
     """Detecta características y encuentra coincidencias entre dos imágenes."""
@@ -50,7 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description="Alinea imágenes usando detección de características.")
     parser.add_argument("-i", "--input", required=True, help="Ruta de la imagen de entrada")
     parser.add_argument("-r", "--reference", required=True, help="Ruta de la imagen de referencia")
-    parser.add_argument("-o", "--output", default="resultado.pbm", help="Ruta para guardar la imagen alineada (PBM)")
+    parser.add_argument("-o", "--output", required=True, help="Carpeta para guardar las imágenes alineadas (PBM)")
     args = parser.parse_args()
     
     print("=== Procesamiento iniciado ===")
@@ -69,9 +70,11 @@ def main():
             gray_img = cv2.cvtColor(aligned_img, cv2.COLOR_BGR2GRAY)
             # Umbralizar para obtener imagen binaria (1 bit)
             _, binary_img = cv2.threshold(gray_img, 120, 255, cv2.THRESH_BINARY)
+            # Generar nombre de archivo de salida
+            output_filename = os.path.join(args.output, f"resultado_{os.path.basename(args.input).replace('.png', '.pbm')}")
             # Guardar como PBM
-            save_as_pbm(binary_img, args.output)
-            print(f"✔ Resultado guardado en {args.output} (PBM)")
+            save_as_pbm(binary_img, output_filename)
+            print(f"✔ Resultado guardado en {output_filename} (PBM)")
         else:
             print("✖ Error en el alineamiento")
     

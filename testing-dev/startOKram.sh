@@ -56,11 +56,24 @@ NUMBER_SVG_SCRIPT="$BASE_DIR/numberSVG_to_fongorge.py"
   exit 1
 }
 
-# Crear directorios temporales en RAM
-TMP_DIR="/dev/shm/ownFont_temp"
-SVG_DIR="$TMP_DIR/svg"
-mkdir -p "$SVG_DIR"
-rm -rf "$TMP_DIR/*" "$SVG_DIR/*" tile_*.png procesame*.png resultado*.png *.pbm *.svg
+# Crear directorios temporales únicos para cada ejecución
+UNIQUE_ID=$(uuidgen)
+TMP_DIR="/dev/shm/ownFont_temp/$UNIQUE_ID"
+SVG_SUBDIR="$BASE_DIR/svg/$UNIQUE_ID"
+
+echo "[DEBUG] Creando carpeta TMP_DIR: $TMP_DIR" >&2
+mkdir -p "$TMP_DIR"
+if [[ ! -d "$TMP_DIR" ]]; then
+  echo "❌ Error: No se pudo crear la carpeta $TMP_DIR" >&2
+  exit 1
+fi
+
+echo "[DEBUG] Creando carpeta SVG_SUBDIR: $SVG_SUBDIR" >&2
+mkdir -p "$SVG_SUBDIR"
+if [[ ! -d "$SVG_SUBDIR" ]]; then
+  echo "❌ Error: No se pudo crear la carpeta $SVG_SUBDIR" >&2
+  exit 1
+fi
 
 # Copiar los archivos de entrada y plantillas al sistema de archivos temporal
 cp "$FILE1" "$FILE2" "$FILE3" "$TMP_DIR/"
@@ -70,45 +83,56 @@ cd "$TMP_DIR"
 
 # Procesar y alinear imágenes
 start_align=$(date +%s)
-parallel --eta python3 "$TMP_DIR/pbm_alinea.py" -i {1} -r {2} -o resultado{#}.pbm ::: "$TMP_DIR/$(basename "$FILE1")" "$TMP_DIR/$(basename "$FILE2")" "$TMP_DIR/$(basename "$FILE3")" :::+ "$TMP_DIR/$(basename "$REF_IMG1")" "$TMP_DIR/$(basename "$REF_IMG2")" "$TMP_DIR/$(basename "$REF_IMG3")"
+parallel --eta python3 "$PBM_ALINEA_SCRIPT" -i {1} -r {2} -o "$TMP_DIR" ::: "$TMP_DIR/$(basename "$FILE1")" "$TMP_DIR/$(basename "$FILE2")" "$TMP_DIR/$(basename "$FILE3")" :::+ "$TMP_DIR/$(basename "$REF_IMG1")" "$TMP_DIR/$(basename "$REF_IMG2")" "$TMP_DIR/$(basename "$REF_IMG3")"
+wait  # Asegúrate de que todos los procesos hayan terminado
 end_align=$(date +%s)
 align_time=$((end_align - start_align))
 
 # Verificar que los archivos de salida existan
-[[ ! -f "resultado1.pbm" || ! -f "resultado2.pbm" || ! -f "resultado3.pbm" ]] && {
-  echo "❌ Error: Uno o más archivos de salida no se generaron correctamente." >&2
+if [[ $(ls "$TMP_DIR"/*.pbm 2>/dev/null | wc -l) -eq 0 ]]; then
+  echo "❌ Error: No se generaron archivos PBM en $TMP_DIR" >&2
   exit 1
-}
+fi
 
 # Recorte de imágenes
 start_cut=$(date +%s)
 export TILE_WIDTH=287
 export TILE_HEIGHT=390
-ls resultado{1,2,3}.pbm | parallel --eta "
+ls "$TMP_DIR"/resultado*.pbm | parallel --eta "
   FILE={}
   SCENE_START=\$(case \$FILE in
-    resultado1.pbm) echo 33 ;;
-    resultado2.pbm) echo 113 ;;
-    resultado3.pbm) echo 193 ;;
+    *1.pbm) echo 33 ;;
+    *2.pbm) echo 113 ;;
+    *3.pbm) echo 193 ;;
   esac)
-  convert \$FILE -shave 252x300 -crop ${TILE_WIDTH}x${TILE_HEIGHT} +repage -scene \$SCENE_START tile_%d.pbm
+  convert \$FILE -shave 252x300 -crop ${TILE_WIDTH}x${TILE_HEIGHT} +repage -scene \$SCENE_START $TMP_DIR/%d.pbm
 "
-ls tile_*.pbm | parallel --eta "mogrify -crop 267x324+10+62 +repage {}"
+ls "$TMP_DIR"/*.pbm | parallel --eta "mogrify -crop 267x324+10+62 +repage {}"
 end_cut=$(date +%s)
 cut_time=$((end_cut - start_cut))
+
+# Eliminar los archivos PBM originales para evitar procesarlos en la vectorización
+rm -f "$TMP_DIR"/resultado*.pbm
 
 # Vectorización
 start_vectorize=$(date +%s)
 export POTRACE_OPTS="-s -a 3 -t 2 -O 1 -u 5"
-ls tile_*.pbm | parallel --eta "potrace {} \$POTRACE_OPTS -o $SVG_DIR/{/.}.svg && rm -f {}"
+ls "$TMP_DIR"/*.pbm | parallel --eta "potrace {} \$POTRACE_OPTS -o $SVG_SUBDIR/{/.}.svg && rm -f {}"
 end_vectorize=$(date +%s)
 vectorize_time=$((end_vectorize - start_vectorize))
+
+# Verificar que los archivos SVG se hayan generado
+if [[ $(ls "$SVG_SUBDIR"/*.svg 2>/dev/null | wc -l) -eq 0 ]]; then
+  echo "❌ Error: No se generaron archivos SVG en $SVG_SUBDIR" >&2
+  exit 1
+fi
+echo "[DEBUG] Archivos SVG generados en: $SVG_SUBDIR" >&2
 
 cd $BASE_DIR
 # Generar fuente con FontForge
 start_fontforge=$(date +%s)
 echo "[DEBUG] Directorio actual antes de ejecutar numberSVG_to_fongorge.py: $(pwd)" >&2
-if python3 "$NUMBER_SVG_SCRIPT" "$FONT_NAME"; then
+if python3 "$NUMBER_SVG_SCRIPT" "$FONT_NAME" "$SVG_SUBDIR"; then
   echo "[DEBUG] Directorio actual después de ejecutar numberSVG_to_fongorge.py: $(pwd)" >&2
   echo "[DEBUG] Moviendo archivos generados a: $BASE_DIR/$OUTPUT_DIR/" >&2
   mv "$FONT_FILE" "$FONT_SFD" "$BASE_DIR/$OUTPUT_DIR/"
