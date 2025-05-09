@@ -128,6 +128,15 @@ if [[ $(ls "$SVG_SUBDIR"/*.svg 2>/dev/null | wc -l) -eq 0 ]]; then
 fi
 echo "[DEBUG] Archivos SVG generados en: $SVG_SUBDIR" >&2
 
+# Eliminar archivos SVG vacíos
+find "$SVG_SUBDIR" -type f -name "*.svg" -size -523c -exec rm -v {} \;
+echo "[DEBUG] Archivos SVG vacíos eliminados." >&2
+# Verificar que los archivos SVG no estén vacíos
+if [[ $(find "$SVG_SUBDIR" -type f -name "*.svg" -size 0 | wc -l) -gt 0 ]]; then
+  echo "❌ Error: Se encontraron archivos SVG vacíos en $SVG_SUBDIR" >&2
+  exit 1
+fi
+
 cd $BASE_DIR
 # Generar fuente con FontForge
 start_fontforge=$(date +%s)
@@ -152,10 +161,11 @@ echo "Generación de fuente: ${fontforge_time}s" >&2
 echo "============================" >&2
 echo "✅ Archivo FontForge generado: $FONT_SFD" >&2
 echo "🆗 Fuente generada: $FONT_FILE" >&2
+echo "$FONT_FILE"
 
 # Limpiar el sistema de archivos temporal
 rm -rf "$TMP_DIR"
-rm -rf "$SVG_SUBDIR"
+#rm -rf "$SVG_SUBDIR"
 echo "[DEBUG] Carpeta temporal eliminada: $TMP_DIR" >&2
 echo "[DEBUG] Carpeta SVG eliminada: $SVG_SUBDIR" >&2
 echo "✅ Limpieza de archivos temporales completada." >&2

@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 import argparse
 import os
+import sys
 
 def detect_and_match_features(img1, img2):
     """Detecta características y encuentra coincidencias entre dos imágenes."""
@@ -19,7 +20,7 @@ def compute_homography(img1, img2):
     """Calcula la homografía entre dos imágenes."""
     keypoints1, keypoints2, matches = detect_and_match_features(img1, img2)
     if len(matches) < 4:
-        print("Error: No se encontraron suficientes coincidencias para calcular la homografía.")
+        sys.stderr.write("Error: No se encontraron suficientes coincidencias para calcular la homografía.\n")
         return None
     src_pts = np.float32([keypoints1[m.queryIdx].pt for m in matches]).reshape(-1, 1, 2)
     dst_pts = np.float32([keypoints2[m.trainIdx].pt for m in matches]).reshape(-1, 1, 2)
@@ -30,7 +31,7 @@ def align_images(img1, img2):
     """Alinea img1 con img2 usando homografía."""
     H, mask = compute_homography(img1, img2)
     if H is None:
-        print("Error: No se pudo calcular la homografía.")
+        sys.stderr.write("Error: No se pudo calcular la homografía.\n")
         return None
     height, width = img2.shape[:2]
     aligned_img = cv2.warpPerspective(img1, H, (width, height))
@@ -54,7 +55,7 @@ def main():
     parser.add_argument("-o", "--output", required=True, help="Carpeta para guardar las imágenes alineadas (PBM)")
     args = parser.parse_args()
     
-    print("=== Procesamiento iniciado ===")
+    sys.stderr.write("=== Procesamiento iniciado ===\n")
     
     try:
         # Cargar imágenes
@@ -74,12 +75,12 @@ def main():
             output_filename = os.path.join(args.output, f"resultado_{os.path.basename(args.input).replace('.png', '.pbm')}")
             # Guardar como PBM
             save_as_pbm(binary_img, output_filename)
-            print(f"✔ Resultado guardado en {output_filename} (PBM)")
+            sys.stderr.write(f"✔ Resultado guardado en {output_filename} (PBM)\n")
         else:
-            print("✖ Error en el alineamiento")
+            sys.stderr.write("✖ Error en el alineamiento\n")
     
     except Exception as e:
-        print(f"Error inesperado: {str(e)}")
+        sys.stderr.write(f"Error inesperado: {str(e)}\n")
 
 if __name__ == "__main__":
     main()
