@@ -1,101 +1,113 @@
+# OwnFonts
 
-#dependencias
+## Descripción
+
+Este conjunto de scripts automatiza el proceso de creación de una fuente TTF a partir de imágenes escaneadas de caracteres. El flujo incluye:
+
+1. **Alineación** de imágenes escaneadas con plantillas de referencia.
+2. **Recorte y procesamiento** de imágenes.
+3. **Vectorización** de imágenes a formato SVG.
+4. **Creación de una fuente TTF** usando FontForge.
+
+---
+
+## Dependencias
+
+Instala las dependencias necesarias:
+
+```sh
 sudo apt install -y python3 python3-opencv python3-numpy fontforge potrace imagemagick parallel uuid-runtime python3-fontforge
+```
 
-    Descripción
+---
 
-Este conjunto de scripts automatiza el proceso de creación de una fuente TTF a partir de imágenes escaneadas de caracteres. El proceso incluye:
+## Uso
 
-* Alineación de imágenes escaneadas con plantillas de referencia
+1. Prepara **tres imágenes escaneadas** de tus caracteres (deben corresponder a las plantillas).
+2. Ejecuta el script principal:
 
-* Recorte y procesamiento de imágenes
-
-* Vectorización de imágenes a formato SVG
-
-* Creación de una fuente TTF usando FontForge
-
-Uso
-
-    Instala las dependencias necesarias (ver lista arriba)
-
-    Prepara tres imágenes escaneadas de tus caracteres (deben corresponder a las plantillas)
-
-    Ejecuta el script principal:
-
-bash
-
+```sh
 ./OwnFonts.sh imagen1.png imagen2.png imagen3.png NombreDeTuFuente
+```
 
-Estructura de archivos
+---
 
-    OwnFonts.sh: Script principal que coordina todo el proceso
+## Estructura de Archivos
 
-    pbm_align.py: Alinea imágenes escaneadas con las plantillas de referencia
+- **[OwnFonts.sh](OwnFonts.sh):** Script principal que coordina todo el proceso.
+- **[pbm_align.py](pbm_align.py):** Alinea imágenes escaneadas con las plantillas de referencia.
+- **[svg_to_fongorge.py](svg_to_fongorge.py):** Crea la fuente TTF a partir de los archivos SVG vectorizados.
 
-    svg_to_fongorge.py: Crea la fuente TTF a partir de los archivos SVG vectorizados
+---
 
-Directorios importantes
+## Directorios Importantes
 
-    templates/: Contiene las plantillas de referencia para alineación
+- **templates/**: Contiene las plantillas de referencia para alineación.
+- **public/fonts/**: Directorio de salida para las fuentes generadas.
+- **/dev/shm/ownFont_temp/**: Directorio temporal para procesamiento.
 
-    public/fonts/: Directorio de salida para las fuentes generadas
+---
 
-    /dev/shm/ownFont_temp/: Directorio temporal para procesamiento
+## Notas
 
-Notas
+- Las imágenes de entrada deben ser **escaneados limpios de caracteres**.
+- El script genera archivos temporales que se eliminan al finalizar.
+- Puedes activar/desactivar mensajes de depuración modificando la variable `DEBUG` en [OwnFonts.sh](OwnFonts.sh).
 
-    Las imágenes de entrada deben ser escaneados limpios de caracteres
+---
 
-    El script genera archivos temporales que son eliminados al finalizar
+## English
 
-    Puedes activar/desactivar mensajes de depuración modificando la variable DEBUG en OwnFonts.sh
+### Description
 
-English
-Description
+This set of scripts automates the process of creating a TTF font from scanned character images. The workflow includes:
 
-This set of scripts automates the process of creating a TTF font from scanned character images. The process includes:
+1. **Alignment** of scanned images with reference templates.
+2. **Image cropping and processing**.
+3. **Vectorization** of images to SVG format.
+4. **Creation of a TTF font** using FontForge.
 
-    Alignment of scanned images with reference templates
+---
 
-    Image cropping and processing
+### Requirements
 
-    Vectorization of images to SVG format
+Install the required dependencies:
 
-    Creation of a TTF font using FontForge
+```sh
+sudo apt install -y python3 python3-opencv python3-numpy fontforge potrace imagemagick parallel uuid-runtime python3-fontforge
+```
 
-Usage
+---
 
-    Install the required dependencies (see list above)
+### Usage
 
-    Prepare three scanned images of your characters (should match the templates)
+1. Prepare **three scanned images** of your characters (should match the templates).
+2. Run the main script:
 
-    Run the main script:
-
-bash
-
+```sh
 ./OwnFonts.sh image1.png image2.png image3.png YourFontName
+```
 
-File Structure
+---
 
-    OwnFonts.sh: Main script that coordinates the entire process
+### File Structure
 
-    pbm_align.py: Aligns scanned images with reference templates
+- **[OwnFonts.sh](OwnFonts.sh):** Main script that coordinates the entire process.
+- **[pbm_align.py](pbm_align.py):** Aligns scanned images with reference templates.
+- **[svg_to_fongorge.py](svg_to_fongorge.py):** Creates the TTF font from vectorized SVG files.
 
-    svg_to_fongorge.py: Creates the TTF font from vectorized SVG files
+---
 
-Important Directories
+### Important Directories
 
-    templates/: Contains reference templates for alignment
+- **templates/**: Contains reference templates for alignment.
+- **public/fonts/**: Output directory for generated fonts.
+- **/dev/shm/ownFont_temp/**: Temporary directory for processing.
 
-    public/fonts/: Output directory for generated fonts
+---
 
-    /dev/shm/ownFont_temp/: Temporary directory for processing
+### Notes
 
-Notes
-
-    Input images should be clean scans of characters
-
-    The script generates temporary files that are deleted upon completion
-
-    You can enable/disable debug messages by modifying the DEBUG variable in OwnFonts.sh
-
+- Input images should be **clean scans of characters**.
+- The script generates temporary files that are deleted upon completion.
+- You can enable/disable debug messages by modifying the `DEBUG` variable in [OwnFonts.sh](OwnFonts.sh).
