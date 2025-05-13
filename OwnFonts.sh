@@ -26,7 +26,7 @@ FILE3=$3
 FONT_NAME=$4
 FONT_FILE="${FONT_NAME}.ttf"
 FONT_SFD="${FONT_NAME}.sfd"
-OUTPUT_DIR="public/fonts"
+OUTPUT_DIR="public/fonts" ## Cambia esto a la ruta de salida deseada
 
 # Ruta base del script
 BASE_DIR=$(cd "$(dirname "$0")" && pwd)
@@ -38,11 +38,11 @@ if [[ ! -d "$BASE_DIR/$OUTPUT_DIR" ]]; then
 fi
 
 # Rutas relativas para las plantillas y scripts
-REF_IMG1="$BASE_DIR/templates/Plantilla_Ascii_01.png"
-REF_IMG2="$BASE_DIR/templates/Plantilla_Ascii_02.png"
-REF_IMG3="$BASE_DIR/templates/Plantilla_Ascii_03.png"
-PBM_ALINEA_SCRIPT="$BASE_DIR/pbm_alinea.py"
-NUMBER_SVG_SCRIPT="$BASE_DIR/numberSVG_to_fongorge.py"
+REF_IMG1="$BASE_DIR/templates/Plantilla_Ascii_new01.png"
+REF_IMG2="$BASE_DIR/templates/Plantilla_Ascii_new02.png"
+REF_IMG3="$BASE_DIR/templates/Plantilla_Ascii_new03.png"
+PBM_ALINEA_SCRIPT="$BASE_DIR/pbm_align.py"
+NUMBER_SVG_SCRIPT="$BASE_DIR/svg_to_fongorge.py"
 
 # Verificar que los archivos de entrada existan
 [[ ! -f "$FILE1" || ! -f "$FILE2" || ! -f "$FILE3" ]] && {
