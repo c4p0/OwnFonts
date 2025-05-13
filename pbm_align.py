@@ -71,8 +71,10 @@ def main():
             gray_img = cv2.cvtColor(aligned_img, cv2.COLOR_BGR2GRAY)
             # Umbralizar para obtener imagen binaria (1 bit)
             _, binary_img = cv2.threshold(gray_img, 120, 255, cv2.THRESH_BINARY)
-            # Generar nombre de archivo de salida
-            output_filename = os.path.join(args.output, f"resultado_{os.path.basename(args.input).replace('.png', '.pbm')}")
+            # Generar nombre de archivo de salida (reemplaza cualquier extensión por .pbm)
+            base_name = os.path.basename(args.input)
+            file_name_without_ext = os.path.splitext(base_name)[0]
+            output_filename = os.path.join(args.output, f"resultado_{file_name_without_ext}.pbm")
             # Guardar como PBM
             save_as_pbm(binary_img, output_filename)
             sys.stderr.write(f"✔ Resultado guardado en {output_filename} (PBM)\n")
