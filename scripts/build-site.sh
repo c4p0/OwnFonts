@@ -4,7 +4,7 @@
 # Uso (en el servidor, como root o como el usuario ownfonts):
 #   /opt/ownfonts/scripts/build-site.sh
 #
-# Requisitos: hugo extended (0.145.0), go, git, node/npm.
+# Requisitos: hugo extended (0.145.0), go, node/npm (y git en un clon del repositorio).
 # - Compila en un directorio temporal y solo si termina bien sincroniza
 #   con public/ (rsync --delete), conservando public/fonts/ (fuentes
 #   generadas por los usuarios).
@@ -22,11 +22,16 @@ if [[ $(id -u) -eq 0 && "$APP_USER" != root ]]; then
   exec sudo -u "$APP_USER" env APP_USER="$APP_USER" CACHE_DIR="$CACHE_DIR" "$0" "$@"
 fi
 
+mkdir -p "$CACHE_DIR"
 export HOME="$CACHE_DIR" GOPATH="$CACHE_DIR/go" GOFLAGS=-modcacherw HUGO_CACHEDIR="$CACHE_DIR/hugo"
 cd "$APP_DIR"
 
 echo "==> Tema (submódulo themes/kross-hugo)"
-git submodule update --init --depth 1 themes/kross-hugo
+# En un clon de git se descarga el submódulo; en el paquete de la release ya viene incluido
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git submodule update --init --depth 1 themes/kross-hugo
+fi
+[[ -f themes/kross-hugo/theme.toml || -d themes/kross-hugo/layouts ]] || { echo "ERROR: falta el tema en themes/kross-hugo" >&2; exit 1; }
 
 echo "==> Dependencias de npm (PostCSS/PurgeCSS para el CSS)"
 if [[ ! -x node_modules/.bin/postcss || package-lock.json -nt node_modules/.package-lock.json ]]; then
