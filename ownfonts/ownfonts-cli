@@ -1,0 +1,159 @@
+#!/bin/bash
+# OwnFonts por terminal: crea una fuente con tu letra a partir de una plantilla
+# escaneada, con el mismo motor que la web (OwnFonts-node.sh).
+#
+#   ownfonts-cli plantillas                    lista las plantillas
+#   ownfonts-cli plantilla <id> [carpeta]      copia el PDF imprimible
+#   ownfonts-cli generar -t <id> -n <nombre> [-o carpeta] <página1> [página2 ...]
+#   ownfonts-cli comprobar                     revisa las dependencias
+#
+# Las páginas pueden ser PNG, JPEG o PDF; un único PDF puede traer todas.
+# Licencia: AGPL-3.0-or-later (ver LICENSING.md). https://github.com/c4p0/OwnFonts
+set -euo pipefail
+
+VERSION="1.0.0-beta.1"
+BASE_DIR=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+TEMPLATES="$BASE_DIR/templates"
+PRINTABLE="$BASE_DIR/../static/plantillas"
+
+die() { echo "ownfonts-cli: $*" >&2; exit 1; }
+
+usage() {
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+  echo
+  echo "Versión $VERSION"
+}
+
+manifest() { echo "$TEMPLATES/$1/template.json"; }
+
+list_templates() {
+  printf '%-18s %-7s %s\n' "ID" "PÁGINAS" "NOMBRE"
+  for m in "$TEMPLATES"/*/template.json; do
+    python3 - "$m" <<'PY'
+import json, sys
+m = json.load(open(sys.argv[1]))
+extra = "  (ligaduras/variantes para el editor)" if m.get("kind", "font") != "font" else ""
+print("%-18s %-7s %s%s" % (m["id"], len(m["pages"]), m["name"], extra))
+PY
+  done
+}
+
+copy_printable() {
+  local id=${1:-} dest=${2:-.}
+  [[ -n $id && -f $(manifest "$id") ]] || die "plantilla desconocida: ${id:-<vacío>} (mira: ownfonts-cli plantillas)"
+  local pdf
+  pdf=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("pdf",""))' "$(manifest "$id")")
+  [[ -n $pdf && -f $PRINTABLE/$pdf ]] || die "no encuentro el PDF imprimible de $id ($PRINTABLE/$pdf)"
+  mkdir -p "$dest"
+  cp "$PRINTABLE/$pdf" "$dest/"
+  echo "$dest/$pdf"
+}
+
+check_deps() {
+  local missing=0
+  for c in python3 potrace convert pdftoppm pdfinfo uuidgen; do
+    if command -v "$c" >/dev/null; then echo "ok      $c"; else echo "FALTA   $c"; missing=1; fi
+  done
+  for m in cv2 numpy fontforge; do
+    if python3 -c "import $m" 2>/dev/null; then echo "ok      python3: $m"; else echo "FALTA   python3: $m"; missing=1; fi
+  done
+  if (( missing )); then
+    echo
+    echo "En Debian/Ubuntu:"
+    echo "  sudo apt install python3 python3-opencv python3-numpy python3-fontforge fontforge potrace imagemagick poppler-utils uuid-runtime"
+    return 1
+  fi
+  echo "Todo listo."
+}
+
+generate() {
+  local tpl="" name="" out="$PWD"
+  while getopts "t:n:o:h" opt; do
+    case $opt in
+      t) tpl=$OPTARG ;;
+      n) name=$OPTARG ;;
+      o) out=$OPTARG ;;
+      h) usage; exit 0 ;;
+      *) die "opción no válida (mira: ownfonts-cli --help)" ;;
+    esac
+  done
+  shift $((OPTIND - 1))
+  [[ -n $tpl ]] || die "falta la plantilla: -t <id>"
+  [[ -f $(manifest "$tpl") ]] || die "plantilla desconocida: $tpl (mira: ownfonts-cli plantillas)"
+  [[ $name =~ ^[A-Za-z0-9_-]{1,64}$ ]] || die "nombre no válido: usa -n con letras, números, - o _ (máx. 64)"
+  (( $# > 0 )) || die "faltan las páginas escaneadas"
+
+  local pages_needed
+  pages_needed=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["pages"]))' "$(manifest "$tpl")")
+  WORK=$(mktemp -d)
+  trap 'rm -rf "$WORK"' EXIT
+  local work=$WORK
+
+  # Un PDF por página o un único PDF con todas: se rasteriza a 2800 px de ancho
+  # (el ancho de las plantillas), igual que en la web
+  local inputs=() f
+  if (( $# == 1 )) && [[ ${1,,} == *.pdf ]]; then
+    [[ -f $1 ]] || die "no existe: $1"
+    local n
+    n=$(pdfinfo "$1" | awk '/^Pages:/ {print $2}')
+    (( n >= pages_needed )) || die "el PDF tiene $n página(s) y la plantilla $tpl necesita $pages_needed"
+    for ((p = 1; p <= pages_needed; p++)); do
+      pdftoppm -png -f "$p" -l "$p" -singlefile -scale-to-x 2800 -scale-to-y -1 "$1" "$work/p$p"
+      inputs+=("$work/p$p.png")
+    done
+  else
+    (( $# == pages_needed )) || die "la plantilla $tpl tiene $pages_needed página(s) y diste $#"
+    local i=0
+    for f in "$@"; do
+      i=$((i + 1))
+      [[ -f $f ]] || die "no existe: $f"
+      case ${f,,} in
+        *.png|*.jpg|*.jpeg) inputs+=("$f") ;;
+        *.pdf) pdftoppm -png -f 1 -l 1 -singlefile -scale-to-x 2800 -scale-to-y -1 "$f" "$work/p$i"; inputs+=("$work/p$i.png") ;;
+        *) die "solo PNG, JPEG o PDF: $f" ;;
+      esac
+    done
+  fi
+
+  mkdir -p "$out"
+  out=$(cd "$out" && pwd)
+  echo "Generando «$name» con la plantilla $tpl ($pages_needed página(s))... puede tardar 1-2 min."
+  local result
+  result=$(OWNFONTS_OUTPUT_DIR="$out" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
+  if [[ -z $result || $result == ERROR:* ]]; then
+    echo "No se pudo generar la fuente: ${result#ERROR:}" >&2
+    local log
+    log=$(ls -t /tmp/ownfonts_*.log 2>/dev/null | head -1 || true)
+    [[ -n $log ]] && echo "Registro completo: $log" >&2
+    exit 1
+  fi
+  # Informe de la web: caracteres de la plantilla que quedaron sin dibujar
+  local report="$out/.$name.report.json"
+  if [[ -f $report ]]; then
+    python3 - "$report" <<'PY' || true
+import json, sys
+r = json.load(open(sys.argv[1]))
+miss = r.get("missing") or []
+print(f"Glifos: {r.get('glyphs', '?')}." + (f" Sin dibujar ({len(miss)}): {' '.join(miss)}" if miss else ""))
+PY
+    rm -f "$report"
+  fi
+  echo "Listo:"
+  for ext in ttf otf woff2 sfd; do
+    [[ -f $out/$name.$ext ]] && echo "  $out/$name.$ext"
+  done
+  return 0
+}
+
+cmd=${1:-}
+[[ -n $cmd ]] || { usage; exit 1; }
+shift
+case $cmd in
+  plantillas|templates) list_templates ;;
+  plantilla|template) copy_printable "$@" ;;
+  generar|generate) generate "$@" ;;
+  comprobar|check) check_deps ;;
+  -v|--version|version) echo "ownfonts-cli $VERSION" ;;
+  -h|--help|help|ayuda) usage ;;
+  *) die "orden desconocida: $cmd (mira: ownfonts-cli --help)" ;;
+esac

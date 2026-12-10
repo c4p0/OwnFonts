@@ -39,6 +39,13 @@ Variables de entorno principales (ver el comienzo de `server.js` y `auth.js`):
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PUBLIC_URL` | inicio de sesión con Google (opcional) |
 | `TRUST_PROXY` | proxies de confianza, separados por comas (por defecto `loopback`) |
 
+## Versión para terminal
+
+`ownfonts/ownfonts-cli` genera fuentes sin servidor ni navegador con el mismo
+motor (ver [ownfonts/README-CLI.md](ownfonts/README-CLI.md)). Las versiones
+empaquetadas (beta) están en las *releases* del repositorio, generadas con
+`scripts/make-release.sh`.
+
 ## Licencia
 
 Doble licencia: [AGPL-3.0](LICENSE) o licencia comercial del autor. Con la AGPL hay que

@@ -26,3 +26,4 @@ storage/
 
 # Caché de compilación local (CACHE_DIR=./.cache)
 .cache/
+/dist/
