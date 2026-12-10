@@ -172,7 +172,7 @@
       </div>
       <div class="col-lg-4 viz-stack">
         <div class="viz-card"><h3>Espacio en disco</h3><ul class="barlist" id="listDisk"></ul><p class="viz-note" id="diskNote"></p></div>
-        <div class="viz-card"><h3>reCAPTCHA rechazados</h3><ul class="barlist" id="listCaptcha"></ul></div>
+        <div class="viz-card"><h3>Anti-bots rechazados</h3><ul class="barlist" id="listCaptcha"></ul></div>
       </div>
     </div>
 
@@ -208,7 +208,7 @@
     const ADDON = { ligaduras: 'Ligaduras', cursiva: 'Cursiva', variantes: 'Variantes' };
     const DLKIND = { temporal: 'Recién generada', comunidad: 'De la comunidad', cuenta: 'Guardada en la cuenta', editor: 'Desde el editor' };
     const ACCT = { 'register:email': 'Registro con email', 'register:google': 'Registro con Google', 'login:email': 'Inicio de sesión con email', 'login:google': 'Inicio de sesión con Google', 'login_fail:email': 'Contraseña incorrecta' };
-    const CAPTCHA = { missing: 'Sin token', invalid: 'Rechazado por Google', error: 'Error al validar' };
+    const CAPTCHA = { honeypot: 'Campo trampa relleno', missing: 'Sin verificación', invalid: 'Verificación no válida o reutilizada', error: 'Error al validar' };
     const FUNNEL = [['pv', 'Visitaron el sitio'], ['tpl', 'Descargaron una plantilla'], ['up', 'Subieron una plantilla'], ['ok', 'Generaron una fuente'], ['dl', 'Descargaron una fuente'], ['share', 'Compartieron una fuente']];
     const WEEK = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
     const SEQ = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
@@ -416,7 +416,7 @@
         { label: 'Peticiones', value: nf.format(tot.n) },
         { label: 'Errores del servidor (5xx)', value: nf.format(tot.e5), hint: tot.n ? pf.format(tot.e5 / tot.n) : '' },
         { label: 'Errores de petición (4xx)', value: nf.format(tot.e4), hint: 'sin contar 404' },
-        { label: 'reCAPTCHA rechazados', value: nf.format(h.captcha.reduce((x, r) => x + r.value, 0)) },
+        { label: 'Anti-bots rechazados', value: nf.format(h.captcha.reduce((x, r) => x + r.value, 0)) },
         { label: 'Generando ahora', value: nf.format(sv.jobsNow), hint: `máximo simultáneo: ${nf.format(h.maxJobs)}` },
         { label: 'Memoria del proceso', value: bytes(sv.rss), hint: `carga ${sv.load.map(x => x.toFixed(2).replace('.', ',')).join(' · ')}` },
         { label: 'En marcha desde hace', value: up(sv.uptime) }

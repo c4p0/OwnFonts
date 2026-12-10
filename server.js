@@ -89,6 +89,7 @@ app.use((req, res, next) => {
 });
 // Estadísticas de uso (panel en /admin/estadisticas/, ver stats.js)
 const stats = require('./stats')({ dataDir: auth.DATA_DIR, isAdmin: auth.isAdmin, langs: LANGS });
+const antibot = require('./antibot')({ dataDir: auth.DATA_DIR });
 app.use(stats.requests);
 app.use(langMiddleware);
 app.use(express.json());
@@ -450,6 +451,9 @@ const processJob = async (id, template, files, pdfPages, fontName, owner, keep, 
 };
 
 // Endpoint de generación de fuentes: valida y encola
+// Desafío ALTCHA para el formulario de subida (lo pide el widget al cargar)
+app.get('/altcha/challenge', antibot.challengeHandler);
+
 app.post('/upload', auth.sameOrigin, handleUpload, async (req, res) => {
   const tempFiles = Object.values(req.files || {}).flat().map(f => path.resolve(f.path));
   let queued = false;
@@ -472,27 +476,12 @@ app.post('/upload', auth.sameOrigin, handleUpload, async (req, res) => {
       return res.status(401).json({ success: false, error: msg('login_required') });
     }
 
-    // Validación de reCAPTCHA
-    const recaptchaToken = req.body['g-recaptcha-response'];
-    if (!recaptchaToken) {
-      stats.captcha(req, 'missing');
-      return res.status(400).json({ success: false, error: msg('captcha_missing') });
-    }
-    const verifyUrl = 'https://www.google.com/recaptcha/api/siteverify';
-    const params = new URLSearchParams({ secret: process.env.RECAPTCHA_SECRET || '', response: recaptchaToken });
-    try {
-      // fetch nativo de Node (node-fetch v2 falla con 'Premature close' en Node 20)
-      const recaptchaRes = await fetch(verifyUrl, { method: 'POST', body: params, signal: AbortSignal.timeout(10000) });
-      const recaptchaJson = await recaptchaRes.json();
-      if (!recaptchaJson.success) {
-        console.warn('reCAPTCHA rechazado:', JSON.stringify(recaptchaJson));
-        stats.captcha(req, 'invalid');
-        return res.status(400).json({ success: false, error: msg('captcha_invalid') });
-      }
-    } catch (err) {
-      console.error('Error validando reCAPTCHA:', err);
-      stats.captcha(req, 'error');
-      return res.status(500).json({ success: false, error: msg('captcha_error') });
+    // Anti-bots: ALTCHA (prueba de trabajo invisible) + campo trampa
+    const botReason = await antibot.check(req.body);
+    if (botReason) {
+      stats.captcha(req, botReason);
+      if (botReason === 'error') return res.status(500).json({ success: false, error: msg('captcha_error') });
+      return res.status(400).json({ success: false, error: msg(botReason === 'missing' ? 'captcha_missing' : 'captcha_invalid') });
     }
 
     const template = TEMPLATES.get(String(req.body.template || DEFAULT_TEMPLATE));

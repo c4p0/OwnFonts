@@ -72,7 +72,7 @@ We only process the data needed for the service to work:
 
 - **Usage statistics:** we count page views, template downloads and generated fonts to improve the service. We use no cookies for this and do not store your IP: it is used on the spot to infer country and city (local DB-IP database) and an anonymous identifier that changes every day. Details are deleted after 90 days; only totals remain. [IP Geolocation by DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Cookies:** a technical session cookie (`ownfonts_session`, 30 days) if you sign in, and a preference cookie with the site language (`of_lang`, 1 year). We do not use advertising or analytics cookies.
-- **Third parties:** the upload form uses **Google reCAPTCHA** to prevent abuse, and the optional sign-in uses **Google**; in both cases [Google's privacy policy](https://policies.google.com/privacy) applies. The site loads typefaces from Google Fonts.
+- **Third parties:** the optional sign-in uses **Google**, and in that case [Google's privacy policy](https://policies.google.com/privacy) applies. The upload form is protected against abuse by our own free-software check (**ALTCHA**, plus a hidden trap field) that runs in your browser and sends no data to third parties. The site loads typefaces from Google Fonts.
 - We do not sell or share your data.
 - You can request access to, correction or deletion of your data in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues).
 - **Legal basis:** we process your account data and your files to provide the service you ask for, and the IP address and statistics on the basis of our legitimate interest in protecting and improving the service.

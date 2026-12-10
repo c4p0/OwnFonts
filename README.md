@@ -33,7 +33,7 @@ Variables de entorno principales (ver el comienzo de `server.js` y `auth.js`):
 |---|---|
 | `PORT`, `HOST` | dirección de escucha (por defecto 3000) |
 | `DATA_DIR` | datos de cuentas, fuentes privadas y editor |
-| `RECAPTCHA_SECRET` | clave secreta de reCAPTCHA v3 del formulario |
+| `ALTCHA_HMAC_SECRET` | opcional: secreto HMAC de ALTCHA (anti-bots del formulario); si falta se crea `DATA_DIR/altcha-secret` |
 | `SESSION_SECRET` | firma de las cookies de sesión |
 | `ADMIN_EMAILS` | cuentas con acceso a las estadísticas |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PUBLIC_URL` | inicio de sesión con Google (opcional) |

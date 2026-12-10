@@ -200,7 +200,7 @@ module.exports = ({ dataDir, isAdmin, langs }) => {
     const ctx = context(req);
     if (ctx) record({ type: 'acct', ...ctx, action, method });
   };
-  // reCAPTCHA rechazado o sin validar: reason = missing | invalid | error
+  // Anti-bots (ALTCHA + campo trampa) rechazado: reason = honeypot | missing | invalid | error
   const captcha = (req, reason) => {
     const ctx = context(req);
     if (ctx) record({ type: 'captcha', ...ctx, reason });

@@ -60,6 +60,7 @@ antes de enviarla.
 | Tema Kross Hugo (Themefisher) y los archivos derivados de él en `layouts/` y `assets/` | MIT | [themes/kross-hugo/LICENSE](themes/kross-hugo/LICENSE) |
 | Fuentes de ejemplo del probador y títulos del sitio (Caveat Brush): Allura, Architects Daughter, Caveat, Caveat Brush, Dancing Script, Gloria Hallelujah, Gochi Hand, Great Vibes, Handlee, Indie Flower, Kaushan Script, Nothing You Could Do, Pacifico, Parisienne, Patrick Hand, Playball, Playwrite ES, Reenie Beanie, Sacramento, Shadows Into Light, Mynerve, Marck Script, Pangolin, Yomogi, Gaegu, Nanum Pen Script, Long Cang | SIL Open Font License 1.1 | `static/fuentes-libres/OFL-*.txt` |
 | Fuentes de ejemplo del probador: Homemade Apple, Permanent Marker, Satisfy, Schoolbell, Yellowtail | Apache License 2.0 | `static/fuentes-libres/Apache-*.txt` |
+| Widget ALTCHA 3.8.0 (anti-bots del formulario) | MIT | `static/js/vendor/ALTCHA-LICENSE.txt` |
 | Dependencias de Node.js | Las de cada paquete | `package.json` |
 
 Las fuentes que crean los usuarios no forman parte de este código: son de sus autores

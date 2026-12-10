@@ -23,6 +23,7 @@
     "prettier-plugin-go-template": "0.0.13"
   },
   "dependencies": {
+    "altcha-lib": "^2.10.0",
     "express": "^5.1.0",
     "mmdb-lib": "^3.0.5",
     "multer": "^2.5.0"

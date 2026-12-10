@@ -72,7 +72,7 @@ Tratamos só os datos necesarios para que o servizo funcione:
 
 - **Estatísticas de uso:** contamos as páxinas vistas, as descargas de modelos e as fontes xeradas para mellorar o servizo. Non usamos cookies para iso nin gardamos a túa IP: úsase no momento para deducir o país e a cidade (base local de DB-IP) e un identificador anónimo que cambia cada día. O detalle bórrase aos 90 días; despois só quedan totais. [IP Geolocation by DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Cookies:** unha cookie técnica de sesión (`ownfonts_session`, 30 días) se inicias sesión, e unha de preferencia co idioma do sitio (`of_lang`, 1 ano). Non usamos cookies de publicidade nin de analítica.
-- **Terceiros:** o formulario de subida usa **Google reCAPTCHA** para evitar abusos, e o inicio de sesión opcional usa **Google**; en ambos os casos aplícase a [política de privacidade de Google](https://policies.google.com/privacy). O sitio carga tipografías desde Google Fonts.
+- **Terceiros:** o inicio de sesión opcional usa **Google** e nese caso aplícase a [política de privacidade de Google](https://policies.google.com/privacy). O formulario de subida protéxese de abusos cunha verificación propia e libre (**ALTCHA**, máis un campo trampa oculto) que se resolve no teu navegador e non envía datos a terceiros. O sitio carga tipografías desde Google Fonts.
 - Non vendemos nin cedemos os teus datos.
 - Podes pedir acceso, corrección ou borrado dos teus datos no [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues).
 - **Base legal:** tratamos os datos da túa conta e os teus ficheiros para prestarche o servizo que pides, e a IP e as estatísticas polo noso interese lexítimo en protexer o servizo e melloralo.

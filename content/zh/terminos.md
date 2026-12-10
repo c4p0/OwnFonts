@@ -72,7 +72,7 @@ GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子�
 
 - **使用统计：** 我们统计页面浏览量、模板下载次数和生成的字体数量，以改进服务。为此我们不使用 Cookie，也不保存你的 IP：它只在当时用于推断国家和城市（本地 DB-IP 数据库），并生成一个每天更换的匿名标识。明细数据在 90 天后删除，之后只保留汇总。 [IP Geolocation by DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Cookie：** 登录时使用一个技术性会话 Cookie（`ownfonts_session`，30 天），另有一个保存网站语言偏好的 Cookie（`of_lang`，1 年）。我们不使用广告或分析 Cookie。
-- **第三方：** 上传表单使用 **Google reCAPTCHA** 防止滥用，可选的登录方式使用 **Google**；两者均适用 [Google 隐私权政策](https://policies.google.com/privacy)。本站从 Google Fonts 加载字体。
+- **第三方：** 可选的登录方式使用 **Google**，此时适用 [Google 隐私权政策](https://policies.google.com/privacy)。上传表单通过我们自己的自由软件验证（**ALTCHA** 加一个隐藏的陷阱字段）防止滥用，验证在您的浏览器中完成，不会向第三方发送数据。本站从 Google Fonts 加载字体。
 - 我们不出售也不转让你的数据。
 - 你可以在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中申请访问、更正或删除你的数据。
 - **法律依据：**我们为提供你所请求的服务而处理你的账户数据和文件；基于保护和改进服务的正当利益处理 IP 地址和统计数据。

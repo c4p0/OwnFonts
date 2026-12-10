@@ -637,14 +637,12 @@
             <div class="form-text">{{ $t.keep_help }}</div>
             <div class="form-text" id="keepLogin">{{ $t.keep_login | safeHTML }}</div>
           </div>
-          <!-- reCAPTCHA widget -->
-        <!-- 6LcKJS0rAAAAAAH0gPJQmCTU-3kK4ZvTR2bw5TOq localhost -->
-        <!-- 6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc ownwonts.cielo.ovh
-          <div class="g-recaptcha" 
-          data-sitekey="6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc"
-               data-callback="enableSubmitButton">
+          <!-- Anti-bots sin terceros: ALTCHA invisible (prueba de trabajo en segundo
+               plano, se inicia al usar el formulario) y campo trampa oculto -->
+          <altcha-widget id="altchaWidget" challenge="/altcha/challenge" auto="onfocus" display="invisible" name="altcha"></altcha-widget>
+          <div class="of-hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" value=""></label>
           </div>
-          -->
           <button type="submit" class="btn btn-primary mt-3" id="submitButton">{{ $t.submit }}</button>
         </form>
 
@@ -737,11 +735,25 @@ document.getElementById('uploadForm').addEventListener('submit', function(e) {
   loadingIndicator.style.display = 'block';
   downloadLink.style.display = 'none';
 
-  // Ejecuta reCAPTCHA v3 antes de enviar
-  grecaptcha.ready(() => {
-    grecaptcha.execute('6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc', {action: 'submit'}).then(function(token) {
+  // Espera a que ALTCHA termine la prueba de trabajo (si no empezó al tocar el
+  // formulario, la lanza ahora); cada solución vale para un solo envío
+  const altchaReady = () => new Promise(resolve => {
+    const w = document.getElementById('altchaWidget');
+    if (!w || typeof w.getState !== 'function') return resolve();   // sin widget: el servidor decide
+    if (w.getState() === 'verified') return resolve();
+    const done = ev => {
+      if (['verified', 'error', 'expired'].includes(ev.detail?.state)) { w.removeEventListener('statechange', done); resolve(); }
+    };
+    w.addEventListener('statechange', done);
+    if (w.getState() !== 'verifying') w.verify();
+  });
+
+  altchaReady().then(() => {
+    {
       const formData = new FormData(document.getElementById('uploadForm'));
-      formData.append('g-recaptcha-response', token);
+      // La solución ya se usó: prepara una nueva para el siguiente envío
+      const w = document.getElementById('altchaWidget');
+      if (w && typeof w.reset === 'function') w.reset();
 
       // Lee la respuesta como JSON aunque el servidor/proxy devuelva HTML
       const readJson = async response => {
@@ -857,25 +869,13 @@ document.getElementById('uploadForm').addEventListener('submit', function(e) {
         loadingIndicator.style.display = 'none';
         submitButton.style.display = 'block';
       });
-    });
+    }
   });
 });
 </script>
 
-<script src="https://www.google.com/recaptcha/api.js?render=6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc"></script>
-<script>
-grecaptcha.ready(function() {
-  grecaptcha.execute('6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc', {action: 'submit'}).then(function(token) {
-    // Agrega el token a tu formulario antes de enviarlo
-    document.getElementById('uploadForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const formData = new FormData(this);
-      formData.append('g-recaptcha-response', token);
-      // ...envía el formData por fetch...
-    });
-  });
-});
-</script>
+<script type="module" src="/js/vendor/altcha-3.8.0.min.js"></script>
+<style>.of-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}</style>
 
 {{ end }}
 {{ end }}
