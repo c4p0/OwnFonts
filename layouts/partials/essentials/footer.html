@@ -1,0 +1,87 @@
+<!-- contact -->
+<!--
+<section class="section section-on-footer" {{ partial `bg-image.html` (dict `Src` "images/backgrounds/bg-dots.png" ) | safeHTMLAttr }}>
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title">Contact Info</h2>
+      </div>
+      <div class="col-lg-8 mx-auto">
+        <div class="bg-white rounded text-center p-5 shadow-down">
+          <h3 class="h4 mb-80">Contact Form</h3>
+          <form action="{{site.Params.contact_form_action}}" method="POST" class="row">
+            <div class="col-md-6">
+              <input type="text" id="name" name="name" placeholder="Full Name" class="form-control px-0 mb-4">
+            </div>
+            <div class="col-md-6">
+              <input type="email" id="email" name="email" placeholder="Email Address" class="form-control px-0 mb-4">
+            </div>
+            <div class="col-12">
+              <textarea name="message" id="message" class="form-control px-0 mb-4"
+                placeholder="Type Message Here"></textarea>
+            </div>
+            <div class="col-lg-6 col-10 mx-auto">
+              <button class="btn btn-primary w-100">send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+-->
+<!-- /contact -->
+
+<!-- footer -->
+
+
+{{ $t := partial "t.html" . }}
+<footer class="bg-dark footer-section">
+  <!--
+  <div class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h4 class="h5 text-light">Email</h4>
+          <p class="fs-6 font-secondary"><a class="text-white"
+              href="mailto:{{site.Params.contact_info.email}}">{{site.Params.contact_info.email}}</a></p>
+        </div>
+        <div class="col-md-4">
+          <h4 class="h5 text-light">Phone</h4>
+          <p class="fs-6 font-secondary"><a class="text-white"
+              href="tel:{{site.Params.contact_info.mobile}}">{{site.Params.contact_info.mobile}}</a></p>
+        </div>
+        <div class="col-md-4">
+          <h4 class="h5 text-light">Address</h4>
+          <p class="text-white fs-6 font-secondary">{{site.Params.contact_info.address}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <hr>
+   -->
+  <div class="footer-bottom text-center border-dark py-4">
+    <p class="copright text-white-50">
+      {{ site.Params.copyright | markdownify }}
+      {{ if site.Params.theme_copyright }}
+      | Developed by
+      <a class="text-light" target="_blank" rel="noopener noreferrer" href="https://github.com/c4p0">c4p0</a>
+      | Special thanks to Santiago Crespo
+      {{ end }}
+    </p>
+    <p class="footer-ownfonts text-white-50 mb-2" data-ownfonts="{{ site.Params.ownfonts_fingerprint }}">
+      {{ $t.foot_made_with }} <a class="text-light" href="{{ site.Params.ownfonts_source }}" target="_blank" rel="noopener">OwnFonts</a>
+      <span>·</span>
+      <a class="text-light" href="{{ site.Params.ownfonts_source }}" target="_blank" rel="noopener">{{ $t.foot_source }}</a>
+    </p>
+    <p class="footer-links mb-0">
+      <a class="text-light" href="{{ "/terminos/" | relLangURL }}">{{ $t.nav_terms }}</a>
+      <span class="text-white-50">·</span>
+      <a class="text-light" href="{{ "/terminos/#privacidad" | relLangURL }}">{{ $t.foot_privacy }}</a>
+      <span class="text-white-50">·</span>
+      <a class="text-light" href="{{ "/terminos/#licencia" | relLangURL }}">{{ $t.foot_license }}</a>
+    </p>
+  </div>
+</footer>
+<!-- /footer -->

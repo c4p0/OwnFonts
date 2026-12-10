@@ -1,0 +1,16 @@
+<!-- Estadísticas propias (stats.js): sin cookies; el servidor no guarda la IP -->
+<script>
+  (() => {
+    if (navigator.webdriver) return;
+    const body = JSON.stringify({
+      p: location.pathname,
+      r: document.referrer || '',
+      bl: (navigator.language || '').slice(0, 2),
+      s: new URLSearchParams(location.search).get('utm_source') || ''
+    });
+    const blob = new Blob([body], { type: 'application/json' });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/stats/hit', blob))) {
+      fetch('/api/stats/hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+    }
+  })();
+</script>

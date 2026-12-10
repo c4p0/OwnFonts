@@ -1,0 +1,154 @@
+{{ define "main" }}
+
+{{ with .Params.banner }}
+<!-- hero area -->
+<section class="hero-area bg-primary overflow-hidden" id="parallax">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <h1 class="text-white font-secondary">{{ .title | safeHTML }}</h1>
+      </div>
+    </div>
+  </div>
+  <div class="layer-bg w-100">
+    {{ partial "image.html" (dict "Src" "images/illustrations/home.svg" "Alt" "bg-shape" "Class" `w-100`) }}
+  </div>
+  <!-- social icon -->
+  <ul class="social-icon list-unstyled ms-3 ms-sm-5 mt-3 position-relative zindex-1">
+    {{ range site.Params.social }}
+    <li class="mb-3"><a class="text-white" href="{{.link | safeURL }}"><i class="{{.icon}}"></i><span class="visually-hidden">{{.title}}</span></a></li>
+    {{ end }}
+  </ul>
+  <!-- /social icon -->
+</section>
+<!-- /hero area -->
+{{ end }}
+
+{{ if .Params.service.enable }}
+{{ with .Params.service }}
+<!-- services -->
+<section class="section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title">{{ .title | markdownify }}</h2>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      {{ range $index, $item := .item }}
+      <div class="col-md-4 mb-4">
+        <!-- First button: Download file -->
+        {{ if eq $index 0 }}
+        <a href="/plantillas/plantillas.zip" 
+           class="card {{if .highlighted }} active-bg-primary {{end}} hover-shadow shadow"
+           download="plantillas.zip">
+          <div class="card-body text-center px-4 py-5">
+            <i class="{{.icon }} icon mb-5 d-inline-block"></i>
+            <h3 class="h5 mb-4">{{.title}}</h3>
+            <p>{{.content | markdownify}}</p>
+          </div>
+        </a>
+        <!-- Second button: Upload files and input text -->
+        {{ else if eq $index 1 }}
+        <a href="#" 
+           class="card {{if .highlighted }} active-bg-primary {{end}} hover-shadow shadow"
+           data-bs-toggle="modal" data-bs-target="#uploadModal">
+          <div class="card-body text-center px-4 py-5">
+            <i class="{{.icon }} icon mb-5 d-inline-block"></i>
+            <h3 class="h5 mb-4">{{.title}}</h3>
+            <p>{{.content | markdownify}}</p>
+          </div>
+        </a>
+        <!-- Third button: Replace with new font editor -->
+        {{ else }}
+        <a href="#" 
+           class="card {{if .highlighted }} active-bg-primary {{end}} hover-shadow shadow">
+          <div class="text-center mt-4">
+            <h3 class="h5 mb-4">Editor de Espaciado de Fuentes</h3>
+            <!-- Cargar fuente -->
+            <div class="controls">
+              <label for="fontUpload">Subir fuente (TTF/WOFF):</label>
+              <input type="file" id="fontUpload" accept=".ttf,.woff,.woff2" />
+            </div>
+
+            <!-- Ajustes de espaciado -->
+            <div class="controls">
+              <label for="letterSpacing">Espaciado entre letras:</label>
+              <input
+                type="range"
+                id="letterSpacing"
+                min="-5"
+                max="20"
+                value="0"
+                step="0.1"
+              />
+              <span id="letterSpacingValue">0px</span>
+            </div>
+
+            <div class="controls">
+              <label for="wordSpacing">Espaciado entre palabras:</label>
+              <input
+                type="range"
+                id="wordSpacing"
+                min="0"
+                max="50"
+                value="5"
+                step="0.1"
+              />
+              <span id="wordSpacingValue">5px</span>
+            </div>
+
+            <!-- Vista previa -->
+            <div id="fontPreview" class="mt-3">
+              Este es un texto de ejemplo para probar el espaciado.
+            </div>
+          </div>
+        </a>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<!-- /services -->
+{{ end }}
+{{ end }}
+
+<!-- Script para manejar el editor de fuentes -->
+<script>
+  document.getElementById('fontUpload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const fontName = file.name.split('.')[0];
+    const url = URL.createObjectURL(file);
+
+    // Crear una regla @font-face dinámica
+    const style = document.createElement('style');
+    style.textContent = `
+      @font-face {
+        font-family: '${fontName}';
+        src: url('${url}');
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Aplicar la fuente al texto de vista previa
+    const fontPreview = document.getElementById('fontPreview');
+    fontPreview.style.fontFamily = fontName;
+  });
+
+  document.getElementById('letterSpacing').addEventListener('input', function(e) {
+    const value = e.target.value;
+    document.getElementById('letterSpacingValue').textContent = `${value}px`;
+    document.getElementById('fontPreview').style.letterSpacing = `${value}px`;
+  });
+
+  document.getElementById('wordSpacing').addEventListener('input', function(e) {
+    const value = e.target.value;
+    document.getElementById('wordSpacingValue').textContent = `${value}px`;
+    document.getElementById('fontPreview').style.wordSpacing = `${value}px`;
+  });
+</script>
+
+{{ end }}

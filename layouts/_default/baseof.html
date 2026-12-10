@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}" class="lang-{{ site.Language.Lang }}" itemscope itemtype="http://schema.org/WebPage">
+
+<head>
+  <!-- head (don't cache it) -->
+  {{ partial "essentials/head.html" . }}
+  {{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
+
+
+  <!-- cache partial only in production -->
+  {{ if hugo.IsProduction }}
+  {{ partialCached "essentials/style.html" . site.Language.Lang }}
+  {{ else }}
+  {{ partial "essentials/style.html" . }}
+  {{ end }} 
+</head>
+
+<body>
+  <!-- cache partial only in production -->
+  {{ if hugo.IsProduction }}
+  {{ partialCached "preloader.html" . site.Language.Lang }}
+  {{ partialCached "gtm-noscript.html" . }}
+  {{ else }}
+  {{ partial "preloader.html" . }}
+  {{ end }}
+
+
+  <!-- header (don't cache it) -->
+  {{ partial "essentials/header.html" . }}
+
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <!-- cache partial only in production -->
+  {{ if hugo.IsProduction }}
+  {{ partialCached "essentials/footer.html" . site.Language.Lang }}
+  {{ partialCached "essentials/script.html" . site.Language.Lang }}
+  {{ else }}
+  {{ partial "essentials/footer.html" . }}
+  {{ partial "essentials/script.html" . }}
+  {{ end }}
+  {{ partial "stats-beacon.html" . }}
+</body>
+
+</html>

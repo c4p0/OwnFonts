@@ -1,0 +1,172 @@
+<!-- Cómo rellenar la plantilla: celdas animadas con las guías reales de la plantilla.
+     Medidas de una celda de pagina1.png (287 × 390 px): cabecera hasta 58, guías a
+     125 (mayúsculas), 189 (minúsculas) y 292 (línea base); debajo, los descendentes. -->
+{{ $t := partial "t.html" . }}
+<section class="section fill-guide-section" id="como-rellenar">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 text-center">
+        <h2 class="section-title mb-3">{{ $t.fill_title }}</h2>
+        <p class="templates-intro mx-auto">{{ $t.fill_intro }}</p>
+      </div>
+    </div>
+    <div class="row g-4 align-items-center mt-1" id="fillGuide">
+      <div class="col-lg-7">
+        <svg class="fill-cells" viewBox="0 0 861 390" role="img" aria-labelledby="fillCaptionTitle">
+          <defs>
+            <clipPath id="fillClip"><rect x="0" y="58" width="861" height="332"/></clipPath>
+          </defs>
+          <rect x="0" y="0" width="861" height="390" fill="#fff"/>
+          <!-- zonas que se resaltan en cada paso -->
+          <g clip-path="url(#fillClip)">
+            <rect class="fill-zone" data-zone="asc" x="0" y="125" width="861" height="64"/>
+            <rect class="fill-zone" data-zone="x" x="0" y="189" width="861" height="103"/>
+            <rect class="fill-zone" data-zone="desc" x="0" y="292" width="861" height="98"/>
+          </g>
+          <!-- guías de la plantilla -->
+          <line class="fill-guide fill-guide-cap" x1="0" y1="125" x2="861" y2="125"/>
+          <line class="fill-guide fill-guide-x" x1="0" y1="189" x2="861" y2="189"/>
+          <line class="fill-guide fill-guide-base" x1="0" y1="292" x2="861" y2="292"/>
+          <!-- celdas -->
+          <g class="fill-grid">
+            <rect x="1.5" y="1.5" width="858" height="387"/>
+            <line x1="0" y1="58" x2="861" y2="58"/>
+            <line x1="287" y1="0" x2="287" y2="390"/>
+            <line x1="574" y1="0" x2="574" y2="390"/>
+          </g>
+          <g class="fill-labels">
+            <text x="143.5" y="44"></text>
+            <text x="430.5" y="44"></text>
+            <text x="717.5" y="44"></text>
+          </g>
+          <g class="fill-ink">
+            <g transform="translate(0 0)"></g>
+            <g transform="translate(287 0)"></g>
+            <g transform="translate(574 0)"></g>
+          </g>
+        </svg>
+        <div class="fill-caption mt-3" aria-live="polite">
+          <h3 class="h5 mb-1" id="fillCaptionTitle"></h3>
+          <p class="mb-0" id="fillCaptionText"></p>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <ul class="fill-legend list-unstyled mb-3">
+          <li><span class="fill-swatch fill-swatch-cap"></span>{{ $t.fill_cap }}</li>
+          <li><span class="fill-swatch fill-swatch-x"></span>{{ $t.fill_x }}</li>
+          <li><span class="fill-swatch fill-swatch-base"></span>{{ $t.fill_base }}</li>
+        </ul>
+        <div class="fill-steps mb-3" role="group" aria-label="{{ $t.fill_title }}">
+          {{ range $i, $k := slice "upper" "lower" "asc" "desc" "num" "sym" }}
+          <button type="button" class="btn btn-sm fill-step" data-step="{{ $i }}"
+                  data-title="{{ index $t (printf "fill_%s_t" $k) }}" data-text="{{ index $t (printf "fill_%s_d" $k) }}">{{ index $t (printf "fill_%s_t" $k) }}</button>
+          {{ end }}
+          <button type="button" class="btn btn-sm btn-link fill-play" id="fillPlay" data-play="{{ $t.fill_play }}" data-pause="{{ $t.fill_pause }}">{{ $t.fill_pause }}</button>
+        </div>
+        <ul class="fill-tips form-text mb-0">
+          <li>{{ $t.fill_tip1 }}</li>
+          <li>{{ $t.fill_tip2 }}</li>
+          <li>{{ $t.fill_tip3 }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  // Trazos a mano alzada en coordenadas de una celda (287 × 390)
+  const P = {
+    H: ['M95 128 L93 290', 'M190 126 L192 291', 'M94 208 Q140 203 191 206'],
+    A: ['M85 291 L142 127 L200 291', 'M108 230 L178 228'],
+    E: ['M185 128 L100 129 L99 290 L190 289', 'M100 207 L170 206'],
+    a: ['M178 215 C160 185 110 190 105 240 C102 285 150 300 178 265', 'M180 195 L182 292'],
+    x: ['M105 192 L182 290', 'M182 192 L104 290'],
+    n: ['M108 190 L108 292', 'M108 232 C120 185 178 185 178 225 L178 292'],
+    b: ['M105 126 L104 291', 'M105 240 C120 190 185 195 183 245 C181 295 125 300 105 270'],
+    d: ['M182 126 L183 291', 'M182 240 C165 190 105 195 105 245 C106 295 162 300 182 270'],
+    l: ['M140 126 C138 200 136 260 152 290'],
+    g: ['M180 230 C165 185 105 190 106 235 C108 280 165 280 180 240', 'M181 192 L180 330 C178 372 120 374 104 345'],
+    p: ['M108 190 L106 365', 'M107 230 C125 185 185 190 183 240 C181 290 125 295 107 265'],
+    y: ['M105 190 L145 290', 'M185 190 L140 322 C130 352 115 362 100 360'],
+    1: ['M112 152 L160 126 L160 291'],
+    4: ['M165 291 L165 126 L95 240 L198 240'],
+    7: ['M100 128 L190 128 L125 291'],
+    '!': ['M143 126 L142 250', 'M142 285 L142 289'],
+    '?': ['M105 162 C105 113 185 113 183 160 C182 196 142 200 142 242', 'M142 285 L142 289'],
+    ',': ['M150 278 C153 300 146 322 130 338']
+  };
+  // Cada paso: caracteres y zonas resaltadas
+  const STEPS = [
+    { chars: 'HAE', zones: ['asc', 'x'] },
+    { chars: 'axn', zones: ['x'] },
+    { chars: 'bdl', zones: ['asc', 'x'] },
+    { chars: 'gpy', zones: ['x', 'desc'] },
+    { chars: '147', zones: ['asc', 'x'] },
+    { chars: '!?,', zones: ['asc', 'x', 'desc'] }
+  ];
+  const root = document.getElementById('fillGuide');
+  if (!root) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const cells = root.querySelectorAll('.fill-ink > g');
+  const labels = root.querySelectorAll('.fill-labels text');
+  const buttons = root.querySelectorAll('.fill-step');
+  const playBtn = document.getElementById('fillPlay');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let step = 0, timer = null, playing = !reduce, visible = false, run = 0;
+
+  async function show(i) {
+    const id = ++run;
+    step = i;
+    const s = STEPS[i];
+    buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    document.getElementById('fillCaptionTitle').textContent = buttons[i].dataset.title;
+    document.getElementById('fillCaptionText').textContent = buttons[i].dataset.text;
+    root.querySelectorAll('.fill-zone').forEach(z => z.classList.toggle('on', s.zones.includes(z.dataset.zone)));
+    const strokes = [];
+    [...s.chars].forEach((c, k) => {
+      labels[k].textContent = c;
+      cells[k].replaceChildren(...P[c].map(d => {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d);
+        strokes.push(p);
+        return p;
+      }));
+    });
+    if (reduce) return;
+    // Dibujo trazo a trazo, como con un rotulador
+    for (const p of strokes) {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+    }
+    for (const p of strokes) {
+      if (id !== run) return;
+      const len = p.getTotalLength();
+      const ms = Math.max(120, len * 2.2);
+      p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
+      await new Promise(r => setTimeout(r, ms + 60));
+    }
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible) timer = setTimeout(() => { show((step + 1) % STEPS.length); schedule(); }, 4200);
+  }
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? playBtn.dataset.pause : playBtn.dataset.play;
+    playBtn.setAttribute('aria-pressed', !on);
+    schedule();
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); setPlaying(false); }));
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  if (reduce) playBtn.style.display = 'none';
+  // Solo se anima mientras se ve
+  new IntersectionObserver(([e]) => {
+    const was = visible;
+    visible = e.isIntersecting;
+    if (visible && !was) { show(step); schedule(); } else if (!visible) clearTimeout(timer);
+  }, { threshold: 0.3 }).observe(root);
+  show(0);
+})();
+</script>

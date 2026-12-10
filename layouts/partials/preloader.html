@@ -1,0 +1,27 @@
+{{/* Loader de OwnFonts: la «Of» del logo (Playball, OFL) se escribe a mano
+     sobre el círculo morado, se rellena y vuelve a empezar. Sustituye al
+     preloader del módulo gethugothemes (mismo [preloader] enable en params). */}}
+{{ if site.Params.preloader.enable }}
+{{- $l := index site.Data.ui site.Language.Lang | default dict -}}
+{{- $es := index site.Data.ui "es" -}}
+<div class="preloader" role="status" aria-label="{{ $l.st_loading | default $es.st_loading }}">
+  {{ partial "components/of-loader.html" (dict "size" 96) }}
+  {{ partial "components/of-loader-css.html" . }}
+  <style>
+    .preloader { transition: opacity .3s ease; }
+    .preloader.is-done { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .preloader { transition: none; } }
+  </style>
+</div>
+<script>
+  (function () {
+    "use strict";
+    window.addEventListener("load", function () {
+      var p = document.querySelector(".preloader");
+      if (!p) return;
+      p.classList.add("is-done");
+      setTimeout(function () { p.style.display = "none"; }, 350);
+    });
+  })();
+</script>
+{{ end }}

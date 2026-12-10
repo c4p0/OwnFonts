@@ -1,0 +1,28 @@
+# Dependencias
+node_modules/
+
+# Datos de runtime (subidas, temporales y fuentes generadas por usuarios)
+uploads/
+temp_tiles/
+ownfonts/svg/
+public/fonts/
+
+# Hugo
+.hugo_build.lock
+
+# Editor / sistema
+.history/
+.DS_Store
+*.log
+.env
+
+# Caché de recursos procesados por Hugo (se regenera al compilar)
+resources/_gen/
+__pycache__/
+storage/
+
+# Caché de npm (la carpeta personal del usuario ownfonts es /opt/ownfonts)
+.npm/
+
+# Caché de compilación local (CACHE_DIR=./.cache)
+.cache/

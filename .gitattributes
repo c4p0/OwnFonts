@@ -1,0 +1,8 @@
+# Lo marcado con export-ignore no se publica en el repositorio público
+# (scripts/publish-public.sh usa git archive, que respeta estas marcas).
+/public export-ignore
+/hugo_stats.json export-ignore
+/.vscode export-ignore
+/scripts/deploy.sh export-ignore
+/scripts/backup-data.sh export-ignore
+/scripts/systemd export-ignore

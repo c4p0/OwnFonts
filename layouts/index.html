@@ -1,0 +1,972 @@
+{{ define "main" }}
+{{ $t := partial "t.html" . }}
+
+{{ with .Params.banner }}
+<!-- hero area -->
+<section class="hero-area bg-primary overflow-hidden" id="parallax">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <h1 class="text-white hero-title">{{ .title | safeHTML }}</h1>
+        {{ with .subtitle }}<p class="hero-subtitle">{{ . | safeHTML }}</p>{{ end }}
+        <div class="hero-actions">
+          <a href="#plantillas" class="btn btn-hero-primary">{{ $t.hero_choose }}</a>
+          <a href="#" class="btn btn-hero-secondary" data-bs-toggle="modal" data-bs-target="#uploadModal">{{ $t.hero_upload }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="layer-bg w-100">
+    {{ partial "image.html" (dict "Src" "images/illustrations/home.svg" "Alt" "bg-shape" "Class" `w-100`) }}
+  </div>
+  <!-- layers
+  <div class="layer" id="l2">
+    <img src="{{`images/illustrations/dots-cyan.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l3">
+    <img src="{{`images/illustrations/leaf-orange.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l4">
+    <img src="{{`images/illustrations/dots-orange.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l5">
+    <img src="{{`images/illustrations/leaf-yellow.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l6">
+    <img src="{{`images/illustrations/leaf-cyan.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l7">
+    <img src="{{`images/illustrations/dots-group-orange.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l8">
+    <img src="{{`images/illustrations/leaf-pink-round.svg` | relURL}}" alt="bg-shape">
+  </div>
+  <div class="layer" id="l9">
+    <img src="{{`images/illustrations/leaf-cyan-2.svg` | relURL}}" alt="bg-shape">
+  </div>
+-->
+  <!-- social icon -->
+  <ul class="social-icon list-unstyled ms-3 ms-sm-5 mt-3 position-relative zindex-1">
+    {{ range site.Params.social }}
+    <li class="mb-3"><a class="text-white" href="{{.link | safeURL }}"><i class="{{.icon}}"></i><span class="visually-hidden">{{.title}}</span></a></li>
+    {{ end }}
+  </ul>
+  <!-- /social icon -->
+</section>
+<!-- /hero area -->
+{{ end }}
+
+
+
+
+{{ if .Params.skill.enable }}
+{{ with .Params.skill }}
+<!-- skills -->
+<section class="section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-title">{{ .title | markdownify }}</h2>
+      </div>
+      {{ range .item }}
+      <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="card shadow text-center">
+          <div class="position-relative rounded-top progress-wrapper" data-color="{{.color}}">
+            <div class="wave" data-progress="{{.progress}}"></div>
+          </div>
+          <div class="card-footer bg-white p-4">
+            <h3 class="h5 card-title m-0">{{.title }} ({{.progress}})</h3>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<!-- /skills -->
+{{ end }}
+{{ end }}
+
+{{ if .Params.experience.enable }}
+{{ with .Params.experience }}
+<!-- experience -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-around">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-title">{{ .title | markdownify }}</h2>
+      </div>
+      {{ range .item }}
+      <div class="col-lg-3 col-md-4 text-center">
+        {{ partial "image.html" (dict "Src" .logo "Alt" "icon") }}
+        <p class="mb-0">{{.duration}}</p>
+        <h3 class="h5">{{.title }}</h3>
+        <h4 class="h6 text-light">{{.company }}</h4>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<!-- /experience -->
+{{ end }}
+{{ end }}
+
+{{ if .Params.education.enable }}
+{{ with .Params.education }}
+<!-- education -->
+<section class="section position-relative">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-title">{{ .title | markdownify }}</h2>
+      </div>
+      {{ range .item }}
+      <div class="col-lg-6 col-md-6 mb-80">
+        <div class="d-flex">
+          <div class="me-lg-5 me-3">
+            <i class="ti-medall icon icon-light icon-bg bg-white shadow rounded-circle d-block"></i>
+          </div>
+          <div>
+            <p class="text-dark mb-1">{{.year}}</p>
+            <h3 class="h5">{{ .title }}</h3>
+            <p class="mb-0 text-light">{{.academy}}</p>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  <!-- bg image -->
+  {{ partial "image.html" (dict "Src" "images/backgrounds/education-bg.png" "Alt" "bg-image" "Class" `edu-bg-image
+  w-100`) }}
+</section>
+<!-- /education -->
+{{ end }}
+{{ end }}
+
+{{ if .Params.about.enable }}
+<!-- about -->
+<section class="section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto text-center">
+        {{ with .Params.about }}
+        <p class="font-secondary lead text-dark">{{.content | markdownify}}</p>
+        {{ if .button.enable }}
+        {{ with .button }}
+        <a href="{{ .URL | absURL }}" class="btn btn-transparent">{{.label}}</a>
+        {{ end }}
+        {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /about -->
+{{ end }}
+
+{{ if .Params.service.enable }}
+{{ with .Params.service }}
+<!-- services -->
+<section class="section" id="como-funciona">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title">{{ .title | markdownify }}</h2>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      {{ range $index, $item := .item }}
+      <div class="col-md-4 mb-4">
+        {{ if eq $index 0 }}
+        <a href="#plantillas" class="card step-card h-100">
+        {{ else if eq $index 1 }}
+        <a href="#" class="card step-card h-100" data-bs-toggle="modal" data-bs-target="#uploadModal">
+        {{ else }}
+        <a href="#probador" class="card step-card h-100">
+        {{ end }}
+          <div class="card-body text-center px-4 py-5">
+            <span class="step-number">{{ add $index 1 }}</span>
+            <i class="{{ .icon }} icon step-icon d-inline-block"></i>
+            <h3 class="h5 mb-3">{{ .title }}</h3>
+            <p class="mb-0">{{ .content | markdownify }}</p>
+          </div>
+        </a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "fill-guide.html" $ }}
+
+<!-- plantillas -->
+<section class="section templates-section" id="plantillas">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title mb-3">{{ $t.tpl_title }}</h2>
+        <p class="templates-intro mx-auto">{{ $t.tpl_intro }}</p>
+      </div>
+    </div>
+    {{ range $g := site.Data.grupos_plantillas }}
+    {{ if ne $g "latino" }}
+    {{ $gt := index $t.tpl_groups $g | default dict }}
+    <div class="row">
+      <div class="col-12 text-center templates-group" id="plantillas-{{ $g }}">
+        <h3 class="templates-group-title">{{ $gt.title }}</h3>
+        <p class="templates-intro mx-auto">{{ $gt.intro }}</p>
+      </div>
+    </div>
+    {{ end }}
+    <div class="row justify-content-center g-4">
+      {{ range where site.Data.plantillas "group" $g }}
+      {{ $tx := index $t.tpl .id | default dict }}
+      {{ $name := $tx.name | default .name }}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card template-card h-100">
+          <img src="{{ .preview }}" class="template-preview" alt="{{ replace $t.tpl_preview_alt "{name}" $name }}" loading="lazy" width="360" height="579">
+          <div class="card-body d-flex flex-column">
+            <span class="template-summary">{{ $tx.summary | default .summary }}</span>
+            <h3 class="h5 mb-2">{{ $name }}</h3>
+            <p class="template-meta mb-2">{{ .pages }} {{ cond (eq (int .pages) 1) $t.page_one $t.page_many }} · {{ .characters }} {{ $t.characters }}</p>
+            <p class="template-desc">{{ $tx.description | default .description }}</p>
+            <div class="mt-auto d-grid gap-2">
+              <a href="{{ .pdf }}" download class="btn btn-primary">{{ $t.tpl_download }}</a>
+              <a href="#" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#uploadModal" data-template="{{ .id }}">{{ $t.tpl_upload }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+<!-- /plantillas -->
+
+<!-- probador de fuentes -->
+<section class="section tester-section" id="probador">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="section-title text-center">{{ $t.tester_title }}</h2>
+        <div class="card tester-card">
+          <div class="card-body p-4">
+            <div class="row g-3 align-items-end">
+              <div class="col-sm-5">
+                <label for="font-upload" class="btn btn-primary w-100 mb-0">{{ $t.tester_load }}</label>
+                <input type="file" id="font-upload" accept=".ttf,.otf,.woff,.woff2" style="display: none;">
+              </div>
+              <div class="col-sm-7">
+                <label for="font-family" class="form-label">{{ $t.tester_font }}</label>
+                <select id="font-family" class="form-select">
+                  <option value="'Arial', sans-serif">Arial</option>
+                  <option value="'Times New Roman', serif">Times New Roman</option>
+                  {{ with site.Data.fuentes_libres }}
+                  <optgroup label="{{ $t.tester_free }}">
+                    {{ range . }}<option value="'{{ .family }}', sans-serif"{{ if eq .name "Playball" }} selected{{ end }}>{{ .name }}</option>
+                    {{ end }}
+                  </optgroup>
+                  {{ end }}
+                </select>
+              </div>
+              <div class="col-12">
+                <textarea id="font-text" class="form-control tester-text" rows="3" style="font-family: 'Libre-Playball', sans-serif;" aria-label="{{ $t.tester_text_label }}">{{ $t.tester_sample }}</textarea>
+              </div>
+              <div class="col-12 form-text tester-credit" id="fontCredit" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /probador de fuentes -->
+
+{{ with site.Data.fuentes_libres }}
+<!-- Fuentes libres del probador (static/fuentes-libres). Solo las OFL se pueden
+     descargar; el resto se muestra con su crédito y enlace a la página original -->
+<style>
+  {{ range . }}@font-face { font-family: '{{ .family }}'; src: url('/fuentes-libres/{{ .woff2 }}') format('woff2'); font-display: swap; }
+  {{ end }}
+</style>
+<script>
+  window.ownfontsFreeFonts = {{ . | jsonify | safeJS }};
+</script>
+{{ end }}
+
+<!-- fuentes de la comunidad -->
+<section class="section community-section" id="comunidad" style="display:none">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="section-title text-center mb-2">{{ $t.community_title }}</h2>
+        <p class="text-center form-text mb-4">{{ $t.community_hint }}</p>
+        <ul class="list-unstyled community-list mb-0" id="communityList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section community-section" id="mis-fuentes" style="display:none">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="section-title text-center mb-2">{{ $t.my_title }}</h2>
+        <p class="text-center form-text mb-4" id="myFontsHint">{{ $t.my_hint }}</p>
+        <ul class="list-unstyled community-list mb-0" id="myFontsList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "editor.html" . }}
+
+{{ partial "auth.html" . }}
+
+<!-- Script para manejar la carga de fuentes -->
+<script>
+  document.getElementById('font-upload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const fontName = file.name.split('.')[0];
+    const url = URL.createObjectURL(file);
+
+    // Crear una regla @font-face dinámica
+    const style = document.createElement('style');
+    style.textContent = `
+      @font-face {
+        font-family: '${fontName}';
+        src: url('${url}') format('${getFontFormat(file.name)}');
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Agregar la nueva fuente al selector
+    const select = document.getElementById('font-family');
+    const option = document.createElement('option');
+    option.value = `'${fontName}', sans-serif`;
+    option.textContent = fontName;
+    select.appendChild(option);
+
+    // Seleccionar la nueva fuente
+    select.value = option.value;
+    document.getElementById('font-text').style.fontFamily = option.value;
+  });
+
+  // Crédito y licencia de la fuente libre elegida en el probador
+  (function () {
+    const select = document.getElementById('font-family');
+    const credit = document.getElementById('fontCredit');
+    const show = () => {
+      const f = (window.ownfontsFreeFonts || []).find(x => select.value === `'${x.family}', sans-serif`);
+      credit.replaceChildren();
+      if (!f) return;
+      const link = (href, text) => Object.assign(document.createElement('a'), { href, textContent: text, target: '_blank', rel: 'noopener' });
+      const license = f.licenseKey ? tf(f.licenseKey) : f.license;
+      credit.append(`${f.name}${f.author ? ` ${tf('credit_by', { author: f.author })}` : ''} · ${license} · `, link(f.source, tf('credit_source')));
+      if (f.ttf) {
+        credit.append(' · ', Object.assign(link(`/fuentes-libres/${f.ttf}`, tf('credit_ttf')), { download: '' }), ' · ', link(`/fuentes-libres/${f.licenseFile}`, tf('credit_license')));
+      }
+    };
+    select.addEventListener('change', show);
+    show();
+  })();
+
+  // Fuentes compartidas por la comunidad (GET /community-fonts)
+  window.loadCommunityFonts = async function() {
+    let fonts = [];
+    try {
+      fonts = (await (await fetch('/community-fonts', { cache: 'no-store' })).json()).fonts || [];
+    } catch (err) {
+      return;
+    }
+    const select = document.getElementById('font-family');
+    let group = document.getElementById('community-fonts');
+    if (!group) {
+      group = document.createElement('optgroup');
+      group.id = 'community-fonts';
+      group.label = tf('community_title');
+      select.appendChild(group);
+    }
+    renderCommunityList(fonts);
+    // Quitar del selector las que ya no existen
+    for (const opt of [...group.querySelectorAll('option')]) {
+      if (!fonts.some(f => f.name === opt.dataset.name)) opt.remove();
+    }
+    for (const f of fonts) {
+      const family = `OwnFonts-${f.name}`;
+      if (document.querySelector(`#community-fonts option[data-name="${f.name}"]`)) continue;
+      const src = (f.woff2 ? `url('${f.woff2}') format('woff2'), ` : '') + `url('${f.ttf}') format('truetype')`;
+      const face = new FontFace(family, src);
+      face.load().then(loaded => document.fonts.add(loaded)).catch(() => {});
+      const option = document.createElement('option');
+      option.value = `'${family}', sans-serif`;
+      option.dataset.name = f.name;
+      option.textContent = f.author ? `${f.name} — ${f.author}` : f.name;
+      group.appendChild(option);
+    }
+    group.hidden = group.children.length === 0;
+  };
+  // Lista con autor y botón "Quitar" (dueño o admin)
+  function renderCommunityList(fonts) {
+    const menuItem = document.getElementById('sectionsCommunity');
+    if (menuItem) menuItem.style.display = fonts.length ? '' : 'none';
+    const list = document.getElementById('communityList');
+    list.replaceChildren();
+    for (const f of fonts) {
+      const li = document.createElement('li');
+      li.className = 'community-item';
+      const sample = document.createElement('span');
+      sample.className = 'community-sample';
+      sample.style.fontFamily = `'OwnFonts-${f.name}', sans-serif`;
+      sample.textContent = f.name;
+      const meta = document.createElement('span');
+      meta.className = 'community-meta';
+      meta.textContent = `${f.author ? `${tf('community_by', { author: f.author })} · ` : ''}CC BY 4.0`;
+      li.append(sample, meta);
+      const actions = document.createElement('span');
+      actions.className = 'community-actions';
+      const dl = document.createElement('a');
+      dl.className = 'btn btn-sm btn-outline-primary';
+      dl.href = `/download?file=${f.name}.ttf`;
+      dl.textContent = tf('download');
+      actions.appendChild(dl);
+      if (f.canDelete) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-sm btn-outline-danger';
+        del.textContent = tf('remove');
+        del.addEventListener('click', async () => {
+          if (!confirm(tf('community_confirm', { name: f.name }))) return;
+          const r = await fetch(`/api/community-fonts/${encodeURIComponent(f.name)}`, { method: 'DELETE' });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok) alert(data.error || tf('community_remove_fail'));
+          window.loadCommunityFonts();
+        });
+        actions.appendChild(del);
+      }
+      li.appendChild(actions);
+      list.appendChild(li);
+    }
+    document.getElementById('comunidad').style.display = fonts.length ? '' : 'none';
+  }
+
+  window.loadCommunityFonts();
+
+  // Con sesión se puede compartir; al cambiar la sesión cambian los permisos de "Quitar"
+  document.addEventListener('ownfonts:auth', e => {
+    const share = document.getElementById('shareInput');
+    share.disabled = !e.detail;
+    if (!e.detail) share.checked = false;
+    document.getElementById('shareLogin').style.display = e.detail ? 'none' : '';
+    window.loadCommunityFonts();
+  });
+
+  // Fuentes guardadas en la cuenta (privadas): lista y probador
+  window.loadMyFonts = async function() {
+    const section = document.getElementById('mis-fuentes');
+    const select = document.getElementById('font-family');
+    let group = document.getElementById('my-fonts');
+    if (!group) {
+      group = document.createElement('optgroup');
+      group.id = 'my-fonts';
+      group.label = tf('my_title');
+      select.insertBefore(group, document.getElementById('community-fonts'));
+    }
+    let data = { fonts: [] };
+    if (window.ownfontsUser) {
+      try { data = await (await fetch('/api/my-fonts', { cache: 'no-store' })).json(); } catch (err) {}
+    }
+    const fonts = data.fonts || [];
+    group.replaceChildren();
+    const list = document.getElementById('myFontsList');
+    list.replaceChildren();
+    for (const f of fonts) {
+      const family = `OwnFontsMine-${f.name}-${f.ttf.split('v=')[1] || ''}`;
+      const src = (f.woff2 ? `url('${f.woff2}') format('woff2'), ` : '') + `url('${f.ttf}') format('truetype')`;
+      new FontFace(family, src).load().then(loaded => document.fonts.add(loaded)).catch(() => {});
+      const option = new Option(f.name, `'${family}', sans-serif`);
+      group.appendChild(option);
+
+      const li = document.createElement('li');
+      li.className = 'community-item';
+      const sample = Object.assign(document.createElement('span'), { className: 'community-sample', textContent: f.name });
+      sample.style.fontFamily = `'${family}', sans-serif`;
+      const meta = Object.assign(document.createElement('span'), { className: 'community-meta', textContent: new Date(f.created).toLocaleDateString(document.documentElement.lang) });
+      const actions = Object.assign(document.createElement('span'), { className: 'community-actions' });
+      for (const ext of f.formats) {
+        actions.appendChild(Object.assign(document.createElement('a'), {
+          className: 'btn btn-sm btn-outline-primary', href: `/api/my-fonts/${f.name}.${ext}?download=1`, textContent: ext.toUpperCase()
+        }));
+      }
+      const button = (text, cls, onClick) => {
+        const b = Object.assign(document.createElement('button'), { type: 'button', className: `btn btn-sm ${cls}`, textContent: text });
+        b.addEventListener('click', onClick);
+        actions.appendChild(b);
+      };
+      if (f.edit) button(tf('my_edit'), 'btn-outline-primary', () => window.ownfontsEditorOpen?.(f.edit));
+      button(tf('my_share'), 'btn-outline-success', async () => {
+        if (!confirm(tf('my_share_confirm', { name: f.name }))) return;
+        const r = await fetch(`/api/my-fonts/${encodeURIComponent(f.name)}/share`, { method: 'POST' });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) alert(d.error || tf('community_remove_fail'));
+        window.loadMyFonts();
+        window.loadCommunityFonts();
+      });
+      button(tf('remove'), 'btn-outline-danger', async () => {
+        if (!confirm(tf('my_confirm', { name: f.name }))) return;
+        const r = await fetch(`/api/my-fonts/${encodeURIComponent(f.name)}`, { method: 'DELETE' });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) alert(d.error || tf('community_remove_fail'));
+        window.loadMyFonts();
+      });
+      li.append(sample, meta, actions);
+      list.appendChild(li);
+    }
+    group.hidden = !fonts.length;
+    document.getElementById('myFontsHint').textContent = tf('my_hint', { n: fonts.length, max: data.max || 20 });
+    section.style.display = fonts.length ? '' : 'none';
+    const menuItem = document.getElementById('sectionsMine');
+    if (menuItem) menuItem.style.display = fonts.length ? '' : 'none';
+  };
+
+  // Compartir y guardar en la cuenta se excluyen: marcar una desmarca la otra
+  const onReady = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+  onReady(() => {
+    document.getElementById('shareInput').addEventListener('change', e => { if (e.target.checked) document.getElementById('keepInput').checked = false; });
+    document.getElementById('keepInput').addEventListener('change', e => { if (e.target.checked) document.getElementById('shareInput').checked = false; });
+  });
+
+  // Con sesión se puede guardar la fuente en la cuenta
+  document.addEventListener('ownfonts:auth', e => onReady(() => {
+    const keep = document.getElementById('keepInput');
+    keep.disabled = !e.detail;
+    if (!e.detail) keep.checked = false;
+    document.getElementById('keepLogin').style.display = e.detail ? 'none' : '';
+    window.loadMyFonts();
+  }));
+
+  // Actualizar el texto con la fuente seleccionada
+  document.getElementById('font-family').addEventListener('change', function(e) {
+    const selectedFont = e.target.value;
+    document.getElementById('font-text').style.fontFamily = selectedFont;
+  });
+
+  function getFontFormat(filename) {
+    const ext = filename.split('.').pop().toLowerCase();
+    if (ext === 'ttf') return 'truetype';
+    if (ext === 'otf') return 'opentype';
+    if (ext === 'woff') return 'woff';
+    if (ext === 'woff2') return 'woff2';
+    return 'truetype';
+  }
+</script>
+
+<!-- Modal for file upload -->
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="uploadModalLabel">{{ $t.up_title }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ $t.close }}"></button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadForm" enctype="multipart/form-data" method="POST" action="/upload">
+          <div class="mb-3">
+            <label for="textInput" class="form-label">{{ $t.up_name }}</label>
+            <input type="text" class="form-control" id="textInput" name="textInput" required>
+          </div>
+          <div class="mb-3">
+            <label for="templateSelect" class="form-label">{{ $t.up_template }}</label>
+            <select class="form-select" id="templateSelect" name="template" required>
+              {{ range $g := site.Data.grupos_plantillas }}
+              <optgroup label="{{ (index $t.tpl_groups $g | default dict).title }}">
+              {{ range where site.Data.plantillas "group" $g }}
+              {{ $name := (index $t.tpl .id | default dict).name | default .name }}
+              <option value="{{ .id }}" data-pages="{{ .pages }}" data-name="{{ $name }}"{{ if eq .id "completa" }} selected{{ end }}>{{ $name }} ({{ .pages }} {{ cond (eq (int .pages) 1) $t.page_one $t.page_many }})</option>
+              {{ end }}
+              </optgroup>
+              {{ end }}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="file1" class="form-label" id="file1Label">{{ replace $t.up_page "{n}" "1" }}</label>
+            <input type="file" class="form-control" id="file1" name="file1" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" required>
+            <div role="note" style="background:#eef6ff;border-left:4px solid #41228e;border-radius:4px;padding:8px 12px;margin:0 0 8px;font-size:.875rem;line-height:1.4;"><strong>{{ $t.up_tip_strong }}</strong> {{ $t.up_tip }}</div>
+            <div class="form-text" id="file1Help">{{ replace $t.up_help_multi "{pages}" "3" }}</div>
+          </div>
+          {{ range $n := seq 2 5 }}
+          <div class="mb-3 page-group" id="file{{ $n }}Group">
+            <label for="file{{ $n }}" class="form-label">{{ replace $t.up_page "{n}" (string $n) }}</label>
+            <input type="file" class="form-control" id="file{{ $n }}" name="file{{ $n }}" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf">
+          </div>
+          {{ end }}
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="shareInput" name="share" value="on" disabled>
+            <label class="form-check-label" for="shareInput"><strong>{{ $t.share_strong }}</strong>
+              {{ replace $t.share_license "{terms}" ("/terminos/#compartidas" | relLangURL) | safeHTML }}</label>
+            <div class="form-text">{{ $t.share_help }}</div>
+            <div class="form-text" id="shareLogin">{{ $t.share_login | safeHTML }}</div>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="keepInput" name="keep" value="on" disabled>
+            <label class="form-check-label" for="keepInput"><strong>{{ $t.keep_strong }}</strong></label>
+            <div class="form-text">{{ $t.keep_help }}</div>
+            <div class="form-text" id="keepLogin">{{ $t.keep_login | safeHTML }}</div>
+          </div>
+          <!-- reCAPTCHA widget -->
+        <!-- 6LcKJS0rAAAAAAH0gPJQmCTU-3kK4ZvTR2bw5TOq localhost -->
+        <!-- 6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc ownwonts.cielo.ovh
+          <div class="g-recaptcha" 
+          data-sitekey="6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc"
+               data-callback="enableSubmitButton">
+          </div>
+          -->
+          <button type="submit" class="btn btn-primary mt-3" id="submitButton">{{ $t.submit }}</button>
+        </form>
+
+        <!-- Indicador visual -->
+        <div id="loadingIndicator" class="text-center mt-3" style="display: none;">
+          <div class="d-inline-block mb-2" role="status">
+            {{ partial "components/of-loader.html" (dict "size" 72) }}
+            <span class="visually-hidden">{{ $t.processing_sr }}</span>
+          </div>
+          {{ partial "components/of-loader-css.html" . }}
+          <p>{{ $t.processing }}</p>
+        </div>
+
+        <!-- Contenedor para el enlace de descarga -->
+        <div id="downloadLink" class="text-center mt-3" style="display: none;">
+          <p class="mb-2">{{ $t.dl_title }}</p>
+          <p class="form-text mb-2" id="fontExpiry"></p>
+          <div id="downloadButtons" class="d-flex flex-wrap justify-content-center gap-2"></div>
+          <p class="form-text mt-2 mb-0">{{ $t.dl_formats_help }}</p>
+          <div id="missingBox" class="mt-3" style="display:none">
+            <p class="form-text mb-1" id="missingTitle"></p>
+            <p class="missing-chars mb-0" id="missingChars"></p>
+          </div>
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+            <button type="button" class="btn btn-outline-primary" id="specimenGenerated" style="display:none">{{ $t.dl_specimen }}</button>
+            <button type="button" class="btn btn-outline-success" id="keepGenerated" style="display:none">{{ $t.dl_keep }}</button>
+            <button type="button" class="btn btn-outline-primary" id="editGenerated" style="display:none">{{ $t.dl_edit }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Selector de plantilla: muestra tantos campos como páginas tenga
+const templateSelect = document.getElementById('templateSelect');
+const selectedTemplate = () => {
+  const opt = templateSelect.selectedOptions[0];
+  return { id: opt.value, name: opt.dataset.name, pages: parseInt(opt.dataset.pages, 10) };
+};
+const updateTemplateFields = () => {
+  const { pages } = selectedTemplate();
+  ['file2', 'file3', 'file4', 'file5'].forEach((id, i) => {
+    const show = pages >= i + 2;
+    document.getElementById(`${id}Group`).style.display = show ? '' : 'none';
+    if (!show) document.getElementById(id).value = '';
+  });
+  document.getElementById('file1Label').textContent = pages === 1 ? tf('up_scanned') : tf('up_page', { n: 1 });
+  document.getElementById('file1Help').textContent = pages === 1 ? tf('up_help_single') : tf('up_help_multi', { pages });
+};
+templateSelect.addEventListener('change', updateTemplateFields);
+// Los botones "Subir esta plantilla" preseleccionan la suya
+document.getElementById('uploadModal').addEventListener('show.bs.modal', e => {
+  const id = e.relatedTarget?.dataset?.template;
+  if (id) templateSelect.value = id;
+  updateTemplateFields();
+});
+updateTemplateFields();
+
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Validación en el cliente: tipos y número de archivos según la plantilla
+  const tpl = selectedTemplate();
+  const picked = ['file1', 'file2', 'file3', 'file4', 'file5'].slice(0, tpl.pages).map(id => document.getElementById(id).files[0]);
+  const isPdfFile = f => f && /\.pdf$/i.test(f.name);
+  if (picked.some(f => f && !/\.(png|jpe?g|pdf)$/i.test(f.name))) {
+    alert(tf('err_types'));
+    return;
+  }
+  if (picked.some(f => f && f.size > 50 * 1024 * 1024)) {
+    alert(tf('err_size'));
+    return;
+  }
+  const allPages = picked.every(Boolean);
+  const singlePdf = isPdfFile(picked[0]) && picked.slice(1).every(f => !f);
+  if (!allPages && !singlePdf) {
+    alert(tpl.pages === 1
+      ? tf('err_single')
+      : tf('err_pages', { name: tpl.name, pages: tpl.pages, page1: tf('up_page', { n: 1 }) }));
+    return;
+  }
+
+  const submitButton = this.querySelector('button[type="submit"]');
+  submitButton.style.display = 'none';
+
+  const loadingIndicator = document.getElementById('loadingIndicator');
+  const downloadLink = document.getElementById('downloadLink');
+  loadingIndicator.style.display = 'block';
+  downloadLink.style.display = 'none';
+
+  // Ejecuta reCAPTCHA v3 antes de enviar
+  grecaptcha.ready(() => {
+    grecaptcha.execute('6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc', {action: 'submit'}).then(function(token) {
+      const formData = new FormData(document.getElementById('uploadForm'));
+      formData.append('g-recaptcha-response', token);
+
+      // Lee la respuesta como JSON aunque el servidor/proxy devuelva HTML
+      const readJson = async response => {
+        const text = await response.text();
+        try {
+          return JSON.parse(text);
+        } catch (err) {
+          return { success: false, error: tf('err_server_status', { status: `${response.status} ${response.statusText}` }) };
+        }
+      };
+
+      // La generación tarda 1-2 min: /upload devuelve un jobId y se consulta /status
+      const waitForJob = async statusUrl => {
+        const deadline = Date.now() + 10 * 60 * 1000;
+        while (Date.now() < deadline) {
+          await new Promise(r => setTimeout(r, 3000));
+          let job;
+          try {
+            job = await readJson(await fetch(statusUrl, { cache: 'no-store' }));
+          } catch (err) {
+            continue; // fallo de red puntual: reintentar
+          }
+          if (job.status !== 'processing') return job;
+        }
+        return { success: false, error: tf('err_too_long') };
+      };
+
+      fetch('/upload', {
+        method: 'POST',
+        body: formData,
+      })
+      .then(readJson)
+      .then(result => (result.success && result.statusUrl) ? waitForJob(result.statusUrl) : result)
+      .then(result => {
+        if (result.success) {
+          alert(tf('gen_ok', { name: result.fontName }));
+          const buttons = document.getElementById('downloadButtons');
+          buttons.replaceChildren();
+          const downloads = result.downloads?.length
+            ? result.downloads
+            : [{ format: 'TTF', file: result.fontFile, url: result.downloadUrl }];
+          for (const d of downloads) {
+            const a = document.createElement('a');
+            a.className = 'btn btn-success';
+            a.href = d.url;
+            a.setAttribute('download', d.file);
+            a.textContent = tf('dl_format', { format: d.format });
+            buttons.appendChild(a);
+          }
+          const expiry = document.getElementById('fontExpiry');
+          expiry.textContent = result.shared
+            ? tf('shared_done')
+            : result.kept ? tf('kept_done') : tf('expiry', { hours: result.expiresInHours || 72 });
+          if (result.keepFailed) expiry.textContent += ` ${result.keepFailed}`;
+          if (result.shared && window.loadCommunityFonts) window.loadCommunityFonts();
+          if (result.kept) window.loadMyFonts?.();
+          // Caracteres de la plantilla que quedaron sin dibujo
+          const missing = result.missing || [];
+          document.getElementById('missingBox').style.display = '';
+          document.getElementById('missingTitle').textContent = missing.length
+            ? tf('res_missing', { n: missing.length }) : tf('res_complete');
+          document.getElementById('missingChars').textContent = missing.join(' ');
+          // Muestra en PDF y guardar en la cuenta (con el token de edición)
+          const withToken = (path, opts = {}) => fetch(`/api/editor/${result.edit.id}${path}`,
+            { ...opts, headers: { 'X-Edit-Token': result.edit.token, ...(opts.headers || {}) } });
+          const specimenBtn = document.getElementById('specimenGenerated');
+          specimenBtn.style.display = result.edit ? '' : 'none';
+          specimenBtn.onclick = async () => {
+            specimenBtn.disabled = true;
+            const r = await withToken('/export/pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+            specimenBtn.disabled = false;
+            if (!r.ok) return alert(tf('st_dl_fail'));
+            const url = URL.createObjectURL(await r.blob());
+            const a = Object.assign(document.createElement('a'), { href: url, download: `${result.fontName}.pdf` });
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+          };
+          const keepBtn = document.getElementById('keepGenerated');
+          const canKeep = () => result.edit && !result.shared && !result.kept && window.ownfontsUser;
+          keepBtn.style.display = canKeep() ? '' : 'none';
+          document.addEventListener('ownfonts:auth', () => { keepBtn.style.display = canKeep() ? '' : 'none'; });
+          keepBtn.onclick = async () => {
+            const r = await withToken('/keep', { method: 'POST' });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok || !d.success) return alert(d.error || tf('st_save_fail'));
+            result.kept = true;
+            keepBtn.style.display = 'none';
+            expiry.textContent = tf('kept_done');
+            // Los archivos pasaron a la cuenta: los enlaces de descarga cambian
+            for (const a of buttons.querySelectorAll('a')) a.href = `/api/my-fonts/${a.getAttribute('download')}?download=1`;
+            window.loadMyFonts?.();
+          };
+          // Editor: recordar la fuente (token de edición) y ofrecer abrirla
+          const editBtn = document.getElementById('editGenerated');
+          editBtn.style.display = result.edit ? '' : 'none';
+          if (result.edit && window.ownfontsEditorAdd) {
+            window.ownfontsEditorAdd(result.edit, result.fontName, false);
+            editBtn.onclick = () => {
+              bootstrap.Modal.getInstance(document.getElementById('uploadModal'))?.hide();
+              window.ownfontsEditorAdd(result.edit, result.fontName, true);
+            };
+          }
+          downloadLink.style.display = 'block';
+        } else {
+          alert(tf('err_prefix') + result.error);
+        }
+      })
+      .catch(error => {
+        console.error('Error al enviar los archivos:', error);
+        alert(tf('err_connect', { msg: error.message }));
+      })
+      .finally(() => {
+        loadingIndicator.style.display = 'none';
+        submitButton.style.display = 'block';
+      });
+    });
+  });
+});
+</script>
+
+<script src="https://www.google.com/recaptcha/api.js?render=6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc"></script>
+<script>
+grecaptcha.ready(function() {
+  grecaptcha.execute('6LeKCTorAAAAAGx6LDk75qPSdIdgT6r4XzH1DwAc', {action: 'submit'}).then(function(token) {
+    // Agrega el token a tu formulario antes de enviarlo
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      formData.append('g-recaptcha-response', token);
+      // ...envía el formData por fetch...
+    });
+  });
+});
+</script>
+
+{{ end }}
+{{ end }}
+
+
+
+
+
+{{ if .Params.portfolio.enable }}
+<!-- portfolio -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 text-center">
+        <h2 class="section-title">{{ .Params.portfolio.title | markdownify }}</h2>
+      </div>
+    </div>
+    <div class="row shuffle-wrapper">
+      {{ $item:= .Params.portfolio.item_show }}
+      {{ range first $item (where .Site.RegularPages "Section" "portfolio") }}
+      <div class="col-lg-4 col-6 mb-4 shuffle-item">
+        <div class="position-relative rounded hover-wrapper">
+          {{ partial "image.html" (dict "Src" .Params.image "Alt" "portfolio-image" "Class" `rounded w-100 d-block`)
+          }}
+          <div class="hover-overlay">
+            <div class="hover-content">
+              <a class="btn btn-light btn-sm" href="{{ .Permalink | safeURL }}">view project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<!-- /portfolio -->
+{{ end }}
+
+
+{{ if .Params.testimonial.enable }}
+{{ with .Params.testimonial }}
+<!-- testimonial -->
+<section class="section bg-primary position-relative testimonial-bg-shapes">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title text-white mb-5">{{ .title | markdownify }}</h2>
+      </div>
+      <div class="col-lg-10 mx-auto swiper testimonial-slider">
+        <div class="swiper-wrapper">
+          {{ range .item }}
+          <div class="swiper-slide">
+            <div class="text-center testimonial-content">
+              <i class="ti-quote-right text-white icon mb-4 d-inline-block"></i>
+              <p class="text-white mb-4">{{.content | markdownify}}</p>
+              {{ partial "image.html" (dict "Src" .image "Alt" "client-image" "Class" `rounded-circle mb-4
+              d-inline-block`)
+              }}
+              <h3 class="h5 text-white">{{.name }}</h3>
+              <span class="fs-6 text-secondary d-block text-light mb-4 designation">{{ .designation }}</span>
+            </div>
+          </div>
+          {{ end }}
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+  <!-- bg shapes -->
+  {{ partial "image.html" (dict "Src" "images/backgrounds/map.png" "Alt" "map" "Class" `bg-map`) }}
+  {{ partial "image.html" (dict "Src" "images/illustrations/dots-group-v.svg" "Alt" "map" "Class" `bg-shape-1`) }}
+  {{ partial "image.html" (dict "Src" "images/illustrations/leaf-orange.svg" "Alt" "map" "Class" `bg-shape-2`) }}
+  {{ partial "image.html" (dict "Src" "images/illustrations/dots-group-sm.svg" "Alt" "map" "Class" `bg-shape-3`) }}
+  {{ partial "image.html" (dict "Src" "images/illustrations/leaf-pink-round.svg" "Alt" "map" "Class" `bg-shape-4`) }}
+  {{ partial "image.html" (dict "Src" "images/illustrations/leaf-cyan.svg" "Alt" "map" "Class" `bg-shape-5`) }}
+</section>
+<!-- /testimonial -->
+{{ end }}
+{{ end }}
+
+
+{{ if .Params.clients_logo_slider.enable }}
+<!-- client logo slider -->
+<section class="section pb-0">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="h6 text-uppercase text-muted mb-1" style="letter-spacing: .12em;">{{ $t.logos_title }}</h2>
+      <p class="small text-muted mb-0">{{ $t.logos_thanks }}</p>
+    </div>
+    {{ partial "components/client-slider.html" . }}
+  </div>
+</section>
+<!-- /client logo slider -->
+{{ end }}
+
+{{ if .Params.blog.enable }}
+<!-- blog 
+<section class="section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title">{{.Params.blog.title | markdownify }}</h2>
+      </div>
+      {{ range first 3 (where .Site.RegularPages "Section" "blog")}}
+      {{ .Render "post" }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+ /blog -->
+{{ end }}
+
+
+{{ end }}

@@ -1,0 +1,211 @@
+[
+ {
+  "id": "mayusculas",
+  "name": "Mayúsculas",
+  "summary": "Rótulos y títulos",
+  "description": "Mayúsculas, números, puntuación y símbolos básicos. Al escribir en minúscula se usan las mayúsculas.",
+  "pages": 1,
+  "group": "latino",
+  "characters": 70,
+  "pdf": "/plantillas/Plantilla-mayusculas.pdf",
+  "preview": "/plantillas/Plantilla-mayusculas.png"
+ },
+ {
+  "id": "basica",
+  "name": "Básica",
+  "summary": "Uso diario",
+  "description": "Mayúsculas, minúsculas, números, ñ y la puntuación más común. Las vocales con tilde se crean solas.",
+  "pages": 1,
+  "group": "latino",
+  "characters": 80,
+  "pdf": "/plantillas/Plantilla-basica.pdf",
+  "preview": "/plantillas/Plantilla-basica.png"
+ },
+ {
+  "id": "basica-simbolos",
+  "name": "Básica + símbolos",
+  "summary": "Textos con símbolos",
+  "description": "La básica más una página de símbolos: @ # € % &, comillas, rayas, ©, ® y más.",
+  "pages": 2,
+  "group": "latino",
+  "characters": 145,
+  "pdf": "/plantillas/Plantilla-basica-simbolos.pdf",
+  "preview": "/plantillas/Plantilla-basica-simbolos.png"
+ },
+ {
+  "id": "completa",
+  "name": "Completa",
+  "summary": "Máxima cobertura",
+  "description": "Todos los caracteres latinos, acentuados y símbolos, más algunas letras griegas y signos matemáticos.",
+  "pages": 3,
+  "group": "latino",
+  "characters": 232,
+  "pdf": "/plantillas/Plantilla.pdf",
+  "preview": "/plantillas/Plantilla-completa.png"
+ },
+ {
+  "id": "griego",
+  "name": "Griego",
+  "summary": "Alfabeto griego",
+  "description": "Mayúsculas, minúsculas (con ς final), números y puntuación griega. Las vocales con tonos (ά) y diéresis (ϊ) se crean solas.",
+  "pages": 1,
+  "group": "griego",
+  "characters": 74,
+  "pdf": "/plantillas/Plantilla-griego.pdf",
+  "preview": "/plantillas/Plantilla-griego.png"
+ },
+ {
+  "id": "griego-latino",
+  "name": "Griego + latino",
+  "summary": "Textos bilingües",
+  "description": "La griega más la básica latina: para escribir en griego y en idiomas con alfabeto latino.",
+  "pages": 2,
+  "group": "griego",
+  "characters": 154,
+  "pdf": "/plantillas/Plantilla-griego-latino.pdf",
+  "preview": "/plantillas/Plantilla-griego-latino.png"
+ },
+ {
+  "id": "ruso",
+  "name": "Ruso",
+  "summary": "Alfabeto cirílico",
+  "description": "Las 33 letras rusas en mayúscula y minúscula, números y puntuación básica. Ё y Й se crean solas.",
+  "pages": 1,
+  "group": "ruso",
+  "characters": 80,
+  "pdf": "/plantillas/Plantilla-ruso.pdf",
+  "preview": "/plantillas/Plantilla-ruso.png"
+ },
+ {
+  "id": "ruso-latino",
+  "name": "Ruso + latino",
+  "summary": "Textos bilingües",
+  "description": "La rusa más la básica latina, que añade más signos de puntuación: dos puntos, guion, paréntesis…",
+  "pages": 2,
+  "group": "ruso",
+  "characters": 160,
+  "pdf": "/plantillas/Plantilla-ruso-latino.pdf",
+  "preview": "/plantillas/Plantilla-ruso-latino.png"
+ },
+ {
+  "id": "zh-hans-1",
+  "name": "Simplificado · básico",
+  "summary": "54 caracteres frecuentes",
+  "description": "Puntuación china, números y los 54 caracteres simplificados más frecuentes.",
+  "pages": 1,
+  "group": "chino",
+  "characters": 80,
+  "pdf": "/plantillas/Plantilla-zh-hans-1.pdf",
+  "preview": "/plantillas/Plantilla-zh-hans-1.png"
+ },
+ {
+  "id": "zh-hans-3",
+  "name": "Simplificado · medio",
+  "summary": "214 caracteres frecuentes",
+  "description": "Puntuación china, números y los 214 caracteres simplificados más frecuentes.",
+  "pages": 3,
+  "group": "chino",
+  "characters": 240,
+  "pdf": "/plantillas/Plantilla-zh-hans-3.pdf",
+  "preview": "/plantillas/Plantilla-zh-hans-3.png"
+ },
+ {
+  "id": "zh-hans-5",
+  "name": "Simplificado · amplio",
+  "summary": "374 caracteres frecuentes",
+  "description": "Puntuación china, números y los 374 caracteres simplificados más frecuentes.",
+  "pages": 5,
+  "group": "chino",
+  "characters": 400,
+  "pdf": "/plantillas/Plantilla-zh-hans-5.pdf",
+  "preview": "/plantillas/Plantilla-zh-hans-5.png"
+ },
+ {
+  "id": "zh-hant-1",
+  "name": "Tradicional · básico",
+  "summary": "54 caracteres frecuentes",
+  "description": "Puntuación china, números y los 54 caracteres tradicionales más frecuentes.",
+  "pages": 1,
+  "group": "chino",
+  "characters": 80,
+  "pdf": "/plantillas/Plantilla-zh-hant-1.pdf",
+  "preview": "/plantillas/Plantilla-zh-hant-1.png"
+ },
+ {
+  "id": "zh-hant-3",
+  "name": "Tradicional · medio",
+  "summary": "214 caracteres frecuentes",
+  "description": "Puntuación china, números y los 214 caracteres tradicionales más frecuentes.",
+  "pages": 3,
+  "group": "chino",
+  "characters": 240,
+  "pdf": "/plantillas/Plantilla-zh-hant-3.pdf",
+  "preview": "/plantillas/Plantilla-zh-hant-3.png"
+ },
+ {
+  "id": "zh-hant-5",
+  "name": "Tradicional · amplio",
+  "summary": "374 caracteres frecuentes",
+  "description": "Puntuación china, números y los 374 caracteres tradicionales más frecuentes.",
+  "pages": 5,
+  "group": "chino",
+  "characters": 400,
+  "pdf": "/plantillas/Plantilla-zh-hant-5.pdf",
+  "preview": "/plantillas/Plantilla-zh-hant-5.png"
+ },
+ {
+  "id": "ko-jamo",
+  "name": "Jamo",
+  "summary": "Todas las sílabas",
+  "description": "Las 51 letras jamo, números y puntuación. Las 11.172 sílabas se componen solas (beta).",
+  "pages": 1,
+  "group": "coreano",
+  "characters": 73,
+  "pdf": "/plantillas/Plantilla-ko-jamo.pdf",
+  "preview": "/plantillas/Plantilla-ko-jamo.png"
+ },
+ {
+  "id": "ko-silabas",
+  "name": "Jamo + 240 sílabas",
+  "summary": "Más natural",
+  "description": "Las letras jamo más las 240 sílabas más frecuentes dibujadas a mano; el resto se compone solo.",
+  "pages": 4,
+  "group": "coreano",
+  "characters": 313,
+  "pdf": "/plantillas/Plantilla-ko-silabas.pdf",
+  "preview": "/plantillas/Plantilla-ko-silabas.png"
+ },
+ {
+  "id": "kana",
+  "name": "Kana",
+  "summary": "Hiragana y katakana",
+  "description": "Los 46 hiragana y los 46 katakana, con ゛ ゜, puntuación japonesa y números. Las variantes (が, ぱ, ゃ, っ…) se crean solas.",
+  "pages": 2,
+  "group": "japones",
+  "characters": 118,
+  "pdf": "/plantillas/Plantilla-kana.pdf",
+  "preview": "/plantillas/Plantilla-kana.png"
+ },
+ {
+  "id": "kana-kanji1",
+  "name": "Kana + kanji 1",
+  "summary": "Frases sencillas",
+  "description": "Kana más los 80 kanji de primer curso (一 二 人 日 山 水…).",
+  "pages": 3,
+  "group": "japones",
+  "characters": 198,
+  "pdf": "/plantillas/Plantilla-kana-kanji1.pdf",
+  "preview": "/plantillas/Plantilla-kana-kanji1.png"
+ },
+ {
+  "id": "kana-kanji2",
+  "name": "Kana + kanji 1 y 2",
+  "summary": "Máxima cobertura",
+  "description": "Kana más los 240 kanji de primer y segundo curso (80 + 160).",
+  "pages": 5,
+  "group": "japones",
+  "characters": 358,
+  "pdf": "/plantillas/Plantilla-kana-kanji2.pdf",
+  "preview": "/plantillas/Plantilla-kana-kanji2.png"
+ }
+]

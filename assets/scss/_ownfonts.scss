@@ -1,0 +1,952 @@
+// Ajustes de diseño de OwnFonts sobre el tema Kross.
+// Tipografía: Bricolage Grotesque (títulos) + Inter (texto), definidas en hugo.toml.
+
+// ---------- Tipografía ----------
+body {
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.font-secondary {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.navbar .nav-item a.nav-link {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.section-title {
+  margin-bottom: 48px;
+}
+
+// ---------- Portada ----------
+.hero-area {
+  padding-top: 170px;
+  padding-bottom: 140px;
+
+  @include tablet {
+    padding: 140px 0 100px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.75rem);
+    margin-bottom: 20px;
+  }
+
+  // Ilustración más pequeña y anclada al borde derecho: así se ven los
+  // pájaros (están en su tercio derecho) sin tapar el menú ni el título
+  .layer-bg {
+    top: auto;
+    left: auto;
+    right: 0;
+    width: auto !important;
+
+    img {
+      width: auto !important;
+      height: 480px;
+      max-width: none;
+    }
+
+    @include tablet {
+      opacity: 0.35;
+    }
+  }
+}
+
+.hero-subtitle {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin-bottom: 36px;
+  color: rgba($white, 0.85);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 2px solid $white;
+  }
+}
+
+.btn-hero-primary {
+  background: $white;
+  color: $color-primary;
+
+  &:hover, &:focus {
+    background: $color-secondary;
+    border-color: $color-secondary !important;
+    color: $black;
+  }
+}
+
+.btn-hero-secondary {
+  background: transparent;
+  color: $white;
+
+  &:hover, &:focus {
+    background: rgba($white, 0.12);
+    color: $white;
+  }
+}
+
+// ---------- Pasos ----------
+.step-card {
+  position: relative;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: $white;
+  color: $text-color;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover, &:focus {
+    transform: translateY(-4px);
+    border-color: $color-primary;
+    box-shadow: 0 16px 40px rgba($color-primary, 0.15);
+    color: $text-color;
+  }
+
+  h3 {
+    color: $text-dark;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+}
+
+.step-number {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-family: $font-secondary;
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: rgba($color-primary, 0.28);
+}
+
+.step-icon {
+  margin-bottom: 24px;
+  color: $color-primary;
+}
+
+// ---------- Probador de fuentes ----------
+.tester-section {
+  padding-top: 0;
+}
+
+.tester-card {
+  border: 1px solid $border-color;
+  border-radius: 16px;
+
+  .btn {
+    padding: 12px 16px;
+  }
+}
+
+.tester-text {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  min-height: 140px;
+}
+
+// ---------- Logos y pie ----------
+.section.pb-0 {
+  padding-bottom: 60px !important;
+}
+
+.footer-section {
+  padding-top: 0;
+}
+
+// ---------- Plantillas ----------
+.templates-section {
+  padding-top: 0;
+}
+
+.templates-intro {
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+// Segundo grupo (plantillas japonesas)
+.templates-group {
+  margin-top: 72px;
+}
+
+.templates-group-title {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.template-card {
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-primary;
+    box-shadow: 0 16px 40px rgba($color-primary, 0.15);
+  }
+
+  .btn {
+    padding: 10px 16px;
+  }
+}
+
+.template-preview {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid $border-color;
+  background: $white;
+}
+
+.template-summary {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-primary;
+  margin-bottom: 4px;
+}
+
+.template-meta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $text-dark;
+}
+
+.template-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.btn-outline-primary {
+  color: $color-primary;
+  border: 2px solid $color-primary;
+  background: transparent;
+
+  &:hover, &:focus {
+    color: $white;
+    background: $color-primary;
+    border-color: $color-primary;
+  }
+}
+
+// ---------- Cuenta ----------
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: $text-color;
+  font-size: 0.875rem;
+
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid $border-color;
+  }
+}
+
+.auth-error {
+  background: #fdecec;
+  border-left: 4px solid #c0392b;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: #7a1d14;
+}
+
+// ---------- Comunidad ----------
+.community-section {
+  padding-top: 0;
+}
+
+.community-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid $border-color;
+}
+
+.community-sample {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: $text-dark;
+}
+
+.community-meta {
+  font-size: 0.9rem;
+  color: $text-color;
+}
+
+.community-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+// ---------- Editor experimental ----------
+.editor-section {
+  padding-top: 40px;
+}
+
+.editor-badge {
+  display: inline-block;
+  vertical-align: middle;
+  font-family: $font-primary;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-primary;
+  border: 1px solid $color-primary;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.editor-card {
+  border: 1px solid $border-color;
+  border-radius: 16px;
+}
+
+.editor-preview {
+  line-height: 1.25;
+  min-height: 160px;
+}
+
+.editor-size {
+  max-width: 220px;
+}
+
+.editor-h {
+  font-family: $font-primary;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 12px;
+}
+
+.editor-range {
+  margin-bottom: 6px;
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  output {
+    font-variant-numeric: tabular-nums;
+    color: $text-dark;
+  }
+}
+
+.editor-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+
+  .form-select, .form-control {
+    width: auto;
+    min-width: 0;
+  }
+
+  input[type=number] {
+    width: 90px;
+  }
+}
+
+.editor-char {
+  width: 48px !important;
+  text-align: center;
+}
+
+.editor-rt-count {
+  width: 80px !important;
+}
+
+.editor-rt-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  .editor-char.is-invalid {
+    border-color: #c0392b;
+    background-image: none;
+    padding-right: 0.5rem;
+  }
+}
+
+.editor-retemplate {
+  border-top: 1px dashed $border-color;
+  padding-top: 16px;
+}
+
+.editor-remove {
+  padding: 0 4px;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor-status {
+  font-size: 0.9rem;
+  color: $text-color;
+}
+
+.editor-error {
+  color: #c0392b;
+}
+
+#edPanel[disabled] {
+  opacity: 0.55;
+}
+
+.editor-ligs {
+  border-top: 1px solid $border-color;
+  padding-top: 16px;
+}
+
+.editor-lig-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.editor-lig {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.editor-narrow {
+  max-width: 360px;
+}
+
+// Lienzo de corrección de letras: tinta abajo, guías encima (sin capturar el puntero)
+.editor-canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  touch-action: none;
+  cursor: crosshair;
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #edCanvas {
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  #edGuides {
+    pointer-events: none;
+  }
+}
+
+// Caracteres sin dibujar tras generar
+.missing-chars {
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  word-break: break-all;
+}
+
+// ---------- Navegación por secciones ----------
+// Las secciones quedan por debajo de la cabecera fija al saltar a ellas
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+.sections-menu .dropdown-menu {
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  box-shadow: 0 16px 40px rgba($color-primary, 0.15);
+  padding: 8px 0;
+  text-align: left;
+}
+
+.sections-menu .dropdown-item {
+  font-size: 0.95rem;
+  padding: 8px 20px;
+
+  &:active {
+    background: $color-primary;
+  }
+}
+
+// ---------- Pie y páginas legales ----------
+.footer-links {
+  font-size: 0.9rem;
+
+  a {
+    margin: 0 4px;
+  }
+}
+
+.legal-section {
+  padding-top: 190px;
+}
+
+.legal-content {
+  h2 {
+    font-size: 1.35rem;
+    margin: 2rem 0 0.75rem;
+  }
+
+  table {
+    width: 100%;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    border: 1px solid $border-color;
+    padding: 8px 10px;
+    vertical-align: top;
+  }
+}
+
+// ---------- Título del sitio en Playball (OFL, static/fuentes-libres) ----------
+@font-face {
+  font-family: 'Playball OwnFonts';
+  src: url('/fuentes-libres/Playball.woff2') format('woff2');
+  font-display: swap;
+}
+
+.site-title {
+  font-family: 'Playball OwnFonts', cursive;
+  font-weight: 400;
+  font-size: 2.6rem;
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0;
+}
+
+// Títulos principales (portada y secciones) en la misma caligrafía; los
+// títulos pequeños (tarjetas, formularios) siguen en Bricolage por legibilidad
+.hero-area h1,
+.section-title,
+.legal-content h1 {
+  font-family: 'Playball OwnFonts', cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.section-title {
+  font-size: clamp(2.3rem, 4.5vw, 3.2rem);
+}
+
+// Prueba: títulos de sección en Murah (rotulador); la portada y el nombre
+// del sitio siguen en Playball
+@font-face {
+  font-family: 'Murah OwnFonts';
+  src: url('/fuentes-libres/Murah.woff2') format('woff2');
+  font-display: swap;
+}
+
+.section-title,
+.legal-content h1 {
+  font-family: 'Murah OwnFonts', cursive;
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
+}
+
+.legal-content h1 {
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+}
+
+.sections-toggle .ti-menu {
+  font-size: 1.25rem;
+  vertical-align: middle;
+}
+
+// Fuera de la portada no hay fondo morado detrás de la cabecera
+.navigation.navigation-solid {
+  background: $color-primary;
+}
+
+// Aviso de traducción en los términos
+.legal-note {
+  background: #eef6ff;
+  border-left: 4px solid $color-primary;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+// Selector de idioma
+.lang-toggle {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lang-menu .dropdown-menu {
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  box-shadow: 0 16px 40px rgba($color-primary, 0.15);
+  min-width: 10rem;
+  text-align: left;
+}
+
+.lang-menu .dropdown-item.active,
+.lang-menu .dropdown-item:active {
+  background: $color-primary;
+  color: #fff;
+}
+
+// Griego y ruso: Murah y Playball no tienen esas letras
+html.lang-el,
+html.lang-ru {
+  .hero-area h1,
+  .section-title,
+  .legal-content h1 {
+    font-family: "Noto Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
+
+// Chino y coreano: fuentes del sistema
+html.lang-zh,
+html.lang-ko {
+  .hero-area h1,
+  .section-title,
+  .legal-content h1 {
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .hero-area h1 {
+    font-size: clamp(2rem, 5vw, 3.6rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  }
+}
+
+html.lang-zh {
+  .hero-area h1, .section-title, .legal-content h1 {
+    font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+}
+
+html.lang-ko {
+  .hero-area h1, .section-title, .legal-content h1 {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  }
+}
+
+// Japonés: Murah y Playball no tienen kana ni kanji; los títulos van en la
+// fuente japonesa del sistema (el nombre del sitio sigue en Playball)
+html.lang-ja {
+  .hero-area h1,
+  .section-title,
+  .legal-content h1 {
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .hero-area h1 {
+    font-size: clamp(2rem, 5vw, 3.6rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  }
+}
+
+// Subtítulos de los grupos de plantillas: misma caligrafía que los títulos de
+// sección, algo más pequeños; en griego, ruso, japonés, chino y coreano, la
+// misma fuente del sistema que esos títulos
+.templates-group-title {
+  font-family: 'Murah OwnFonts', cursive;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+html.lang-el .templates-group-title,
+html.lang-ru .templates-group-title {
+  font-family: "Noto Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html.lang-zh .templates-group-title {
+  font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+html.lang-ko .templates-group-title {
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+}
+
+html.lang-ja .templates-group-title {
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
+  .templates-group-title {
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  }
+}
+
+// ---------- Editor: visores, barra de acciones y secciones desplegables ----------
+.editor-viewers .editor-canvas-wrap {
+  max-width: 340px;
+}
+
+.editor-actions-bar {
+  border-top: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+  padding: 12px 0;
+
+  .editor-actions {
+    align-items: center;
+  }
+}
+
+.editor-dl,
+.editor-saveas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor-secs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-sec {
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  background: #fff;
+
+  > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      margin-left: auto;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.15s ease;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &[open] > summary::after {
+    transform: rotate(-135deg);
+  }
+
+  .editor-sec-body {
+    padding: 4px 14px 14px;
+  }
+}
+
+.editor-glyph-tools {
+  max-width: 420px;
+}
+
+@media (min-width: 992px) {
+  .editor-viewers .editor-preview {
+    min-height: 300px;
+  }
+}
+
+#edRefresh {
+  white-space: nowrap;
+}
+
+.editor-dl .btn,
+.editor-saveas .btn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+// ---------- Cómo rellenar la plantilla (animación) ----------
+$fill-cap: #2f6fde;
+$fill-x: #1a9e5c;
+$fill-base: #e8731c;
+
+.fill-cells {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+
+  .fill-grid {
+    fill: none;
+    stroke: #111;
+    stroke-width: 3;
+  }
+
+  .fill-labels text {
+    font: 400 34px/1 system-ui, sans-serif;
+    text-anchor: middle;
+    fill: #111;
+  }
+
+  .fill-guide {
+    stroke-width: 2.5;
+    stroke-dasharray: 10 6;
+  }
+
+  .fill-guide-cap { stroke: $fill-cap; }
+  .fill-guide-x { stroke: $fill-x; }
+  .fill-guide-base { stroke: $fill-base; }
+
+  .fill-zone {
+    fill: rgba($fill-cap, 0.07);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+
+    &.on { opacity: 1; }
+  }
+
+  .fill-ink path {
+    fill: none;
+    stroke: #111;
+    stroke-width: 15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.fill-caption {
+  min-height: 4.5em;
+}
+
+.fill-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.fill-swatch {
+  flex: 0 0 34px;
+  height: 0;
+  border-top: 3px dashed;
+
+  &.fill-swatch-cap { border-color: $fill-cap; }
+  &.fill-swatch-x { border-color: $fill-x; }
+  &.fill-swatch-base { border-color: $fill-base; }
+}
+
+.fill-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  .fill-step {
+    border: 1px solid $border-color;
+    border-radius: 20px;
+
+    &[aria-pressed="true"] {
+      background: $color-primary;
+      border-color: $color-primary;
+      color: #fff;
+    }
+  }
+}
+
+.fill-tips {
+  padding-left: 1.1rem;
+}
+
+// Ligaduras sin plantilla: par + dos deslizadores
+.editor-plig-row {
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px dashed $border-color;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.editor-plig-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  margin: 0;
+
+  .form-range {
+    width: 130px;
+  }
+
+  output {
+    min-width: 2.5em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}

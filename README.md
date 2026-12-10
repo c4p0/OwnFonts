@@ -1,0 +1,47 @@
+# OwnFonts
+
+Crea tu propia fuente tipográfica a partir de tu letra: descarga una plantilla, dibuja
+los caracteres, súbela y obtén tu fuente en TTF, OTF y WOFF2. Incluye un editor
+experimental de espaciado, kerning, ligaduras y cursiva enlazada.
+
+Sitio: https://ownfonts.cielo.ovh · Código: https://github.com/c4p0/OwnFonts
+
+## Estructura
+
+- `server.js`, `auth.js`, `editor.js`: servidor (Node.js + Express).
+- `ownfonts/`: generación de fuentes (alineación, vectorización con potrace, FontForge) y plantillas.
+- `layouts/`, `assets/`, `content/`, `data/`: sitio estático (Hugo, tema Kross).
+- `scripts/`: compilación del sitio, base GeoIP y gestión de cuentas.
+
+## Instalación
+
+Requisitos: Node.js 20+, Hugo extended 0.145+ (con Go y PostCSS para compilar el sitio),
+Python 3 con OpenCV, NumPy y fontTools, FontForge (con su módulo de Python), potrace,
+ImageMagick y poppler-utils (`pdftoppm`).
+
+```bash
+git clone --recurse-submodules https://github.com/c4p0/OwnFonts.git
+cd OwnFonts
+npm ci
+CACHE_DIR=$PWD/.cache scripts/build-site.sh   # compila el sitio en public/
+PORT=3000 DATA_DIR=./storage node server.js
+```
+
+Variables de entorno principales (ver el comienzo de `server.js` y `auth.js`):
+
+| Variable | Uso |
+|---|---|
+| `PORT`, `HOST` | dirección de escucha (por defecto 3000) |
+| `DATA_DIR` | datos de cuentas, fuentes privadas y editor |
+| `RECAPTCHA_SECRET` | clave secreta de reCAPTCHA v3 del formulario |
+| `SESSION_SECRET` | firma de las cookies de sesión |
+| `ADMIN_EMAILS` | cuentas con acceso a las estadísticas |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PUBLIC_URL` | inicio de sesión con Google (opcional) |
+| `TRUST_PROXY` | proxies de confianza, separados por comas (por defecto `loopback`) |
+
+## Licencia
+
+Doble licencia: [AGPL-3.0](LICENSE) o licencia comercial del autor. Con la AGPL hay que
+conservar los avisos de autoría (pie «Hecho con OwnFonts», marca de las fuentes
+generadas y huella de la obra): ver «Términos adicionales» en LICENSING.md. Detalles y
+componentes de terceros en [LICENSING.md](LICENSING.md).

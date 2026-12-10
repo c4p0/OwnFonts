@@ -1,0 +1,114 @@
+# Idiomas del sitio. Español en la raíz; el resto en /<código>/.
+# Textos de la interfaz: data/ui/<código>.yaml (es es el de respaldo).
+
+[es]
+languageName = "Español"
+languageCode = "es-ES"
+contentDir = "content/es"
+weight = 1
+[es.params.metadata]
+description = "Crea tu propia fuente tipográfica a partir de tu letra: descarga una plantilla, dibuja los caracteres, súbela y obtén tu fuente en TTF, OTF y WOFF2 gratis."
+
+[en]
+languageName = "English"
+languageCode = "en"
+contentDir = "content/en"
+weight = 2
+[en.params.metadata]
+description = "Turn your handwriting into a font: download a template, draw the characters, upload it and get your font in TTF, OTF and WOFF2 for free."
+
+[it]
+languageName = "Italiano"
+languageCode = "it"
+contentDir = "content/it"
+weight = 4
+[it.params.metadata]
+description = "Crea il tuo font a partire dalla tua scrittura: scarica un modello, disegna i caratteri, caricalo e ottieni gratis il tuo font in TTF, OTF e WOFF2."
+
+[ca]
+languageName = "Català"
+languageCode = "ca"
+contentDir = "content/ca"
+weight = 5
+[ca.params.metadata]
+description = "Crea la teva pròpia font tipogràfica a partir de la teva lletra: descarrega una plantilla, dibuixa els caràcters, puja-la i obtén la teva font en TTF, OTF i WOFF2 gratis."
+
+[pt]
+languageName = "Português"
+languageCode = "pt"
+contentDir = "content/pt"
+weight = 8
+[pt.params.metadata]
+description = "Crie a sua própria fonte a partir da sua letra: descarregue um modelo, desenhe os caracteres, envie-o e obtenha a sua fonte em TTF, OTF e WOFF2 gratuitamente."
+
+[de]
+languageName = "Deutsch"
+languageCode = "de"
+contentDir = "content/de"
+weight = 9
+[de.params.metadata]
+description = "Mach aus deiner Handschrift eine Schrift: Vorlage herunterladen, Zeichen zeichnen, hochladen und deine Schrift kostenlos als TTF, OTF und WOFF2 erhalten."
+
+[ja]
+languageName = "日本語"
+languageCode = "ja"
+contentDir = "content/ja"
+weight = 13
+[ja.params.metadata]
+description = "手書き文字からフォントを作成：テンプレートをダウンロードして文字を書き、アップロードするだけで、TTF・OTF・WOFF2 形式のフォントを無料で入手できます。"
+
+[fr]
+languageName = "Français"
+languageCode = "fr"
+contentDir = "content/fr"
+weight = 3
+[fr.params.metadata]
+description = "Créez votre propre police à partir de votre écriture : téléchargez un modèle, dessinez les caractères, envoyez-le et obtenez gratuitement votre police en TTF, OTF et WOFF2."
+
+[eu]
+languageName = "Euskara"
+languageCode = "eu"
+contentDir = "content/eu"
+weight = 6
+[eu.params.metadata]
+description = "Sortu zure letra-tipoa zure letratik: deskargatu txantiloi bat, marraztu karaktereak, igo eta lortu doan zure letra-tipoa TTF, OTF eta WOFF2 formatuetan."
+
+[gl]
+languageName = "Galego"
+languageCode = "gl"
+contentDir = "content/gl"
+weight = 7
+[gl.params.metadata]
+description = "Crea a túa propia fonte tipográfica a partir da túa letra: descarga un modelo, debuxa os caracteres, súbeo e obtén de balde a túa fonte en TTF, OTF e WOFF2."
+
+[el]
+languageName = "Ελληνικά"
+languageCode = "el"
+contentDir = "content/el"
+weight = 10
+[el.params.metadata]
+description = "Μετατρέψτε τον γραφικό σας χαρακτήρα σε γραμματοσειρά: κατεβάστε ένα πρότυπο, σχεδιάστε τους χαρακτήρες, ανεβάστε το και αποκτήστε δωρεάν τη γραμματοσειρά σας σε TTF, OTF και WOFF2."
+
+[ru]
+languageName = "Русский"
+languageCode = "ru"
+contentDir = "content/ru"
+weight = 11
+[ru.params.metadata]
+description = "Превратите свой почерк в шрифт: скачайте шаблон, нарисуйте символы, загрузите его и бесплатно получите свой шрифт в форматах TTF, OTF и WOFF2."
+
+[zh]
+languageName = "中文（简体）"
+languageCode = "zh-Hans"
+contentDir = "content/zh"
+weight = 12
+[zh.params.metadata]
+description = "把你的手写字变成字体：下载模板，写下字符，上传后即可免费获得 TTF、OTF 和 WOFF2 格式的字体。"
+
+[ko]
+languageName = "한국어"
+languageCode = "ko"
+contentDir = "content/ko"
+weight = 14
+[ko.params.metadata]
+description = "손글씨를 글꼴로: 템플릿을 내려받아 글자를 쓰고 올리면 TTF, OTF, WOFF2 형식의 내 글꼴을 무료로 받을 수 있습니다."

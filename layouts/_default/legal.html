@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ $t := partial "t.html" . }}
+<section class="section legal-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 legal-content">
+        <h1 class="mb-2">{{ .Title }}</h1>
+        {{ with .Params.updated }}<p class="form-text mb-4">{{ $t.legal_updated }}: {{ . }}</p>{{ end }}
+        {{ with $t.legal_translation }}<p class="legal-note">{{ replace . "{url}" ("/terminos/" | relURL) | safeHTML }}</p>{{ end }}
+        {{ .Content }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

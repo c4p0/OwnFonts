@@ -1,0 +1,143 @@
+<!-- Cuenta: inicio de sesión, registro y estado en el menú (ver auth.js) -->
+{{ $t := partial "t.html" . }}
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="authModalLabel">{{ $t.auth_login }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ $t.close }}"></button>
+      </div>
+      <div class="modal-body">
+        <p class="form-text mt-0">{{ $t.auth_intro }}</p>
+        <a href="/auth/google" class="btn btn-outline-primary w-100 mb-3" id="googleLogin" style="display:none">{{ $t.auth_google }}</a>
+        <div class="auth-divider mb-3" id="authDivider" style="display:none"><span>{{ $t.auth_or_email }}</span></div>
+        <form id="authForm" novalidate>
+          <div class="mb-3" id="nameGroup" style="display:none">
+            <label for="authName" class="form-label">{{ $t.auth_name }}</label>
+            <input type="text" class="form-control" id="authName" maxlength="40" autocomplete="nickname">
+            <div class="form-text">{{ $t.auth_name_help }}</div>
+          </div>
+          <div class="mb-3">
+            <label for="authEmail" class="form-label">{{ $t.auth_email }}</label>
+            <input type="email" class="form-control" id="authEmail" required autocomplete="email">
+          </div>
+          <div class="mb-3">
+            <label for="authPassword" class="form-label">{{ $t.auth_password }}</label>
+            <input type="password" class="form-control" id="authPassword" required minlength="8" autocomplete="current-password">
+          </div>
+          <div class="auth-error mb-3" id="authError" role="alert" style="display:none"></div>
+          <button type="submit" class="btn btn-primary w-100" id="authSubmit">{{ $t.auth_login }}</button>
+        </form>
+        <p class="text-center mt-3 mb-0">
+          <a href="#" id="authToggle">{{ $t.auth_no_account }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let mode = 'login';
+  window.ownfontsUser = null;
+
+  const setMode = m => {
+    mode = m;
+    const reg = m === 'register';
+    $('authModalLabel').textContent = reg ? tf('auth_register') : tf('auth_login');
+    $('authSubmit').textContent = reg ? tf('auth_register') : tf('auth_login');
+    $('nameGroup').style.display = reg ? '' : 'none';
+    $('authPassword').autocomplete = reg ? 'new-password' : 'current-password';
+    $('authToggle').textContent = reg ? tf('auth_have_account') : tf('auth_no_account');
+    $('authError').style.display = 'none';
+  };
+  const showError = msg => {
+    $('authError').textContent = msg;
+    $('authError').style.display = '';
+  };
+
+  // Refleja la sesión en el menú y avisa al resto de la página
+  const render = (user) => {
+    window.ownfontsUser = user;
+    const link = $('authLink');
+    if (link) {
+      link.textContent = user ? `${user.name}${user.isAdmin ? ' (admin)' : ''}` : tf('nav_login');
+      link.title = user ? tf('auth_session') : '';
+      link.toggleAttribute('data-bs-toggle', !user);
+    }
+    const out = $('logoutItem');
+    if (out) out.style.display = user ? '' : 'none';
+    document.dispatchEvent(new CustomEvent('ownfonts:auth', { detail: user }));
+  };
+
+  const refresh = async () => {
+    try {
+      const me = await (await fetch('/auth/me', { cache: 'no-store' })).json();
+      $('googleLogin').style.display = me.google ? '' : 'none';
+      $('authDivider').style.display = me.google ? '' : 'none';
+      render(me.user);
+    } catch (err) {
+      render(null);
+    }
+  };
+  window.ownfontsAuthRefresh = refresh;
+
+  // Abre el modal de cuenta (también desde otros modales)
+  window.ownfontsOpenAuth = () => {
+    document.querySelectorAll('.modal.show').forEach(m => bootstrap.Modal.getInstance(m)?.hide());
+    setMode('login');
+    bootstrap.Modal.getOrCreateInstance($('authModal')).show();
+  };
+
+  $('authToggle').addEventListener('click', e => {
+    e.preventDefault();
+    setMode(mode === 'login' ? 'register' : 'login');
+  });
+
+  $('authForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const body = { email: $('authEmail').value, password: $('authPassword').value };
+    if (mode === 'register') body.name = $('authName').value;
+    if (!body.email || !body.password) return showError(tf('auth_need_both'));
+    if (mode === 'register' && body.password.length < 8) return showError(tf('auth_pw_short'));
+    $('authSubmit').disabled = true;
+    try {
+      const r = await fetch(`/auth/${mode}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      const data = await r.json().catch(() => ({ error: tf('err_server_status', { status: r.status }) }));
+      if (!r.ok || !data.success) return showError(data.error || tf('auth_fail'));
+      $('authPassword').value = '';
+      bootstrap.Modal.getInstance($('authModal'))?.hide();
+      render(data.user);
+    } catch (err) {
+      showError(tf('auth_connect'));
+    } finally {
+      $('authSubmit').disabled = false;
+    }
+  });
+
+  document.addEventListener('click', async e => {
+    if (e.target.closest?.('[data-auth-open]')) { e.preventDefault(); window.ownfontsOpenAuth(); return; }
+    if (e.target.id === 'authLink' && window.ownfontsUser) e.preventDefault();
+    if (e.target.id === 'authLink' && !window.ownfontsUser) setMode('login');
+    if (e.target.id === 'logoutLink') {
+      e.preventDefault();
+      await fetch('/auth/logout', { method: 'POST' });
+      render(null);
+    }
+  });
+
+  // Error devuelto por el login con Google (?auth_error=...)
+  const params = new URLSearchParams(location.search);
+  if (params.get('auth_error')) {
+    setMode('login');
+    showError(params.get('auth_error'));
+    history.replaceState(null, '', location.pathname + location.hash);
+    document.addEventListener('DOMContentLoaded', () => bootstrap.Modal.getOrCreateInstance($('authModal')).show());
+  }
+
+  refresh();
+})();
+</script>

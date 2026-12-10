@@ -1,0 +1,4 @@
+{{- /* Textos de la interfaz del idioma actual, con el español de respaldo (data/ui/*.yaml) */ -}}
+{{- $es := index site.Data.ui "es" -}}
+{{- $l := index site.Data.ui site.Language.Lang | default dict -}}
+{{- return merge $es $l -}}

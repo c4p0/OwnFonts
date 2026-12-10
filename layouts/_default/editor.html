@@ -1,0 +1,191 @@
+{{ define "main" }}
+<style>
+  .container {
+    margin-top: 120px; /* Ajusta este valor según la altura del header */
+  }
+</style>
+
+<div class="container">
+  <h1 class="text-center">Editor de Espaciado de Fuentes</h1>
+
+  <!-- Cargar fuente -->
+  <div class="controls">
+    <label for="fontUpload">Subir fuente (TTF/WOFF):</label>
+    <input type="file" id="fontUpload" accept=".ttf,.woff,.woff2" />
+  </div>
+
+  <!-- Ajustes de espaciado -->
+  <div class="controls">
+    <label for="letterSpacing">Espaciado entre letras:</label>
+    <input
+      type="range"
+      id="letterSpacing"
+      min="-5"
+      max="20"
+      value="0"
+      step="0.1"
+    />
+    <span id="letterSpacingValue">0px</span>
+  </div>
+
+  <div class="controls">
+    <label for="wordSpacing">Espaciado entre palabras:</label>
+    <input
+      type="range"
+      id="wordSpacing"
+      min="0"
+      max="50"
+      value="5"
+      step="0.1"
+    />
+    <span id="wordSpacingValue">5px</span>
+  </div>
+
+  <!-- Vista previa -->
+  <div id="fontPreview">
+    Este es un texto de ejemplo para probar el espaciado.
+  </div>
+
+  <div class="controls">
+    <button id="generateFont">Generar Nueva Fuente</button>
+    <a id="downloadLink" style="display: none; margin-left: 10px"
+      >Descargar Fuente</a
+    >
+  </div>
+
+  <!-- Botón de descarga (oculto inicialmente) -->
+  <div class="controls">
+    <a
+      id="downloadFontBtn"
+      style="
+        display: none;
+        background: #4caf50;
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 4px;
+      "
+    >
+      Descargar Fuente Modificada (.ttf)
+    </a>
+  </div>
+</div>
+
+<!-- Cargar OpenType.js antes de tu código -->
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Elementos del DOM
+    const fontUpload = document.getElementById('fontUpload');
+    const letterSpacingInput = document.getElementById('letterSpacing');
+    const wordSpacingInput = document.getElementById('wordSpacing');
+    const fontPreview = document.getElementById('fontPreview');
+    const letterSpacingValue = document.getElementById('letterSpacingValue');
+    const wordSpacingValue = document.getElementById('wordSpacingValue');
+    const generateFontButton = document.getElementById('generateFont');
+    const downloadFontBtn = document.getElementById('downloadFontBtn');
+
+    // Variables
+    let customFontName = '';
+    let currentFont = null;
+
+    // 1. Cargar fuente y aplicar cambios en tiempo real
+    fontUpload.addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) {
+        alert('No se seleccionó ningún archivo.');
+        return;
+      }
+
+      // Validar el tipo de archivo
+      const validExtensions = ['ttf', 'woff', 'woff2'];
+      const fileExtension = file.name.split('.').pop().toLowerCase();
+      if (!validExtensions.includes(fileExtension)) {
+        alert('Por favor, selecciona un archivo de fuente válido (.ttf, .woff, .woff2).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const arrayBuffer = event.target.result;
+
+        // Intentar cargar la fuente con OpenType.js
+        try {
+          opentype.load(arrayBuffer, function (err, font) {
+            if (err) {
+              alert('Error al cargar la fuente: ' + err);
+              console.error(err);
+              return;
+            }
+
+            // Guardar la fuente cargada en la variable global
+            currentFont = font;
+
+            // Crear un nombre seguro para la fuente
+            customFontName = file.name.split('.')[0].replace(/[^a-zA-Z0-9]/g, '_');
+
+            // Crear una regla @font-face dinámica
+            const style = document.createElement('style');
+            style.textContent = `
+              @font-face {
+                font-family: '${customFontName}';
+                src: url('data:font/ttf;base64,${btoa(
+                  String.fromCharCode(...new Uint8Array(arrayBuffer))
+                )}');
+              }
+            `;
+            document.head.appendChild(style);
+
+            // Aplicar la fuente al texto de vista previa
+            fontPreview.style.fontFamily = customFontName;
+            alert('Fuente cargada correctamente.');
+          });
+        } catch (error) {
+          alert('Error inesperado al procesar la fuente: ' + error.message);
+          console.error(error);
+        }
+      };
+
+      reader.onerror = function () {
+        alert('Error al leer el archivo. Por favor, inténtalo de nuevo.');
+      };
+
+      reader.readAsArrayBuffer(file);
+    });
+
+    // 2. Aplicar cambios en tiempo real al mover los tiradores
+    letterSpacingInput.addEventListener('input', function () {
+      const letterSpacing = letterSpacingInput.value + 'px';
+      fontPreview.style.letterSpacing = letterSpacing;
+      letterSpacingValue.textContent = letterSpacing;
+    });
+
+    wordSpacingInput.addEventListener('input', function () {
+      const wordSpacing = wordSpacingInput.value + 'px';
+      fontPreview.style.wordSpacing = wordSpacing;
+      wordSpacingValue.textContent = wordSpacing;
+    });
+
+    // 3. Generar y descargar la fuente modificada
+    generateFontButton.addEventListener('click', function () {
+      if (!currentFont) {
+        alert('No hay ninguna fuente cargada. Por favor, carga una fuente antes de generar una nueva.');
+        return;
+      }
+
+      // Exportar la fuente como un archivo TTF
+      const arrayBuffer = currentFont.toArrayBuffer();
+      const blob = new Blob([arrayBuffer], { type: 'font/ttf' });
+      const url = URL.createObjectURL(blob);
+
+      // Mostrar el botón de descarga
+      downloadFontBtn.style.display = 'inline-block';
+      downloadFontBtn.href = url;
+      downloadFontBtn.download = `${customFontName}-modificada.ttf`;
+
+      alert('Fuente generada correctamente. Haz clic en "Descargar Fuente Modificada" para guardarla.');
+    });
+  });
+</script>
+{{ end }}

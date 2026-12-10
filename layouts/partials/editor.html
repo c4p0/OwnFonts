@@ -1,0 +1,1106 @@
+<!-- Editor experimental: espaciado y kerning (ver editor.js y ownfonts/edit_font.py) -->
+{{ $t := partial "t.html" . }}
+<section class="section editor-section" id="editor">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h2 class="section-title text-center mb-2">{{ $t.ed_title }} <span class="editor-badge">{{ $t.ed_badge }}</span></h2>
+        <p class="text-center form-text mb-4">{{ $t.ed_intro }}</p>
+        <div class="card editor-card">
+          <div class="card-body p-4">
+            <div class="row g-3 align-items-end mb-3">
+              <div class="col-md-8">
+                <label for="edSource" class="form-label">{{ $t.ed_source }}</label>
+                <select id="edSource" class="form-select">
+                  <option value="">{{ $t.ed_choose }}</option>
+                  <optgroup label="{{ $t.ed_recent }}" id="edRecent"></optgroup>
+                  <optgroup label="{{ $t.ed_mine }}" id="edMine"></optgroup>
+                  <option value="__upload">{{ $t.ed_upload_opt }}</option>
+                </select>
+                <input type="file" id="edUpload" accept=".ttf,.otf,.woff,.woff2" style="display:none">
+              </div>
+              <div class="col-md-4 text-md-end">
+                <span class="editor-status" id="edStatus" role="status"></span>
+              </div>
+            </div>
+
+            <fieldset id="edPanel" disabled>
+              <!-- 1. Visores: frase de prueba y letra, juntos -->
+              <div class="row g-3 editor-viewers">
+                <div class="col-lg-7" id="edTextCol">
+                  <textarea id="edPreview" class="form-control editor-preview mb-2" rows="4" aria-label="{{ $t.tester_text_label }}">{{ $t.ed_sample }}</textarea>
+                  <div class="d-flex align-items-center gap-2">
+                    <label for="edSize" class="form-text m-0">{{ $t.ed_size }}</label>
+                    <input type="range" id="edSize" min="24" max="120" value="56" class="form-range editor-size">
+                    <button type="button" class="btn btn-sm btn-outline-primary ms-auto" id="edRefresh">{{ $t.ed_refresh }}</button>
+                  </div>
+                </div>
+                <div class="col-lg-5" id="edGlyphView" style="display:none">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <label for="edGlyph" class="form-label m-0">{{ $t.gl_char }}</label>
+                    <select id="edGlyph" class="form-select form-select-sm w-auto"></select>
+                    <span class="editor-status" id="edGlyphStatus" role="status"></span>
+                  </div>
+                  <div class="editor-canvas-wrap">
+                    <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
+                    <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
+                  </div>
+                  <div id="edGlyphBox" class="editor-glyph-panel mt-3" style="display:none">
+                    <p class="form-text mt-0">{{ $t.gl_intro }}</p>
+                    <div class="editor-glyph-tools">
+                    <div class="editor-range editor-glyph-range" data-key="gDy" data-label="{{ $t.gl_up }}" data-min="-200" data-max="200" data-value="0"></div>
+                    <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="50" data-max="200" data-value="100"></div>
+                    <div class="btn-group btn-group-sm mt-2" role="group">
+                      <input type="radio" class="btn-check" name="edTool" id="edToolPen" value="pen" checked>
+                      <label class="btn btn-outline-primary" for="edToolPen">{{ $t.gl_draw }}</label>
+                      <input type="radio" class="btn-check" name="edTool" id="edToolErase" value="erase">
+                      <label class="btn btn-outline-primary" for="edToolErase">{{ $t.gl_erase }}</label>
+                    </div>
+                    <div class="editor-range editor-glyph-range mt-2" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                      <button type="button" class="btn btn-sm btn-primary" id="edGlyphApply">{{ $t.gl_apply }}</button>
+                      <button type="button" class="btn btn-sm btn-link" id="edGlyphRevert">{{ $t.gl_revert }}</button>
+                      <button type="button" class="btn btn-sm btn-link text-danger" id="edGlyphClear">{{ $t.gl_clear }}</button>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Guardar y descargar -->
+              <div class="editor-actions-bar mt-3">
+                <div class="editor-actions">
+                  <button type="button" class="btn btn-primary" id="edSave" style="display:none">{{ $t.ed_save }}</button>
+                  <button type="button" class="btn btn-outline-success" id="edKeep" style="display:none">{{ $t.dl_keep }}</button>
+                  <span class="editor-dl">
+                    <span class="form-text m-0">{{ $t.dl_label }}</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="ttf">TTF</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="otf">OTF</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="woff2">WOFF2</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="pdf">PDF</button>
+                  </span>
+                  <button type="button" class="btn btn-link" id="edReset">{{ $t.ed_reset }}</button>
+                </div>
+                <div class="editor-saveas mt-2" id="edSaveAsBox" style="display:none">
+                  <input type="text" id="edSaveAsName" class="form-control form-control-sm w-auto" maxlength="48" placeholder="{{ $t.saveas_ph }}" aria-label="{{ $t.saveas_ph }}">
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="edSaveAs">{{ $t.saveas_btn }}</button>
+                </div>
+                <p class="editor-status fw-semibold mt-2 mb-0" id="edSaveMsg" role="status"></p>
+                <p class="form-text mt-1 mb-0" id="edSaveHelp"></p>
+              </div>
+
+              <!-- 3. Opciones en secciones desplegables (se recuerda cuáles quedan abiertas) -->
+              <div class="editor-secs mt-3">
+                <details class="editor-sec" data-sec="spacing" open>
+                  <summary>{{ $t.ed_spacing }}</summary>
+                  <div class="editor-sec-body">
+<div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edAuto" checked>
+                    <label class="form-check-label" for="edAuto">{{ $t.ed_auto }}</label>
+                  </div>
+                  <div class="editor-range" data-key="autoSep" data-label="{{ $t.r_autosep }}" data-min="20" data-max="250" data-value="90"></div>
+                  <div class="editor-range" data-key="tracking" data-label="{{ $t.r_tracking }}" data-min="-100" data-max="150" data-value="0"></div>
+                  <div class="editor-range" data-key="upper" data-label="{{ $t.g_upper }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="lower" data-label="{{ $t.g_lower }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="digits" data-label="{{ $t.g_digits }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="punct" data-label="{{ $t.g_punct }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="space" data-label="{{ $t.r_space }}" data-min="100" data-max="800" data-value="300"></div>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="kerning">
+                  <summary>{{ $t.ed_kerning }}</summary>
+                  <div class="editor-sec-body">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edAutoKern">
+                    <label class="form-check-label" for="edAutoKern">{{ $t.ed_autokern }}</label>
+                  </div>
+                  <div class="editor-range" data-key="kernSep" data-label="{{ $t.r_kernsep }}" data-min="20" data-max="250" data-value="90"></div>
+
+                  <p class="form-text mb-1 mt-3">{{ $t.ed_between_types }}</p>
+                  <div id="edGroupRows"></div>
+                  <button type="button" class="btn btn-sm btn-outline-primary mb-3" id="edAddGroup">{{ $t.ed_add_type }}</button>
+
+                  <p class="form-text mb-1">{{ $t.ed_between_pairs }}</p>
+                  <div id="edPairRows"></div>
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="edAddPair">{{ $t.ed_add_pair }}</button>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="effects" id="edFxBox">
+                  <summary>{{ $t.fx_title }}</summary>
+                  <div class="editor-sec-body">
+                <p class="form-text mt-0">{{ $t.fx_intro }}</p>
+                <div class="row g-4">
+                  <div class="col-lg-6">
+                    <div class="editor-range" data-key="fxWeight" data-label="{{ $t.fx_weight }}" data-min="-20" data-max="80" data-step="2" data-value="0"></div>
+                    <div class="editor-range" data-key="fxWidth" data-label="{{ $t.fx_width }}" data-min="60" data-max="150" data-value="100"></div>
+                    <div class="editor-range" data-key="fxSlant" data-label="{{ $t.fx_slant }}" data-min="-25" data-max="25" data-step="1" data-value="0"></div>
+                    <div class="editor-range" data-key="fxSmooth" data-label="{{ $t.fx_smooth }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="editor-range" data-key="fxJitter" data-label="{{ $t.fx_jitter }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
+                    <div class="editor-range" data-key="fxOutline" data-label="{{ $t.fx_outline }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
+                    <div class="editor-range" data-key="fxGrid" data-label="{{ $t.fx_grid }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
+                    <button type="button" class="btn btn-sm btn-link px-0" id="edFxReset">{{ $t.fx_reset }}</button>
+                  </div>
+                </div>
+                <p class="form-text mb-0">{{ $t.fx_note }}</p>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="retemplate" id="edRtBox" style="display:none">
+                  <summary>{{ $t.rt_title }}</summary>
+                  <div class="editor-sec-body">
+                  <p class="form-text mt-0">{{ $t.rt_intro }}</p>
+                  <div class="d-flex flex-wrap gap-3 mb-2" role="radiogroup">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="edRtMode" id="edRtModeOne" value="one" checked>
+                      <label class="form-check-label" for="edRtModeOne">{{ $t.rt_selected }} <strong id="edRtSelChar"></strong></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="edRtMode" id="edRtModeMany" value="many">
+                      <label class="form-check-label" for="edRtModeMany">{{ $t.rt_several }}</label>
+                    </div>
+                  </div>
+                  <div id="edRtMany" class="mb-2" style="display:none">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <label for="edRtCount" class="form-label mb-0">{{ $t.rt_count }}</label>
+                      <input type="number" id="edRtCount" class="form-control form-control-sm editor-rt-count" min="1" max="40" value="4">
+                    </div>
+                    <div class="editor-rt-cells" id="edRtCells"></div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <label for="edRtTemplate" class="form-label mb-0">{{ $t.rt_template }}</label>
+                    <select id="edRtTemplate" class="form-select form-select-sm w-auto"></select>
+                  </div>
+                  <p class="form-text mb-2" id="edRtPlan" role="status"></p>
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <label class="btn btn-sm btn-outline-primary mb-0" for="edRtFile" id="edRtUpload">{{ $t.rt_upload }}</label>
+                    <input type="file" id="edRtFile" accept=".png,.jpg,.jpeg,.pdf" multiple class="visually-hidden">
+                    <span class="editor-status" id="edRtStatus" role="status"></span>
+                  </div>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="ligatures" id="edLigBox" style="display:none">
+                  <summary>{{ $t.lig_title }}</summary>
+                  <div class="editor-sec-body">
+                                <p class="form-text mt-0">{{ $t.lig_intro | safeHTML }}</p>
+                <p class="form-text mt-0">{{ $t.lig_pair_hint }} <a href="#edPligSec" id="edGoPlig">{{ $t.plig_title }}</a></p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <label class="btn btn-sm btn-outline-primary mb-0" for="edLigFile">{{ $t.lig_upload }}</label>
+                  <input type="file" id="edLigFile" accept=".png,.jpg,.jpeg,.pdf" class="visually-hidden">
+                  <button type="button" class="btn btn-sm btn-link" id="edLigRemove" style="display:none">{{ $t.lig_remove }}</button>
+                  <span class="editor-status" id="edLigStatus" role="status"></span>
+                </div>
+                <div id="edLigOptions" style="display:none">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edLigOn" checked>
+                    <label class="form-check-label" for="edLigOn">{{ $t.lig_on }}</label>
+                  </div>
+                  <div class="editor-lig-list" id="edLigList"></div>
+                </div>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="pairlig" id="edPligSec">
+                  <summary>{{ $t.plig_title }}</summary>
+                  <div class="editor-sec-body">
+                    <p class="form-text mt-0">{{ $t.plig_intro }}</p>
+                    <div id="edPligRows"></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="edAddPlig">{{ $t.plig_add }}</button>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="cursive" id="edCurBox" style="display:none">
+                  <summary>{{ $t.cur_title }} <span class="editor-badge">beta</span></summary>
+                  <div class="editor-sec-body">
+                                <p class="form-text mt-0">{{ $t.cur_intro | safeHTML }}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <label class="btn btn-sm btn-outline-primary mb-0" for="edCurFile">{{ $t.cur_upload }}</label>
+                  <input type="file" id="edCurFile" accept=".png,.jpg,.jpeg,.pdf" class="visually-hidden">
+                  <button type="button" class="btn btn-sm btn-link" id="edCurRemove" style="display:none">{{ $t.cur_remove }}</button>
+                  <span class="editor-status" id="edCurStatus" role="status"></span>
+                </div>
+                <div id="edCurOptions" style="display:none">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edCurOn" checked>
+                    <label class="form-check-label" for="edCurOn">{{ $t.cur_on }}</label>
+                  </div>
+                  <p class="form-text mb-2" id="edCurList"></p>
+                  <div class="editor-range editor-narrow" data-key="overlap" data-label="{{ $t.r_overlap }}" data-min="0" data-max="80" data-value="10"></div>
+                  <p class="form-text mb-0">{{ $t.cur_note }}</p>
+                </div>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="variants" id="edVarBox" style="display:none">
+                  <summary>{{ $t.var_title }}</summary>
+                  <div class="editor-sec-body">
+                                <p class="form-text mt-0">{{ $t.var_intro | safeHTML }}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <label class="btn btn-sm btn-outline-primary mb-0" for="edVarFile">{{ $t.var_upload }}</label>
+                  <input type="file" id="edVarFile" accept=".png,.jpg,.jpeg,.pdf" class="visually-hidden">
+                  <button type="button" class="btn btn-sm btn-link" id="edVarRemove" style="display:none">{{ $t.var_remove }}</button>
+                  <span class="editor-status" id="edVarStatus" role="status"></span>
+                </div>
+                <div id="edVarOptions" style="display:none">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edVarOn" checked>
+                    <label class="form-check-label" for="edVarOn">{{ $t.var_on }}</label>
+                  </div>
+                  <p class="form-text mb-0" id="edVarList"></p>
+                </div>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="versions" id="edVerBox">
+                  <summary>{{ $t.ver_title }}</summary>
+                  <div class="editor-sec-body">
+                <p class="form-text mt-0">{{ $t.ver_intro }}</p>
+                <p class="form-text mt-0">{{ $t.ver_more }}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <input type="text" id="edVerName" class="form-control form-control-sm w-auto" maxlength="40" placeholder="{{ $t.ver_name_ph }}" aria-label="{{ $t.ver_name_ph }}">
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="edVerSave">{{ $t.ver_save }}</button>
+                  <span class="editor-status" id="edVerStatus" role="status"></span>
+                </div>
+                <ul class="list-unstyled mb-0" id="edVerList"></ul>
+                  </div>
+                </details>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const RECENT_KEY = 'ownfonts-edit-docs';
+  const GROUPS = { upper: tf('g_upper'), lower: tf('g_lower'), digits: tf('g_digits'), punct: tf('g_punct') };
+  // Efectos de estilo: clave en los ajustes (edit_font.py) -> control
+  const FX = { weight: 'fxWeight', width: 'fxWidth', slant: 'fxSlant', smooth: 'fxSmooth', jitter: 'fxJitter', outline: 'fxOutline', grid: 'fxGrid' };
+  let doc = null;           // { id, token, fontName, kind, canSave }
+  let glyphAdj = {};        // { glifo: { dy, scale } } (corrección de letras)
+  let seq = 0;              // para ignorar vistas previas antiguas
+  let timer = null;
+
+  // ---------- controles de rango ----------
+  const ranges = {};
+  document.querySelectorAll('#editor .editor-range').forEach(el => {
+    const key = el.dataset.key;
+    const label = document.createElement('label');
+    label.className = 'form-label d-flex justify-content-between mb-0';
+    label.htmlFor = `edR_${key}`;
+    const text = document.createElement('span');
+    text.textContent = el.dataset.label;
+    const out = document.createElement('output');
+    label.append(text, out);
+    const input = document.createElement('input');
+    Object.assign(input, { type: 'range', id: `edR_${key}`, className: 'form-range', min: el.dataset.min, max: el.dataset.max, step: el.dataset.step || 5 });
+    input.dataset.default = el.dataset.value;
+    input.value = el.dataset.value;
+    out.textContent = input.value;
+    input.addEventListener('input', () => { out.textContent = input.value; if (key !== 'gBrush') schedule(); });
+    el.append(label, input);
+    ranges[key] = { input, out };
+  });
+  const setRange = (key, v) => { if (v === undefined || v === null) return; ranges[key].input.value = v; ranges[key].out.textContent = ranges[key].input.value; };
+
+  // ---------- filas de kerning ----------
+  const groupSelect = value => {
+    const sel = document.createElement('select');
+    sel.className = 'form-select form-select-sm';
+    for (const [k, v] of Object.entries(GROUPS)) sel.add(new Option(v, k, false, k === value));
+    return sel;
+  };
+  const numberInput = value => {
+    const inp = document.createElement('input');
+    Object.assign(inp, { type: 'number', className: 'form-control form-control-sm', min: -500, max: 500, step: 5, value: value ?? -40 });
+    inp.title = tf('ed_num_title');
+    return inp;
+  };
+  const removeBtn = row => {
+    const b = document.createElement('button');
+    Object.assign(b, { type: 'button', className: 'btn btn-sm btn-link editor-remove', textContent: tf('remove') });
+    b.addEventListener('click', () => { row.remove(); schedule(); });
+    return b;
+  };
+  const addGroupRow = (g = {}) => {
+    const row = document.createElement('div');
+    row.className = 'editor-row';
+    const l = groupSelect(g.left || 'upper'), r = groupSelect(g.right || 'punct'), v = numberInput(g.value);
+    const arrow = document.createElement('span'); arrow.textContent = tf('ed_with');
+    row.append(l, arrow, r, v, removeBtn(row));
+    row.querySelectorAll('select,input').forEach(e => e.addEventListener('input', schedule));
+    $('edGroupRows').appendChild(row);
+  };
+  const charInput = value => {
+    const inp = document.createElement('input');
+    Object.assign(inp, { type: 'text', className: 'form-control form-control-sm editor-char', maxLength: 1, value: value || '' });
+    return inp;
+  };
+  const addPairRow = (p = {}) => {
+    const row = document.createElement('div');
+    row.className = 'editor-row';
+    const l = charInput(p.left || 'A'), r = charInput(p.right || 'V'), v = numberInput(p.value ?? -60);
+    row.append(l, r, v, removeBtn(row));
+    row.querySelectorAll('input').forEach(e => e.addEventListener('input', schedule));
+    $('edPairRows').appendChild(row);
+  };
+  // Ligadura sin plantilla: par de letras + separación y altura de la segunda
+  const pligRange = (label, min, max, value) => {
+    const wrap = document.createElement('label');
+    wrap.className = 'editor-plig-range';
+    const txt = document.createElement('span');
+    const inp = document.createElement('input');
+    Object.assign(inp, { type: 'range', className: 'form-range', min, max, step: 5, value });
+    const out = document.createElement('output');
+    const show = () => { out.textContent = inp.value; };
+    inp.addEventListener('input', show);
+    show();
+    txt.textContent = label;
+    wrap.append(txt, inp, out);
+    return { wrap, inp };
+  };
+  const addPligRow = (p = {}) => {
+    const row = document.createElement('div');
+    row.className = 'editor-row editor-plig-row';
+    const l = charInput(p.left ?? 't'), r = charInput(p.right ?? 'h');
+    const gap = pligRange(tf('plig_gap'), -300, 200, p.gap ?? -20);
+    const dy = pligRange(tf('plig_dy'), -200, 200, p.dy ?? 0);
+    row.append(l, r, gap.wrap, dy.wrap, removeBtn(row));
+    row.querySelectorAll('input').forEach(e => e.addEventListener('input', schedule));
+    $('edPligRows').appendChild(row);
+  };
+  $('edAddPlig').addEventListener('click', () => { addPligRow(); schedule(); });
+  // Enlace desde «Ligaduras»: abre la sección y la lleva a la vista
+  $('edGoPlig').addEventListener('click', e => {
+    e.preventDefault();
+    const sec = $('edPligSec');
+    sec.open = true;
+    sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    sec.querySelector('summary').focus({ preventScroll: true });
+  });
+  $('edAddGroup').addEventListener('click', () => { addGroupRow(); schedule(); });
+  $('edAddPair').addEventListener('click', () => { addPairRow(); schedule(); });
+
+  // ---------- ajustes ----------
+  const collect = () => ({
+    autoSpacing: { enabled: $('edAuto').checked, separation: +ranges.autoSep.input.value },
+    tracking: +ranges.tracking.input.value,
+    groups: { upper: +ranges.upper.input.value, lower: +ranges.lower.input.value, digits: +ranges.digits.input.value, punct: +ranges.punct.input.value },
+    spaceWidth: +ranges.space.input.value,
+    autoKerning: { enabled: $('edAutoKern').checked, separation: +ranges.kernSep.input.value, minKern: 20 },
+    groupKerning: [...$('edGroupRows').children].map(r => ({ left: r.children[0].value, right: r.children[2].value, value: +r.children[3].value })),
+    pairs: [...$('edPairRows').children].map(r => ({ left: r.children[0].value, right: r.children[1].value, value: +r.children[2].value }))
+      .filter(p => p.left && p.right),
+    pairLigatures: [...$('edPligRows').children].map(r => {
+      const [l, rt, gap, dy] = r.querySelectorAll('input');
+      return { left: l.value, right: rt.value, gap: +gap.value, dy: +dy.value };
+    }).filter(p => p.left && p.right),
+    ligatures: {
+      enabled: $('edLigOn').checked,
+      off: [...$('edLigList').querySelectorAll('input:not(:checked)')].map(i => i.value)
+    },
+    cursive: { enabled: $('edCurOn').checked, overlap: +ranges.overlap.input.value },
+    variants: { enabled: $('edVarOn').checked },
+    glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.scale !== 100)),
+    effects: Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value]))
+  });
+  // Sin ajustes guardados: espaciado automático solo en las fuentes de OwnFonts
+  // (todas sus letras miden lo mismo); una fuente subida ya trae su espaciado
+  const apply = s => {
+    s = s || {};
+    $('edAuto').checked = s.autoSpacing ? !!s.autoSpacing.enabled : doc?.kind === 'generated';
+    for (const [k, { input }] of Object.entries(ranges)) setRange(k, input.dataset.default);
+    setRange('autoSep', s.autoSpacing?.separation);
+    setRange('tracking', s.tracking);
+    for (const k of Object.keys(GROUPS)) setRange(k, s.groups?.[k]);
+    setRange('space', s.spaceWidth);
+    $('edAutoKern').checked = !!s.autoKerning?.enabled;
+    setRange('kernSep', s.autoKerning?.separation);
+    $('edGroupRows').replaceChildren();
+    $('edPairRows').replaceChildren();
+    (s.groupKerning || []).forEach(addGroupRow);
+    (s.pairs || []).forEach(addPairRow);
+    $('edPligRows').replaceChildren();
+    (Array.isArray(s.pairLigatures) ? s.pairLigatures : []).forEach(addPligRow);
+    $('edLigOn').checked = s.ligatures?.enabled !== false;
+    const off = new Set(Array.isArray(s.ligatures?.off) ? s.ligatures.off : []);
+    $('edLigList').querySelectorAll('input').forEach(i => { i.checked = !off.has(i.value); });
+    $('edCurOn').checked = s.cursive?.enabled !== false;
+    setRange('overlap', s.cursive?.overlap);
+    $('edVarOn').checked = s.variants?.enabled !== false;
+    for (const [k, key] of Object.entries(FX)) setRange(key, s.effects?.[k]);
+    glyphAdj = {};
+    for (const [k, v] of Object.entries(s.glyphs || {})) glyphAdj[k] = { dy: +v.dy || 0, scale: +v.scale || 100 };
+    showGlyphAdj();
+  };
+  $('edAuto').addEventListener('change', schedule);
+  $('edAutoKern').addEventListener('change', schedule);
+  $('edReset').addEventListener('click', () => { apply(null); schedule(); });
+  // Con efectos, la vista previa solo los aplica a las letras escritas: al
+  // cambiar el texto hay que pedirla de nuevo
+  const fxActive = () => Object.values(FX).some(key => ranges[key].input.value !== ranges[key].input.dataset.default);
+  $('edPreview').addEventListener('input', () => { if (fxActive()) schedule(); });
+  $('edFxReset').addEventListener('click', () => {
+    for (const key of Object.values(FX)) setRange(key, ranges[key].input.dataset.default);
+    schedule();
+  });
+  $('edSize').addEventListener('input', () => { $('edPreview').style.fontSize = `${$('edSize').value}px`; });
+  $('edPreview').style.fontSize = `${$('edSize').value}px`;
+
+  // ---------- servidor ----------
+  const status = (msg, error) => { $('edStatus').textContent = msg; $('edStatus').classList.toggle('editor-error', !!error); };
+  const call = async (path, opts = {}) => {
+    const headers = { ...(opts.headers || {}) };
+    if (doc?.token) headers['X-Edit-Token'] = doc.token;
+    return fetch(`/api/editor${path}`, { ...opts, headers });
+  };
+  const jsonCall = (path, body, extra = {}) => call(path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: body, ...extra })
+  });
+
+  function schedule() {
+    if (!doc) return;
+    clearTimeout(timer);
+    timer = setTimeout(preview, 450);
+  }
+
+  // Una vista previa a la vez: los cambios que llegan mientras tanto se juntan
+  // en una sola petición al terminar (antes se acumulaban en el servidor y el
+  // estado podía quedarse en «Actualizando…»)
+  let busy = false, again = false;
+  async function preview() {
+    if (!doc) return;
+    if (busy) { again = true; return; }
+    busy = true;
+    try { await runPreview(); } finally {
+      busy = false;
+      if (again) { again = false; preview(); }
+    }
+  }
+
+  async function runPreview() {
+    const mine = ++seq;
+    status(tf('st_updating'));
+    const ctrl = new AbortController();
+    const limitTimer = setTimeout(() => ctrl.abort(), 90000);
+    try {
+      const r = await call(`/${doc.id}/preview`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+        body: JSON.stringify({ settings: collect(), previewChars: [...new Set($('edPreview').value)].slice(0, 300) })
+      });
+      const data = await r.json().catch(() => ({}));
+      if (mine !== seq) return;
+      if (!r.ok || !data.success) return status(data.error || tf('st_preview_fail'), true);
+      const bytes = Uint8Array.from(atob(data.woff2), c => c.charCodeAt(0));
+      const family = `OwnFontsEditor${mine}`;
+      const face = await new FontFace(family, bytes.buffer).load();
+      if (mine !== seq) return;
+      document.fonts.add(face);
+      $('edPreview').style.fontFamily = `'${family}', sans-serif`;
+      status(tf('st_preview_ok'));
+    } catch (err) {
+      console.error('OwnFonts: vista previa', err);
+      if (mine === seq) status(tf('st_preview_fail'), true);
+    } finally {
+      clearTimeout(limitTimer);
+    }
+  }
+  $('edRefresh').addEventListener('click', () => { clearTimeout(timer); preview(); });
+
+  const loadRecent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } };
+  const saveRecent = list => localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 20)));
+
+  // Lista de fuentes editables
+  async function refreshSources(selectId) {
+    $('edRecent').replaceChildren(...loadRecent().map(d => new Option(d.fontName, `r:${d.id}`)));
+    $('edRecent').hidden = !$('edRecent').children.length;
+    let mine = [];
+    try { mine = (await (await call('/docs', { cache: 'no-store' })).json()).docs || []; } catch {}
+    $('edMine').label = window.ownfontsUser?.isAdmin ? tf('ed_mine_admin') : tf('ed_mine');
+    $('edMine').replaceChildren(...mine.map(d => new Option(d.mine ? d.fontName : tf('ed_other_user', { name: d.fontName }), `m:${d.id}`)));
+    $('edMine').hidden = !mine.length;
+    if (selectId) $('edSource').value = selectId;
+  }
+
+  async function open(id, token, fontName) {
+    doc = { id, token };
+    status(tf('st_loading'));
+    const r = await call(`/${id}`, { cache: 'no-store' });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) {
+      doc = null;
+      $('edPanel').disabled = true;
+      // Ya no existe: quitarla de las recientes
+      if (r.status === 404) { saveRecent(loadRecent().filter(d => d.id !== id)); refreshSources(); }
+      return status(data.error || tf('st_open_fail'), true);
+    }
+    doc = { id, token, fontName: data.fontName, kind: data.kind, canSave: data.canSave };
+    $('edPanel').disabled = false;
+    $('edSave').style.display = data.canSave ? '' : 'none';
+    $('edSaveHelp').textContent = data.canSave
+      ? tf('save_help_can')
+      : tf('save_help_cannot');
+    $('edLigBox').style.display = $('edCurBox').style.display = $('edVarBox').style.display = data.kind === 'generated' ? '' : 'none';
+    doc.canKeep = data.canKeep;
+    showKeep();
+    showSaveAs();
+    renderAddon('ligatures', data.ligatures);
+    renderAddon('cursive', data.cursive);
+    renderAddon('variants', data.variants);
+    rtSetup(data);
+    saveMsg('');
+    renderVersions(data.versions);
+    apply(data.settings);
+    preview();
+    loadGlyphs();
+  }
+
+  // ---------- complementos: ligaduras y cursiva ----------
+  // Cada uno se dibuja en su plantilla, se sube y se procesa en segundo plano
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const ADDONS = {
+    ligatures: { p: 'edLig', toggles: true, reading: tf('lig_reading'), count: n => plural(n, tf('lig_one'), tf('lig_many')) },
+    cursive: { p: 'edCur', toggles: false, reading: tf('cur_reading'), count: n => plural(n, tf('cur_one'), tf('cur_many')) },
+    variants: { p: 'edVar', toggles: false, reading: tf('var_reading'), count: n => plural(n, tf('var_one'), tf('var_many')) }
+  };
+  const polls = {};
+  function renderAddon(kind, info) {
+    const { p, toggles, reading, count } = ADDONS[kind];
+    clearTimeout(polls[kind]);
+    const status = info?.status;
+    const list = status === 'ready' ? info.available : [];
+    const listEl = $(`${p}List`);
+    if (toggles) {
+      const keep = new Set([...listEl.querySelectorAll('input:not(:checked)')].map(i => i.value));
+      listEl.replaceChildren(...list.map(text => {
+        const label = document.createElement('label');
+        label.className = 'editor-lig';
+        const input = Object.assign(document.createElement('input'), { type: 'checkbox', className: 'form-check-input', value: text, checked: !keep.has(text) });
+        input.addEventListener('change', schedule);
+        label.append(input, ` ${text}`);
+        return label;
+      }));
+    } else {
+      listEl.textContent = list.join(' ');
+    }
+    $(`${p}Options`).style.display = list.length ? '' : 'none';
+    $(`${p}Remove`).style.display = status === 'ready' ? '' : 'none';
+    $(`${p}Status`).classList.toggle('editor-error', status === 'error');
+    $(`${p}Status`).textContent = status === 'processing' ? `${reading} ${tf('addon_wait')}`
+      : status === 'error' ? info.error
+      : status === 'ready' ? count(list.length) : '';
+    if (status === 'processing') polls[kind] = setTimeout(() => checkAddon(kind), 4000);
+  }
+
+  async function checkAddon(kind) {
+    if (!doc) return;
+    const id = doc.id;
+    const data = await (await call(`/${id}`, { cache: 'no-store' })).json().catch(() => ({}));
+    if (!doc || doc.id !== id) return;
+    renderAddon(kind, data[kind]);
+    if (data[kind]?.status === 'ready') { preview(); loadGlyphs(); }
+  }
+
+  for (const [kind, { p }] of Object.entries(ADDONS)) {
+    $(`${p}File`).addEventListener('change', async () => {
+      const file = $(`${p}File`).files[0];
+      $(`${p}File`).value = '';
+      if (!file || !doc) return;
+      renderAddon(kind, { status: 'processing' });
+      clearTimeout(polls[kind]);
+      const fd = new FormData();
+      fd.append('page', file);
+      const r = await call(`/${doc.id}/${kind}`, { method: 'POST', body: fd });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.success) return renderAddon(kind, { status: 'error', error: data.error || tf('st_file_fail') });
+      renderAddon(kind, data[kind]);
+    });
+    $(`${p}Remove`).addEventListener('click', async () => {
+      if (!doc) return;
+      const r = await call(`/${doc.id}/${kind}`, { method: 'DELETE' });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.success) return renderAddon(kind, { status: 'error', error: data.error || tf('st_remove_fail') });
+      renderAddon(kind, null);
+      preview();
+    });
+    $(`${p}On`).addEventListener('change', schedule);
+  }
+
+  $('edSource').addEventListener('change', () => {
+    const v = $('edSource').value;
+    if (v === '__upload') { $('edSource').value = doc ? $('edSource').dataset.current || '' : ''; return $('edUpload').click(); }
+    if (!v) return;
+    $('edSource').dataset.current = v;
+    const id = v.slice(2);
+    const recent = loadRecent().find(d => d.id === id);
+    open(id, v.startsWith('r:') ? recent?.token : null, recent?.fontName);
+  });
+
+  $('edUpload').addEventListener('change', async () => {
+    const file = $('edUpload').files[0];
+    $('edUpload').value = '';
+    if (!file) return;
+    status(tf('st_uploading'));
+    const fd = new FormData();
+    fd.append('font', file);
+    const r = await fetch('/api/editor/upload', { method: 'POST', body: fd });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return status(data.error || tf('st_font_upload_fail'), true);
+    saveRecent([{ id: data.id, token: data.token, fontName: data.fontName }, ...loadRecent()]);
+    await refreshSources(`r:${data.id}`);
+    $('edSource').dataset.current = `r:${data.id}`;
+    open(data.id, data.token, data.fontName);
+  });
+
+  const saveMsg = (m, error) => { $('edSaveMsg').textContent = m; $('edSaveMsg').classList.toggle('editor-error', !!error); $('edSaveMsg').classList.toggle('text-success', !error && !!m); };
+  $('edSave').addEventListener('click', async () => {
+    if (!doc) return;
+    status(tf('st_saving'));
+    saveMsg(tf('st_saving'));
+    $('edSave').disabled = true;
+    const r = await jsonCall(`/${doc.id}/save`, collect()).catch(() => null);
+    $('edSave').disabled = false;
+    const data = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok || !data.success) { saveMsg(data.error || tf('st_save_fail'), true); return status(data.error || tf('st_save_fail'), true); }
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    saveMsg(`✓ ${tf('save_ok_at', { time })}`);
+    status(tf('st_saved'));
+    window.loadCommunityFonts?.();
+  });
+
+  document.querySelectorAll('#editor [data-format]').forEach(btn => btn.addEventListener('click', async () => {
+    if (!doc) return;
+    const format = btn.dataset.format;
+    status(tf('st_preparing', { format: format.toUpperCase() }));
+    const r = await jsonCall(`/${doc.id}/export/${format}`, collect());
+    if (!r.ok) {
+      const data = await r.json().catch(() => ({}));
+      return status(data.error || tf('st_dl_fail'), true);
+    }
+    const url = URL.createObjectURL(await r.blob());
+    const a = Object.assign(document.createElement('a'), { href: url, download: `${doc.fontName}.${format}` });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    status(tf('st_dl_ready'));
+  }));
+
+  // ---------- versiones con nombre ----------
+  const verStatus = (m, error) => { $('edVerStatus').textContent = m; $('edVerStatus').classList.toggle('editor-error', !!error); };
+  function renderVersions(list) {
+    verStatus('');
+    const items = (list || []).slice().reverse().map(v => {
+      const li = document.createElement('li');
+      li.className = 'd-flex flex-wrap align-items-center gap-2 mb-1';
+      const name = document.createElement('strong');
+      name.textContent = v.name;
+      const when = document.createElement('span');
+      when.className = 'form-text m-0';
+      when.textContent = new Date(v.created).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+      const load = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-sm btn-link p-0', textContent: tf('ver_load') });
+      load.addEventListener('click', () => { apply(v.settings); schedule(); verStatus(tf('ver_loaded', { name: v.name })); });
+      const del = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-sm btn-link text-danger p-0', textContent: tf('ver_delete') });
+      del.addEventListener('click', async () => {
+        const r = await call(`/${doc.id}/versions/${encodeURIComponent(v.name)}`, { method: 'DELETE' }).catch(() => null);
+        const data = r ? await r.json().catch(() => ({})) : {};
+        if (!r || !r.ok || !data.success) return verStatus(tf('st_remove_fail'), true);
+        renderVersions(data.versions);
+      });
+      li.append(name, when, load, del);
+      return li;
+    });
+    $('edVerList').replaceChildren(...items);
+    if (!items.length) {
+      const li = document.createElement('li');
+      li.className = 'form-text';
+      li.textContent = tf('ver_none');
+      $('edVerList').append(li);
+    }
+  }
+  $('edVerSave').addEventListener('click', async () => {
+    if (!doc) return;
+    const name = $('edVerName').value.trim();
+    const r = await call(`/${doc.id}/versions`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, settings: collect() })
+    }).catch(() => null);
+    const data = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok || !data.success) return verStatus(data.error || tf('st_save_fail'), true);
+    renderVersions(data.versions);
+    $('edVerName').value = '';
+    verStatus(`✓ ${tf('ver_saved', { name: data.name })}`);
+  });
+  $('edVerName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('edVerSave').click(); } });
+
+  // ---------- guardar en la cuenta ----------
+  function showKeep() {
+    $('edKeep').style.display = doc?.canKeep && window.ownfontsUser ? '' : 'none';
+  }
+  // Guardar como fuente nueva (en la cuenta): fuentes de OwnFonts y con sesión
+  function showSaveAs() {
+    $('edSaveAsBox').style.display = doc?.kind === 'generated' && window.ownfontsUser ? '' : 'none';
+  }
+  $('edSaveAs').addEventListener('click', async () => {
+    if (!doc) return;
+    const name = $('edSaveAsName').value.trim();
+    if (!name) { $('edSaveAsName').focus(); return saveMsg(tf('saveas_need_name'), true); }
+    saveMsg(tf('st_saving'));
+    $('edSaveAs').disabled = true;
+    const r = await call(`/${doc.id}/save-as`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, settings: collect() })
+    }).catch(() => null);
+    $('edSaveAs').disabled = false;
+    const data = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok || !data.success) return saveMsg(data.error || tf('st_save_fail'), true);
+    $('edSaveAsName').value = '';
+    window.loadMyFonts?.();
+    // Abrir la nueva en el editor (es de la cuenta: aparece en «Mis fuentes del editor»)
+    await refreshSources(`m:${data.id}`);
+    $('edSource').dataset.current = `m:${data.id}`;
+    await open(data.id, null);
+    saveMsg(`✓ ${tf('saveas_done', { name: data.fontName })}`);
+  });
+  $('edSaveAsName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('edSaveAs').click(); } });
+  $('edKeep').addEventListener('click', async () => {
+    if (!doc) return;
+    const r = await call(`/${doc.id}/keep`, { method: 'POST' });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return status(data.error || tf('st_save_fail'), true);
+    doc.canKeep = false;
+    showKeep();
+    status(tf('kept_done'));
+    window.loadMyFonts?.();
+    refreshSources($('edSource').dataset.current);
+  });
+
+  // ---------- corrección de letras ----------
+  const canvas = $('edCanvas'), guides = $('edGuides');
+  const ctx = canvas.getContext('2d');
+  let glyphName = null, drawing = false, last = null, box = null, dirty = false;
+  const gStatus = (m, error) => { $('edGlyphStatus').textContent = m; $('edGlyphStatus').classList.toggle('editor-error', !!error); };
+
+  function showGlyphAdj() {
+    const v = glyphAdj[glyphName] || { dy: 0, scale: 100 };
+    setRange('gDy', v.dy);
+    setRange('gScale', v.scale);
+  }
+  for (const key of ['gDy', 'gScale']) {
+    ranges[key].input.addEventListener('input', () => {
+      if (!glyphName) return;
+      glyphAdj[glyphName] = { dy: +ranges.gDy.input.value, scale: +ranges.gScale.input.value };
+      showAdjust();
+    });
+  }
+
+  // Muestra el ajuste sobre la letra igual que lo aplica el servidor: escala desde
+  // el centro horizontal de la letra y la línea base, y luego sube o baja.
+  // Las guías quedan fijas, así se ve el cambio respecto de la línea base.
+  let bboxCx = 250;
+  function showAdjust() {
+    const dy = +ranges.gDy.input.value, s = +ranges.gScale.input.value / 100;
+    if (!box) { canvas.style.transform = ''; return; }
+    const w = box[2] - box[0], h = box[3] - box[1];
+    canvas.style.transformOrigin = `${(bboxCx - box[0]) / w * 100}% ${box[3] / h * 100}%`;
+    canvas.style.transform = dy || s !== 1 ? `translateY(${-dy / h * 100}%) scale(${s})` : '';
+  }
+
+  // Visor y herramientas de letras: solo fuentes de OwnFonts; sin ellos la frase ocupa todo el ancho
+  function showGlyphUI(on) {
+    $('edGlyphBox').style.display = $('edGlyphView').style.display = on ? '' : 'none';
+    $('edTextCol').className = on ? 'col-lg-7' : 'col-12';
+  }
+  async function loadGlyphs() {
+    if (!doc || doc.kind !== 'generated') { showGlyphUI(false); return; }
+    const r = await call(`/${doc.id}/glyphs`, { cache: 'no-store' });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return;
+    const keep = $('edGlyph').value;
+    const changed = new Set([...(doc.replaced || []), ...(doc.drawn || [])]);
+    $('edGlyph').replaceChildren(...data.glyphs.map(g => new Option(changed.has(g.name) ? `${g.char} ✎` : g.char, g.name)));
+    showGlyphUI(data.glyphs.length > 0);
+    if (keep && data.glyphs.some(g => g.name === keep)) $('edGlyph').value = keep;
+    showGlyph();
+    rtPlan();
+  }
+
+  function drawGuides() {
+    const g = guides.getContext('2d');
+    g.clearRect(0, 0, 600, 600);
+    if (!box) return;
+    const k = 600 / (box[2] - box[0]);
+    const y = v => (box[3] - v) * k, x = v => (v - box[0]) * k;
+    g.lineWidth = 1;
+    for (const [v, color] of [[0, '#41228e'], [750, '#c9c2e0'], [-250, '#c9c2e0']]) {
+      g.strokeStyle = color; g.beginPath(); g.moveTo(0, y(v)); g.lineTo(600, y(v)); g.stroke();
+    }
+    g.strokeStyle = '#c9c2e0';
+    for (const v of [0, box.width || 500]) { g.beginPath(); g.moveTo(x(v), 0); g.lineTo(x(v), 600); g.stroke(); }
+  }
+
+  async function showGlyph() {
+    glyphName = $('edGlyph').value || null;
+    showGlyphAdj();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, 600, 600);
+    dirty = false;
+    if (!glyphName) return;
+    gStatus(tf('st_loading'));
+    const r = await jsonCall(`/${doc.id}/glyph-view`, collect(), { name: glyphName });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return gStatus(data.error || tf('st_glyph_fail'), true);
+    const g = data.glyph;
+    box = Object.assign([...g.box], { width: g.width });
+    bboxCx = g.bbox ? (g.bbox[0] + g.bbox[2]) / 2 : g.width / 2;
+    showAdjust();
+    const k = g.canvas / (box[2] - box[0]);
+    ctx.save();
+    ctx.setTransform(k, 0, 0, -k, -box[0] * k, box[3] * k);
+    ctx.fillStyle = '#000';
+    ctx.fill(new Path2D(g.path), 'nonzero');
+    ctx.restore();
+    drawGuides();
+    gStatus(data.drawn ? tf('gl_saved') : (doc.replaced || []).includes(glyphName) ? tf('gl_replaced') : '');
+  }
+  $('edGlyph').addEventListener('change', () => { showGlyph(); rtPlan(); });
+
+  // Los eventos van al contenedor: con la letra achicada el lienzo no lo cubre entero
+  const wrap = canvas.parentElement;
+  const pos = (e, el = canvas) => {
+    const r = el.getBoundingClientRect();
+    return [(e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 600 / r.height];
+  };
+  // Círculo del tamaño del pincel (en las guías, a la escala visible de la letra)
+  function showBrush(p) {
+    drawGuides();
+    const g = guides.getContext('2d');
+    const r = +ranges.gBrush.input.value / 2 * (+ranges.gScale.input.value / 100);
+    g.strokeStyle = '#41228e'; g.lineWidth = 1.5; g.setLineDash([4, 3]);
+    g.beginPath(); g.arc(p[0], p[1], Math.max(r, 1), 0, 2 * Math.PI); g.stroke();
+    g.setLineDash([]);
+  }
+  ranges.gBrush.input.addEventListener('input', () => showBrush([300, 300]));
+  ranges.gBrush.input.addEventListener('change', () => setTimeout(drawGuides, 800));
+  wrap.addEventListener('pointerleave', () => { if (!drawing) drawGuides(); });
+  const stroke = (a, b) => {
+    ctx.strokeStyle = ctx.fillStyle = document.querySelector('input[name="edTool"]:checked').value === 'erase' ? '#fff' : '#000';
+    ctx.lineWidth = +ranges.gBrush.input.value;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+    dirty = true;
+  };
+  wrap.addEventListener('pointerdown', e => {
+    if (!glyphName) return;
+    drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId); stroke(last, last);
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') showBrush(pos(e, guides));
+    if (drawing) { const p = pos(e); stroke(last, p); last = p; }
+  });
+  for (const ev of ['pointerup', 'pointercancel']) wrap.addEventListener(ev, () => { drawing = false; });
+  $('edGlyphClear').addEventListener('click', () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 600, 600); dirty = true; });
+
+  $('edGlyphApply').addEventListener('click', async () => {
+    if (!doc || !glyphName) return;
+    gStatus(tf('st_uploading'));
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const fd = new FormData();
+    fd.append('image', blob, `${glyphName}.png`);
+    const r = await call(`/${doc.id}/glyph/${encodeURIComponent(glyphName)}`, { method: 'POST', body: fd });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return gStatus(data.error || tf('st_file_fail'), true);
+    dirty = false;
+    doc.drawn = data.drawn; doc.replaced = data.replaced;
+    gStatus(tf('gl_saved'));
+    preview();
+    loadGlyphs();
+  });
+  $('edGlyphRevert').addEventListener('click', async () => {
+    if (!doc || !glyphName) return;
+    delete glyphAdj[glyphName];
+    const r = await call(`/${doc.id}/glyph/${encodeURIComponent(glyphName)}`, { method: 'DELETE' });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return gStatus(data.error || tf('st_remove_fail'), true);
+    doc.drawn = data.drawn; doc.replaced = data.replaced;
+    preview();
+    loadGlyphs();
+  });
+
+  // ---------- reemplazar letras subiendo otra vez la plantilla ----------
+  const RT_MAX = 40;
+  let rtTemplates = [];      // [{ id, pages }]
+  let rtPoll = null;
+  let rtPlanSeq = 0;
+  let rtPages = [];          // páginas que hay que subir para la selección actual
+  const tplName = id => window.OF_T.tpl?.[id]?.name || id;
+  const rtMode = () => document.querySelector('input[name="edRtMode"]:checked').value;
+  const rtCellInputs = () => [...$('edRtCells').querySelectorAll('input')];
+  const rtSelectedChar = () => $('edGlyph').selectedOptions[0]?.text.replace(/ ✎$/, '') || '';
+  // Letras elegidas: la del selector (una sola, sin variantes ni ligaduras) o las celdas
+  const rtChars = () => {
+    if (rtMode() === 'one') {
+      const c = rtSelectedChar();
+      return [...c].length === 1 ? [c] : [];
+    }
+    return rtCellInputs().map(i => i.value).filter(Boolean);
+  };
+  const rtStatus = (m, error) => { $('edRtStatus').textContent = m; $('edRtStatus').classList.toggle('editor-error', !!error); };
+
+  function rtCells() {
+    const n = Math.max(1, Math.min(RT_MAX, parseInt($('edRtCount').value, 10) || 1));
+    const old = rtCellInputs().map(i => i.value);
+    $('edRtCells').replaceChildren(...Array.from({ length: n }, (_, k) => {
+      const inp = charInput(old[k] || '');
+      inp.setAttribute('aria-label', `${tf('rt_count')} ${k + 1}`);
+      inp.addEventListener('input', () => {
+        // Un carácter por celda (también si es un emoji o un carácter fuera del BMP)
+        const chars = [...inp.value];
+        if (chars.length > 1) inp.value = chars[chars.length - 1];
+        if (inp.value) inp.closest('.editor-rt-cells').querySelectorAll('input')[k + 1]?.focus();
+        rtPlan();
+      });
+      inp.maxLength = 2;
+      return inp;
+    }));
+    rtPlan();
+  }
+
+  async function rtPlan() {
+    if (!doc || $('edRtBox').style.display === 'none') return;
+    $('edRtSelChar').textContent = rtSelectedChar() ? `(${rtSelectedChar()})` : '';
+    const chars = rtChars();
+    const mine = ++rtPlanSeq;
+    rtPages = [];
+    $('edRtUpload').classList.add('disabled');
+    if (!chars.length) { $('edRtPlan').textContent = tf('rt_choose'); return markCells(new Set()); }
+    const r = await jsonCall(`/${doc.id}/retemplate/plan`, undefined, { chars, template: $('edRtTemplate').value });
+    const data = await r.json().catch(() => ({}));
+    if (mine !== rtPlanSeq) return;
+    if (!r.ok || !data.success) { $('edRtPlan').textContent = data.error || ''; return; }
+    const unknown = new Set(data.unknown);
+    markCells(unknown);
+    const name = tplName($('edRtTemplate').value);
+    const parts = [];
+    if (data.pages.length) {
+      parts.push(tf(data.pages.length === 1 ? 'rt_pages_one' : 'rt_pages_many', { pages: data.pages.join(', '), name }));
+    }
+    if (data.unknown.length) parts.push(tf('rt_unknown', { chars: data.unknown.join(' ') }));
+    $('edRtPlan').textContent = parts.join(' ');
+    rtPages = data.pages;
+    $('edRtUpload').classList.toggle('disabled', !data.pages.length);
+  }
+
+  // Celdas en rojo: carácter fuera de la plantilla o repetido
+  function markCells(unknown) {
+    const seen = new Set();
+    for (const inp of rtCellInputs()) {
+      const bad = inp.value && (unknown.has(inp.value) || seen.has(inp.value));
+      if (inp.value) seen.add(inp.value);
+      inp.classList.toggle('is-invalid', !!bad);
+      inp.title = bad ? tf('rt_cell_bad') : '';
+    }
+  }
+
+  function rtRender(info) {
+    clearTimeout(rtPoll);
+    const st = info?.status;
+    if (st === 'processing') {
+      rtStatus(`${tf('rt_reading')} ${tf('addon_wait')}`);
+      rtPoll = setTimeout(rtCheck, 4000);
+    } else if (st === 'error') {
+      rtStatus(info.error, true);
+    } else if (st === 'ready' && info.done?.length) {
+      const parts = [tf('rt_done', { chars: info.done.join(' ') })];
+      if (info.empty?.length) parts.push(tf('rt_empty', { chars: info.empty.join(' ') }));
+      rtStatus(parts.join(' · '));
+    } else {
+      rtStatus('');
+    }
+  }
+
+  async function rtCheck() {
+    if (!doc) return;
+    const id = doc.id;
+    const data = await (await call(`/${id}`, { cache: 'no-store' })).json().catch(() => ({}));
+    if (!doc || doc.id !== id) return;
+    doc.replaced = data.replaced || [];
+    doc.drawn = data.drawn || [];
+    rtRender(data.retemplate);
+    if (data.retemplate?.status === 'ready') { preview(); loadGlyphs(); }
+  }
+
+  function rtSetup(data) {
+    clearTimeout(rtPoll);
+    doc.replaced = data.replaced || [];
+    doc.drawn = data.drawn || [];
+    rtTemplates = data.templates || [];
+    $('edRtBox').style.display = data.kind === 'generated' && rtTemplates.length ? '' : 'none';
+    if (data.kind !== 'generated') return;
+    $('edRtTemplate').replaceChildren(...rtTemplates
+      .map(t => new Option(`${tplName(t.id)} (${t.pages} ${t.pages === 1 ? tf('page_one') : tf('page_many')})`, t.id)));
+    $('edRtTemplate').value = rtTemplates.some(t => t.id === data.template) ? data.template : 'completa';
+    rtRender(data.retemplate);
+    rtPlan();
+  }
+
+  document.querySelectorAll('input[name="edRtMode"]').forEach(r => r.addEventListener('change', () => {
+    $('edRtMany').style.display = rtMode() === 'many' ? '' : 'none';
+    if (rtMode() === 'many' && !rtCellInputs().length) rtCells();
+    else rtPlan();
+  }));
+  $('edRtCount').addEventListener('input', rtCells);
+  $('edRtTemplate').addEventListener('change', rtPlan);
+  $('edRtUpload').addEventListener('click', e => { if (!rtPages.length) { e.preventDefault(); rtPlan(); } });
+  $('edRtFile').addEventListener('change', async () => {
+    const files = [...$('edRtFile').files];
+    $('edRtFile').value = '';
+    if (!files.length || !doc) return;
+    const onePdf = files.length === 1 && /\.pdf$/i.test(files[0].name);
+    if (!onePdf && files.length !== rtPages.length) {
+      return rtStatus(tf('rt_need', { pages: rtPages.join(', ') }), true);
+    }
+    const fd = new FormData();
+    fd.append('template', $('edRtTemplate').value);
+    fd.append('chars', JSON.stringify(rtChars()));
+    files.forEach(f => fd.append('pages', f));
+    rtRender({ status: 'processing' });
+    clearTimeout(rtPoll);
+    const r = await call(`/${doc.id}/retemplate`, { method: 'POST', body: fd });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return rtRender({ status: 'error', error: data.error || tf('st_file_fail') });
+    rtRender(data.retemplate);
+  });
+
+  // Abrir una fuente de la cuenta (lista "Mis fuentes")
+  window.ownfontsEditorOpen = id => refreshSources(`m:${id}`).then(() => {
+    $('edSource').dataset.current = `m:${id}`;
+    open(id, null);
+    $('editor').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Llamado al terminar una generación: recordar y abrir en el editor
+  window.ownfontsEditorAdd = (edit, fontName, openNow) => {
+    if (!edit?.id) return;
+    saveRecent([{ id: edit.id, token: edit.token, fontName }, ...loadRecent().filter(d => d.id !== edit.id)]);
+    refreshSources(openNow ? `r:${edit.id}` : undefined).then(() => {
+      if (openNow) {
+        $('edSource').dataset.current = `r:${edit.id}`;
+        open(edit.id, edit.token, fontName);
+        $('editor').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  };
+
+  document.addEventListener('ownfonts:auth', () => { showKeep(); showSaveAs(); refreshSources($('edSource').dataset.current); });
+
+  // Secciones desplegables: recordar cuáles quedan abiertas
+  const SEC_KEY = 'ownfonts-editor-open';
+  try {
+    const saved = JSON.parse(localStorage.getItem(SEC_KEY));
+    if (Array.isArray(saved)) document.querySelectorAll('#editor details.editor-sec').forEach(d => { d.open = saved.includes(d.dataset.sec); });
+  } catch {}
+  document.querySelectorAll('#editor details.editor-sec').forEach(d => d.addEventListener('toggle', () => {
+    localStorage.setItem(SEC_KEY, JSON.stringify([...document.querySelectorAll('#editor details.editor-sec[open]')].map(x => x.dataset.sec)));
+  }));
+  refreshSources();
+})();
+</script>

@@ -1,0 +1,86 @@
+---
+title: "Termos e condicións"
+description: "Condicións de uso, privacidade e licenzas de OwnFonts."
+layout: "legal"
+updated: "7 de decembro de 2026"
+---
+
+OwnFonts (https://ownfonts.cielo.ovh) é un servizo gratuíto e experimental, 100 % software libre ([AGPLv3](#licencia)), para crear fontes tipográficas a partir da túa letra. Ao usalo aceptas estas condicións. Se non estás de acordo, non o uses.
+
+## 1. Responsable e contacto {#contacto}
+
+OwnFonts mantéñeo **c4p0** (https://github.com/c4p0). Para calquera consulta, solicitude sobre os teus datos ou licenzas comerciais, abre unha incidencia no [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues).
+
+## 2. O servizo
+
+- Descargas un modelo, o enches á man e o subes; OwnFonts xera a túa fonte en TTF, OTF e WOFF2.
+- O editor permite axustar espazamento, kerning, ligaduras e cursiva enlazada. É **experimental**: pode cambiar, fallar ou desaparecer.
+- O servizo ofrécese **«tal cal»**, sen garantías de dispoñibilidade nin de resultado. Garda copia das túas fontes: non somos un servizo de almacenamento.
+
+## 3. Uso aceptable
+
+Ao subir contido (modelos, imaxes ou fontes) declaras que tes dereito a facelo. Non está permitido:
+
+- subir fontes ou debuxos de terceiros sen permiso, nin usar o servizo para infrinxir dereitos de autor ou marcas;
+- subir contido ilegal, ofensivo ou que non sexa un modelo ou unha fonte;
+- tentar saturar, atacar ou eludir as limitacións do servizo.
+
+Podemos retirar contido e pechar contas que incumpran estas normas.
+
+## 4. As túas fontes {#tus-fuentes}
+
+- **As fontes que creas son túas.** OwnFonts non reclama ningún dereito sobre a túa letra nin sobre as fontes xeradas.
+- As fontes **non compartidas** bórranse automaticamente ás **72 horas**. Ata entón, calquera que coñeza o nome do ficheiro podería descargalas.
+- Con conta podes **gardar unha fonte na túa conta** (ata 20): é privada, só ti a ves e a descargas, e non caduca. Bórrase cando a quitas ou se se elimina a túa conta.
+- As fontes que subes ao editor desde o teu equipo úsanse só para axustalas e bórranse ás **24 horas**; nunca se publican.
+
+## 5. Fontes compartidas coa comunidade {#compartidas}
+
+Para compartir unha fonte necesitas unha conta. Ao compartila:
+
+- Publícala baixo a licenza **[Creative Commons Recoñecemento 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.gl)**: calquera pode usala, modificala e redistribuíla, tamén con fins comerciais, sempre que te cite como autor. Cítaseche co teu **nome visible**, non co teu correo.
+- Aparece no probador e na lista da comunidade, e pódese descargar. Non caduca.
+- Podes **quitala** cando queiras desde a lista da comunidade. Deixará de estar en OwnFonts, pero a licenza CC BY 4.0 **non se pode revogar** para quen xa a obtivese.
+- Comparte só fontes feitas coa túa propia letra.
+
+## 6. Fontes libres do probador
+
+As fontes de exemplo do probador (Great Vibes, Playball e Murah) son dos seus autores e réxense polas súas licenzas. Xunto a cada unha indícase o seu autor, a súa licenza e a súa páxina orixinal.
+
+## 7. Contas
+
+- Podes crear unha conta con correo e contrasinal ou entrar con Google.
+- Es responsable de manter seguro o teu contrasinal.
+- Para borrar a túa conta, pídeo no [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues). Ao borrala, as túas fontes compartidas poden seguir publicadas baixo CC BY 4.0, salvo que as quites antes.
+
+## 8. Privacidade {#privacidad}
+
+Tratamos só os datos necesarios para que o servizo funcione:
+
+| Dato | Para que | Canto tempo |
+|---|---|---|
+| Correo e nome visible | Identificar a túa conta; o nome aparece xunto ás túas fontes compartidas | Mentres teñas conta |
+| Contrasinal | Iniciar sesión. Gárdase só un resumo cifrado (scrypt), nunca o contrasinal | Mentres teñas conta |
+| Identificador de Google | Iniciar sesión con Google (só recibimos o teu correo e o teu nome) | Mentres teñas conta |
+| Imaxes e PDF dos modelos | Xerar a fonte | Bórranse ao rematar |
+| Enderezo IP | Limitar intentos de acceso e abusos; rexistros técnicos do servidor web | En memoria uns minutos; nos rexistros, 14 días |
+
+- **Estatísticas de uso:** contamos as páxinas vistas, as descargas de modelos e as fontes xeradas para mellorar o servizo. Non usamos cookies para iso nin gardamos a túa IP: úsase no momento para deducir o país e a cidade (base local de DB-IP) e un identificador anónimo que cambia cada día. O detalle bórrase aos 90 días; despois só quedan totais. [IP Geolocation by DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- **Cookies:** unha cookie técnica de sesión (`ownfonts_session`, 30 días) se inicias sesión, e unha de preferencia co idioma do sitio (`of_lang`, 1 ano). Non usamos cookies de publicidade nin de analítica.
+- **Terceiros:** o formulario de subida usa **Google reCAPTCHA** para evitar abusos, e o inicio de sesión opcional usa **Google**; en ambos os casos aplícase a [política de privacidade de Google](https://policies.google.com/privacy). O sitio carga tipografías desde Google Fonts.
+- Non vendemos nin cedemos os teus datos.
+- Podes pedir acceso, corrección ou borrado dos teus datos no [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues).
+
+## 9. Código fonte e licenza {#licencia}
+
+O código de OwnFonts é software libre baixo a **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Tamén se ofrece baixo **licenza comercial** para quen queira usalo sen as obrigas da AGPL (por exemplo, nun produto de código pechado); pídea no [repositorio](https://github.com/c4p0/OwnFonts). O tema do sitio (Kross, de Themefisher) ten licenza MIT.
+
+**Software de terceiros.** OwnFonts apóiase nestes proxectos libres, cada un coa súa licenza. No servidor: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licenza ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). No navegador: Bootstrap, Swiper, Shuffle, opentype.js (licenza MIT).
+
+## 10. Responsabilidade
+
+Na medida en que o permita a lei, OwnFonts non se fai responsable de perdas de datos, interrupcións do servizo nin do uso que se faga das fontes xeradas ou compartidas.
+
+## 11. Cambios
+
+Podemos actualizar estas condicións; a data de arriba indica a última versión. Se o cambio é importante, avisarémolo no sitio.

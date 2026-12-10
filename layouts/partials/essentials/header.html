@@ -1,0 +1,116 @@
+<!-- navigation -->
+{{ $t := partial "t.html" . }}
+<header class="navigation fixed-top{{ if not .IsHome }} navigation-solid{{ end }}">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand" href="{{ "/" | relLangURL }}">
+      {{ if site.Params.logo }}
+      <!-- logo -->
+      {{ partial "logo.html" }}
+      {{ else }}
+      <h3 class="text-white site-title">{{site.Title}}</h3>
+      {{ end }}
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation"
+      aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="ti-close"></i>
+      <i class="ti-menu"></i>
+    </button>
+
+    <div class="collapse navbar-collapse text-center" id="navigation">
+      <ul class="navbar-nav ms-auto">
+        {{ if not .IsHome }}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ "/" | relLangURL }}">{{ $t.nav_home }}</a>
+        </li>
+        {{ end }}
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+        {{ $active := or ($current.IsMenuCurrent "nav" .) ($current.HasMenuCurrent "nav" .) }}
+        {{ $active = or $active (eq .Name $current.Title) }}
+        {{ if .HasChildren }}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
+            aria-expanded="false">
+            {{ .Name }}
+          </a>
+          <div class="dropdown-menu">
+            {{ range .Children }}
+            <a class="dropdown-item" href="{{ .URL | absURL }}">{{ .Name }}</a>
+            {{ end }}
+          </div>
+        </li>
+        {{ else }}
+        <li class="nav-item {{ if $active }}active{{ end }}">
+          <a class="nav-link" href="{{ .URL | absURL }}">{{ .Name }}</a>
+        </li>
+        {{ end }}
+        {{ end }}
+        {{ if .IsHome }}
+        <li class="nav-item">
+          <a class="nav-link" href="#" id="authLink" data-bs-toggle="modal" data-bs-target="#authModal">{{ $t.nav_login }}</a>
+        </li>
+        <li class="nav-item" id="logoutItem" style="display:none">
+          <a class="nav-link" href="#" id="logoutLink">{{ $t.nav_logout }}</a>
+        </li>
+        {{ end }}
+        <!-- Estadísticas: solo administradores (lo muestra el script del final) -->
+        <li class="nav-item{{ if eq .RelPermalink "/admin/estadisticas/" }} active{{ end }}" id="navStats" style="display:none">
+          <a class="nav-link" href="/admin/estadisticas/">{{ $t.nav_stats }}</a>
+        </li>
+        <!-- Menú de secciones (arriba a la derecha) -->
+        <li class="nav-item dropdown sections-menu">
+          <a class="nav-link sections-toggle" href="#" id="sectionsToggle" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false" aria-haspopup="true" aria-label="{{ $t.nav_sections }}" title="{{ $t.nav_sections }}">
+            <i class="ti-menu" aria-hidden="true"></i>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="sectionsToggle">
+            <a class="dropdown-item" href="{{ "/#parallax" | relLangURL }}">{{ $t.nav_home }}</a>
+            <a class="dropdown-item" href="{{ "/#como-funciona" | relLangURL }}">{{ $t.nav_how }}</a>
+            <a class="dropdown-item" href="{{ "/#plantillas" | relLangURL }}">{{ $t.nav_templates }}</a>
+            {{ if .IsHome }}
+            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#uploadModal">{{ $t.nav_upload }}</a>
+            {{ end }}
+            <a class="dropdown-item" href="{{ "/#probador" | relLangURL }}">{{ $t.nav_tester }}</a>
+            <a class="dropdown-item" href="{{ "/#comunidad" | relLangURL }}" id="sectionsCommunity" style="display:none">{{ $t.nav_community }}</a>
+            <a class="dropdown-item" href="/admin/estadisticas/" id="sectionsStats" style="display:none">{{ $t.nav_stats }}</a>
+            <a class="dropdown-item" href="{{ "/#mis-fuentes" | relLangURL }}" id="sectionsMine" style="display:none">{{ $t.my_title }}</a>
+            <a class="dropdown-item" href="{{ "/#editor" | relLangURL }}">{{ $t.nav_editor }}</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{{ "/terminos/" | relLangURL }}">{{ $t.nav_terms }}</a>
+          </div>
+        </li>
+        <!-- Selector de idioma: enlaza a la misma página en cada idioma -->
+        <li class="nav-item dropdown lang-menu">
+          <a class="nav-link lang-toggle" href="#" id="langToggle" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false" aria-haspopup="true" aria-label="{{ $t.nav_language }}" title="{{ $t.nav_language }}">{{ upper site.Language.Lang }}</a>
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="langToggle">
+            {{ $page := . }}
+            {{ range site.Languages }}
+            {{ $tr := where $page.AllTranslations "Language.Lang" .Lang }}
+            {{ $href := cond (eq .Lang "es") "/" (printf "/%s/" .Lang) }}
+            {{ with $tr }}{{ $href = (index . 0).RelPermalink }}{{ end }}
+            <a class="dropdown-item{{ if eq .Lang site.Language.Lang }} active{{ end }}" href="{{ $href }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" data-lang="{{ .Lang }}">{{ .LanguageName }}</a>
+            {{ end }}
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<!-- /navigation -->
+<script>
+  // Enlaces de administración: en la portada los actualiza auth.html al iniciar o
+  // cerrar sesión (evento ownfonts:auth); en las demás páginas se consulta la sesión
+  (() => {
+    const show = user => {
+      for (const id of ['navStats', 'sectionsStats']) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = user && user.isAdmin ? '' : 'none';
+      }
+    };
+    document.addEventListener('ownfonts:auth', e => show(e.detail));
+    if (!document.getElementById('authLink')) {
+      fetch('/auth/me', { cache: 'no-store' }).then(r => r.json()).then(d => show(d.user)).catch(() => {});
+    }
+  })();
+</script>

@@ -1,0 +1,437 @@
+{{ define "main" }}
+<!-- Panel de estadísticas de uso (solo administradores; datos de /api/admin/stats, ver stats.js) -->
+<style>
+  .viz-root {
+    --surface-1: #ffffff;
+    --surface-2: #f6f6f4;
+    --grid: #e6e6e6;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --seq-0: #f1f1ef;
+    color: var(--text-primary);
+    margin-top: 150px;
+  }
+  .viz-root .section-title { margin-bottom: .25rem; }
+  .viz-root .viz-sub { color: var(--text-secondary); font-size: .9rem; }
+  .viz-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: 1rem 0 1.5rem; }
+  .viz-filters .btn { padding: .3rem .8rem; font-size: .85rem; }
+  .viz-filters .btn[aria-pressed="true"] { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+  .viz-card { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 10px; padding: 1rem 1.1rem; height: 100%; }
+  .viz-stack { display: flex; flex-direction: column; gap: 1rem; }
+  .viz-stack > .viz-card { height: auto; flex: 1 1 auto; }
+  .viz-card h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .75rem; font-family: inherit; }
+  .viz-card .viz-note { color: var(--text-secondary); font-size: .8rem; margin-top: .5rem; }
+  .viz-group { font-size: 1.35rem; margin: 2.2rem 0 1rem; font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
+  .kpi { background: var(--surface-2); border-radius: 10px; padding: .75rem .9rem; }
+  .kpi .kpi-label { color: var(--text-secondary); font-size: .8rem; }
+  .kpi .kpi-value { font-size: 1.6rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi .kpi-hint { color: var(--text-secondary); font-size: .72rem; }
+  .bars { width: 100%; height: 200px; display: block; }
+  .bars text { font-size: 11px; fill: var(--text-secondary); }
+  .viz-legend { display: flex; gap: 1rem; font-size: .8rem; color: var(--text-secondary); margin-bottom: .4rem; }
+  .viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
+  .barlist { list-style: none; padding: 0; margin: 0; font-size: .85rem; }
+  .barlist li { position: relative; display: flex; justify-content: space-between; gap: .75rem; padding: .28rem .5rem; margin-bottom: 2px; border-radius: 4px; overflow: hidden; }
+  .barlist li .fill { position: absolute; inset: 0 auto 0 0; background: #d8e8fb; border-radius: 4px; z-index: 0; }
+  .barlist li span { position: relative; z-index: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barlist li .v { flex: none; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+  .barlist li .v small { color: var(--text-secondary); margin-left: .35rem; }
+  .barlist .empty { color: var(--text-secondary); }
+  .heat { display: grid; grid-template-columns: 2.2rem repeat(24, 1fr); gap: 2px; font-size: 10px; color: var(--text-secondary); }
+  .heat .cell { aspect-ratio: 1; border-radius: 3px; background: var(--seq-0); min-width: 0; }
+  .heat .lbl { display: flex; align-items: center; }
+  .heat .hlbl { text-align: center; }
+  .heat-scale { display: flex; align-items: center; gap: 4px; font-size: .75rem; color: var(--text-secondary); margin-top: .5rem; }
+  .heat-scale i { width: 16px; height: 10px; border-radius: 2px; display: inline-block; }
+  .viz-tip { position: fixed; pointer-events: none; z-index: 2000; background: #191919; color: #fff; font-size: .78rem; padding: .35rem .55rem; border-radius: 6px; white-space: nowrap; display: none; }
+  .viz-table { font-size: .8rem; }
+  .funnel li .fill { background: #b6d5f8; }
+  .viz-table td, .viz-table th { white-space: nowrap; }
+  .viz-msg { text-align: center; padding: 3rem 1rem; color: var(--text-secondary); }
+</style>
+
+<div class="viz-root container pb-5">
+  <h1 class="section-title text-center">Estadísticas de uso</h1>
+  <p class="viz-sub text-center" id="vizRange">&nbsp;</p>
+
+  <div class="viz-filters" role="group" aria-label="Periodo">
+    <button type="button" class="btn btn-outline-dark" data-days="1">Hoy</button>
+    <button type="button" class="btn btn-outline-dark" data-days="7">7 días</button>
+    <button type="button" class="btn btn-outline-dark" data-days="30" aria-pressed="true">30 días</button>
+    <button type="button" class="btn btn-outline-dark" data-days="90">90 días</button>
+    <button type="button" class="btn btn-outline-dark" data-days="365">12 meses</button>
+    <button type="button" class="btn btn-outline-dark" data-days="all">Todo</button>
+    <a class="btn btn-link btn-sm" id="csvLink" href="#">Exportar CSV</a>
+  </div>
+
+  <div id="vizMsg" class="viz-msg">Cargando…</div>
+
+  <div id="vizBody" style="display:none">
+    <!-- Tráfico -->
+    <div class="kpi-grid" id="kpiTraffic"></div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-lg-8">
+        <div class="viz-card">
+          <h3>Visitantes por día</h3>
+          <svg class="bars" id="chartVisitors" role="img" aria-label="Visitantes por día"></svg>
+          <details class="mt-2"><summary class="viz-note">Ver tabla</summary><div id="tableDaily" class="table-responsive" style="max-height:260px"></div></details>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="viz-card"><h3>De dónde llegan</h3><ul class="barlist" id="listRefs"></ul></div>
+      </div>
+    </div>
+
+    <h2 class="viz-group">Horarios</h2>
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="viz-card">
+          <h3>Páginas vistas por día de la semana y hora</h3>
+          <div class="heat" id="heat"></div>
+          <div class="heat-scale" id="heatScale"></div>
+          <p class="viz-note" id="heatNote"></p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="viz-card"><h3>Horas de más actividad</h3><ul class="barlist" id="listHours"></ul></div>
+      </div>
+    </div>
+
+    <h2 class="viz-group">Geolocalización</h2>
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="viz-card"><h3>Países <small class="text-muted fw-normal">(visitantes · páginas)</small></h3><ul class="barlist" id="listCountries"></ul><p class="viz-note" id="geoNote"></p></div></div>
+      <div class="col-lg-6"><div class="viz-card"><h3>Ciudades <small class="text-muted fw-normal">(páginas vistas)</small></h3><ul class="barlist" id="listCities"></ul></div></div>
+    </div>
+
+    <h2 class="viz-group">Páginas, idioma y dispositivo</h2>
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="viz-card"><h3>Páginas más vistas</h3><ul class="barlist" id="listPages"></ul></div></div>
+      <div class="col-lg-6"><div class="viz-card"><h3>Páginas de entrada</h3><ul class="barlist" id="listEntries"></ul></div></div>
+      <div class="col-md-6 col-lg-3"><div class="viz-card"><h3>Idioma del sitio</h3><ul class="barlist" id="listLang"></ul></div></div>
+      <div class="col-md-6 col-lg-3"><div class="viz-card"><h3>Idioma del navegador</h3><ul class="barlist" id="listBlang"></ul></div></div>
+      <div class="col-md-4 col-lg-2"><div class="viz-card"><h3>Dispositivo</h3><ul class="barlist" id="listDev"></ul></div></div>
+      <div class="col-md-4 col-lg-2"><div class="viz-card"><h3>Navegador</h3><ul class="barlist" id="listBr"></ul></div></div>
+      <div class="col-md-4 col-lg-2"><div class="viz-card"><h3>Sistema</h3><ul class="barlist" id="listOs"></ul></div></div>
+    </div>
+
+    <h2 class="viz-group">Uso de la herramienta</h2>
+    <div class="kpi-grid" id="kpiTools"></div>
+    <div class="row g-3 mt-1">
+      <div class="col-lg-8">
+        <div class="viz-card">
+          <h3>Fuentes por día</h3>
+          <div class="viz-legend"><span><i style="background:var(--series-1)"></i>Generadas</span><span><i style="background:var(--series-2)"></i>Fallidas</span></div>
+          <svg class="bars" id="chartFonts" role="img" aria-label="Fuentes generadas y fallidas por día"></svg>
+        </div>
+      </div>
+      <div class="col-lg-4"><div class="viz-card"><h3>Motivos de fallo</h3><ul class="barlist" id="listReasons"></ul></div></div>
+      <div class="col-lg-4"><div class="viz-card"><h3>Plantillas descargadas</h3><ul class="barlist" id="listTpl"></ul></div></div>
+      <div class="col-lg-5"><div class="viz-card"><h3>Fuentes por plantilla <small class="text-muted fw-normal">(generadas · fallidas)</small></h3><ul class="barlist" id="listByTpl"></ul></div></div>
+      <div class="col-lg-3"><div class="viz-card"><h3>Formato subido</h3><ul class="barlist" id="listInput"></ul></div></div>
+    </div>
+
+    <h2 class="viz-group">Embudo</h2>
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="viz-card">
+          <h3>De la visita a la fuente <small class="text-muted fw-normal">(visitantes · % del primer paso)</small></h3>
+          <ul class="barlist funnel" id="listFunnel"></ul>
+          <p class="viz-note">Cada paso cuenta los visitantes que lo hicieron el mismo día (el identificador cambia cada día).</p>
+        </div>
+      </div>
+      <div class="col-lg-5"><div class="viz-card"><h3>Dónde se pierde la gente</h3><ul class="barlist" id="listDrop"></ul></div></div>
+    </div>
+
+    <h2 class="viz-group">Editor y descargas</h2>
+    <div class="row g-3">
+      <div class="col-lg-4"><div class="viz-card"><h3>Uso del editor</h3><ul class="barlist" id="listEditor"></ul></div></div>
+      <div class="col-lg-4"><div class="viz-card"><h3>Descargas de fuentes</h3><ul class="barlist" id="listDlKind"></ul><h3 class="mt-3">Formato</h3><ul class="barlist" id="listDlFmt"></ul></div></div>
+      <div class="col-lg-4"><div class="viz-card"><h3>Fuentes de la comunidad más descargadas</h3><ul class="barlist" id="listDlCommunity"></ul></div></div>
+    </div>
+
+    <h2 class="viz-group">Cuentas y comunidad</h2>
+    <div class="kpi-grid" id="kpiAccounts"></div>
+    <div class="row g-3 mt-1">
+      <div class="col-lg-6"><div class="viz-card"><h3>Registros e inicios de sesión</h3><ul class="barlist" id="listAcct"></ul></div></div>
+      <div class="col-lg-6"><div class="viz-card"><h3>Cuentas por método</h3><ul class="barlist" id="listAcctMethod"></ul></div></div>
+    </div>
+
+    <h2 class="viz-group">Salud del servidor</h2>
+    <div class="kpi-grid" id="kpiHealth"></div>
+    <div class="row g-3 mt-1">
+      <div class="col-lg-8">
+        <div class="viz-card">
+          <h3>Peticiones por tipo</h3>
+          <div class="table-responsive" id="tableRoutes"></div>
+          <p class="viz-note">p50 / p95: tiempo de respuesta en milisegundos (la mitad / el 95 % de las peticiones tardan menos). No incluye el envío de estadísticas.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 viz-stack">
+        <div class="viz-card"><h3>Espacio en disco</h3><ul class="barlist" id="listDisk"></ul><p class="viz-note" id="diskNote"></p></div>
+        <div class="viz-card"><h3>reCAPTCHA rechazados</h3><ul class="barlist" id="listCaptcha"></ul></div>
+      </div>
+    </div>
+
+    <p class="viz-note mt-4">
+      Sin cookies ni IPs guardadas: cada visitante es un identificador que cambia cada día, por eso los visitantes de un
+      periodo son la suma de los de cada día. No cuentan las visitas de administradores ni los bots.
+      <span id="geoCredit"></span>
+    </p>
+  </div>
+  <div class="viz-tip" id="vizTip"></div>
+</div>
+
+<script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const nf = new Intl.NumberFormat('es');
+    const pf = new Intl.NumberFormat('es', { style: 'percent', maximumFractionDigits: 0 });
+    const langName = (() => { try { const d = new Intl.DisplayNames(['es'], { type: 'language' }); return c => (c === '??' ? 'Desconocido' : d.of(c) || c); } catch { return c => c; } })();
+    const flag = cc => (/^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0))) : '');
+    const dur = ms => { if (ms == null) return '—'; const s = Math.round(ms / 1000); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`; };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const DEV = { mobile: 'Móvil', tablet: 'Tableta', desktop: 'Escritorio' };
+    const INPUT = { pdf: 'PDF', imagen: 'Imagen (PNG/JPG)' };
+    const REASON = {
+      mismatch: 'La página no es de la plantilla', mismatch_order: 'Páginas en otro orden', mismatch_other: 'Página de otra plantilla',
+      align_fail: 'No se pudo alinear (marcas)', extract_fail: 'No se encontraron letras', gen_fail: 'Fallo al generar',
+      pdf_pages: 'PDF con menos páginas', pages_one: 'Número de archivos incorrecto', pages_many: 'Faltan páginas',
+      template_unknown: 'Plantilla desconocida', internal: 'Error interno', otro: 'Otro'
+    };
+    const bytes = n => { if (n == null) return '—'; const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0; while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; } return `${n.toFixed(i ? 1 : 0).replace('.', ',')} ${u[i]}`; };
+    const EDITOR = { abrir: 'Abrir fuente en el editor', guardar: 'Guardar espaciado y kerning', guardar_cuenta: 'Guardar en la cuenta', corregir_letra: 'Corregir una letra', reemplazar_plantilla: 'Reemplazar letras desde la plantilla', revertir_letra: 'Volver al original', muestra_pdf: 'Muestra en PDF', exportar: 'Descargar con ajustes', complemento: 'Plantilla complementaria', compartir: 'Compartir desde la cuenta' };
+    const ADDON = { ligaduras: 'Ligaduras', cursiva: 'Cursiva', variantes: 'Variantes' };
+    const DLKIND = { temporal: 'Recién generada', comunidad: 'De la comunidad', cuenta: 'Guardada en la cuenta', editor: 'Desde el editor' };
+    const ACCT = { 'register:email': 'Registro con email', 'register:google': 'Registro con Google', 'login:email': 'Inicio de sesión con email', 'login:google': 'Inicio de sesión con Google', 'login_fail:email': 'Contraseña incorrecta' };
+    const CAPTCHA = { missing: 'Sin token', invalid: 'Rechazado por Google', error: 'Error al validar' };
+    const FUNNEL = [['pv', 'Visitaron el sitio'], ['tpl', 'Descargaron una plantilla'], ['up', 'Subieron una plantilla'], ['ok', 'Generaron una fuente'], ['dl', 'Descargaron una fuente'], ['share', 'Compartieron una fuente']];
+    const WEEK = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+    const SEQ = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+
+    // ---------- Tooltip ----------
+    const tip = $('vizTip');
+    const showTip = (e, html) => { tip.innerHTML = html; tip.style.display = 'block'; const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8); tip.style.left = `${x}px`; tip.style.top = `${e.clientY + 14}px`; };
+    const hideTip = () => { tip.style.display = 'none'; };
+
+    // ---------- Piezas ----------
+    const kpis = (el, items) => {
+      el.innerHTML = items.map(k => `<div class="kpi"><div class="kpi-label">${k.label}</div><div class="kpi-value">${k.value}</div>${k.hint ? `<div class="kpi-hint">${k.hint}</div>` : ''}</div>`).join('');
+    };
+
+    // Lista con barra proporcional (también es la vista en tabla)
+    const barList = (el, rows, { label = r => r.key, value = r => r.value, extra, max = 12, share = true } = {}) => {
+      const list = rows.slice(0, max);
+      if (!list.length) { el.innerHTML = '<li class="empty">Sin datos todavía</li>'; return; }
+      const total = rows.reduce((a, r) => a + value(r), 0) || 1;
+      const top = Math.max(...list.map(value)) || 1;
+      el.innerHTML = list.map(r => `<li><div class="fill" style="width:${(value(r) / top) * 100}%"></div>
+        <span title="${esc(label(r))}">${esc(label(r))}</span>
+        <span class="v">${extra ? extra(r) : nf.format(value(r))}${share ? `<small>${pf.format(value(r) / total)}</small>` : ''}</span></li>`).join('');
+    };
+
+    // Columnas por día (una serie, o dos apiladas)
+    const columns = (svg, series, keys, colors, tipHtml) => {
+      const W = svg.clientWidth || 600, H = 200, pad = { l: 30, r: 4, t: 8, b: 20 };
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const totals = series.map(d => keys.reduce((a, k) => a + d[k], 0));
+      const maxV = Math.max(1, ...totals);
+      const step = Math.pow(10, Math.floor(Math.log10(maxV))) * (maxV / Math.pow(10, Math.floor(Math.log10(maxV))) > 5 ? 2 : 1);
+      const ticks = []; for (let v = 0; v <= maxV; v += step) ticks.push(v);
+      const yMax = Math.max(maxV, ticks[ticks.length - 1]);
+      const y = v => H - pad.b - (v / yMax) * (H - pad.t - pad.b);
+      const bw = (W - pad.l - pad.r) / series.length;
+      const gap = bw > 6 ? 2 : 0;
+      let out = ticks.map(v => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${pad.l - 5}" y="${y(v) + 3}" text-anchor="end">${nf.format(v)}</text>`).join('');
+      const every = Math.ceil(series.length / 8);
+      series.forEach((d, i) => {
+        const x = pad.l + i * bw;
+        let base = 0;
+        keys.forEach((k, j) => {
+          if (!d[k]) return;
+          const y0 = y(base), y1 = y(base + d[k]);
+          const r = Math.min(4, (bw - gap) / 2);
+          const isTop = keys.slice(j + 1).every(kk => !d[kk]);
+          // Extremo redondeado solo en la punta de la columna
+          out += isTop
+            ? `<path d="M${x + gap / 2},${y0} V${y1 + r} Q${x + gap / 2},${y1} ${x + gap / 2 + r},${y1} H${x + bw - gap / 2 - r} Q${x + bw - gap / 2},${y1} ${x + bw - gap / 2},${y1 + r} V${y0} Z" fill="${colors[j]}"/>`
+            : `<rect x="${x + gap / 2}" y="${y1}" width="${bw - gap}" height="${Math.max(0, y0 - y1 - (gap ? 2 : 0))}" fill="${colors[j]}"/>`;
+          base += d[k];
+        });
+        if (i % every === 0) out += `<text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle">${d.date.slice(8, 10)}/${d.date.slice(5, 7)}</text>`;
+        out += `<rect class="hit" data-i="${i}" x="${x}" y="${pad.t}" width="${bw}" height="${H - pad.t - pad.b}" fill="transparent"/>`;
+      });
+      out += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(0)}" y2="${y(0)}" stroke="#bbb" stroke-width="1"/>`;
+      svg.innerHTML = out;
+      svg.querySelectorAll('.hit').forEach(r => {
+        r.addEventListener('mousemove', e => showTip(e, tipHtml(series[r.dataset.i])));
+        r.addEventListener('mouseleave', hideTip);
+      });
+    };
+
+    const dateEs = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+    const heatmap = data => {
+      const max = Math.max(1, ...data.heat.flat());
+      const color = n => (n ? SEQ[Math.min(SEQ.length - 1, Math.floor((n / max) * (SEQ.length - 1e-9)))] : 'var(--seq-0)');
+      let html = '<div></div>' + Array.from({ length: 24 }, (_, h) => `<div class="hlbl">${h % 3 === 0 ? h : ''}</div>`).join('');
+      data.heat.forEach((row, d) => {
+        html += `<div class="lbl">${WEEK[d]}</div>` + row.map((n, h) => `<div class="cell" data-d="${d}" data-h="${h}" style="background:${color(n)}"></div>`).join('');
+      });
+      $('heat').innerHTML = html;
+      $('heat').querySelectorAll('.cell').forEach(c => {
+        const n = data.heat[c.dataset.d][c.dataset.h];
+        c.addEventListener('mousemove', e => showTip(e, `${WEEK[c.dataset.d]} ${c.dataset.h}:00–${c.dataset.h}:59 · <b>${nf.format(n)}</b> páginas`));
+        c.addEventListener('mouseleave', hideTip);
+      });
+      $('heatScale').innerHTML = `0 <i style="background:var(--seq-0)"></i>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')} ${nf.format(max)}`;
+      $('heatNote').textContent = `Hora local de tu navegador (${data.tz}).`;
+      const byHour = Array.from({ length: 24 }, (_, h) => ({ key: `${String(h).padStart(2, '0')}:00–${String(h).padStart(2, '0')}:59`, value: data.heat.reduce((a, r) => a + r[h], 0) }));
+      barList($('listHours'), byHour.filter(r => r.value).sort((a, b) => b.value - a.value), { max: 8 });
+    };
+
+    // ---------- Carga ----------
+    let days = '30';
+    let lastData = null;
+    const load = async () => {
+      document.querySelectorAll('.viz-filters .btn[data-days]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.days === days)));
+      $('csvLink').href = `/api/admin/stats.csv?days=${days}&tz=${encodeURIComponent(tz)}`;
+      let res, data;
+      try {
+        res = await fetch(`/api/admin/stats?days=${days}&tz=${encodeURIComponent(tz)}`, { cache: 'no-store' });
+        data = await res.json();
+      } catch {
+        $('vizMsg').textContent = 'No se pudieron cargar las estadísticas.';
+        return;
+      }
+      if (!res.ok || !data.success) {
+        $('vizBody').style.display = 'none';
+        $('vizMsg').style.display = '';
+        $('vizMsg').innerHTML = res.status === 401
+          ? 'Inicia sesión con una cuenta de administrador en la <a href="/">portada</a> y vuelve a esta página.'
+          : esc(data.error || 'No se pudieron cargar las estadísticas.');
+        return;
+      }
+      $('vizMsg').style.display = 'none';
+      $('vizBody').style.display = '';
+      lastData = data;
+      render(data);
+    };
+
+    const render = data => {
+      const t = data.totals;
+      $('vizRange').textContent = data.from === data.to ? `Hoy, ${dateEs(data.to)} (UTC)` : `Del ${dateEs(data.from)} al ${dateEs(data.to)} (días en UTC)`;
+      kpis($('kpiTraffic'), [
+        { label: 'Visitantes', value: nf.format(t.visitors), hint: 'suma diaria' },
+        { label: 'Visitas', value: nf.format(t.visits) },
+        { label: 'Páginas vistas', value: nf.format(t.pv) },
+        { label: 'Páginas por visita', value: t.pagesPerVisit == null ? '—' : t.pagesPerVisit.toLocaleString('es', { maximumFractionDigits: 1 }) },
+        { label: 'Rebote', value: t.bounceRate == null ? '—' : pf.format(t.bounceRate), hint: 'visitas de una sola página' },
+        { label: 'Duración media', value: dur(t.avgDuration) },
+        { label: 'Ahora', value: nf.format(data.active), hint: 'visitantes en los últimos 5 min' }
+      ]);
+      columns($('chartVisitors'), data.series, ['visitors'], ['var(--series-1)'],
+        d => `${dateEs(d.date)}<br><b>${nf.format(d.visitors)}</b> visitantes · ${nf.format(d.visits)} visitas · ${nf.format(d.pv)} páginas`);
+      $('tableDaily').innerHTML = `<table class="table table-sm viz-table"><thead><tr><th>Día</th><th class="text-end">Visitantes</th><th class="text-end">Visitas</th><th class="text-end">Páginas</th><th class="text-end">Plantillas</th><th class="text-end">Fuentes</th><th class="text-end">Fallidas</th></tr></thead><tbody>${
+        data.series.slice().reverse().map(d => `<tr><td>${d.date}</td><td class="text-end">${d.visitors}</td><td class="text-end">${d.visits}</td><td class="text-end">${d.pv}</td><td class="text-end">${d.tpl}</td><td class="text-end">${d.fontsOk}</td><td class="text-end">${d.fontsFail}</td></tr>`).join('')}</tbody></table>`;
+      barList($('listRefs'), data.refs, { label: r => (r.key === '(directo)' ? 'Directo / marcadores' : r.key.replace(/^utm:/, 'campaña: ')) });
+
+      heatmap(data);
+
+      const country = r => (r.key === '??' ? 'Desconocido' : `${flag(r.key)} ${r.name || r.key}`);
+      barList($('listCountries'), data.countries, { label: country, value: r => r.visitors, extra: r => `${nf.format(r.visitors)} · ${nf.format(r.value)}`, max: 15 });
+      barList($('listCities'), data.cities, { label: r => `${flag(r.cc)} ${r.key}`, max: 15 });
+      $('geoNote').textContent = data.geo ? '' : 'Falta la base de geolocalización en el servidor (scripts/update-geoip.sh): los países aparecen como desconocidos.';
+      $('geoCredit').innerHTML = data.geo ? 'Geolocalización: <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a> (CC BY 4.0).' : '';
+
+      barList($('listPages'), data.pages);
+      barList($('listEntries'), data.entries);
+      barList($('listLang'), data.lang, { label: r => langName(r.key) });
+      barList($('listBlang'), data.blang, { label: r => langName(r.key) });
+      barList($('listDev'), data.dev, { label: r => DEV[r.key] || r.key });
+      barList($('listBr'), data.br);
+      barList($('listOs'), data.os);
+
+      const tools = data.tools;
+      const fontsTotal = t.fontsOk + t.fontsFail;
+      kpis($('kpiTools'), [
+        { label: 'Plantillas descargadas', value: nf.format(t.tpl) },
+        { label: 'Fuentes generadas', value: nf.format(t.fontsOk) },
+        { label: 'Intentos fallidos', value: nf.format(t.fontsFail) },
+        { label: 'Tasa de éxito', value: fontsTotal ? pf.format(t.fontsOk / fontsTotal) : '—' },
+        { label: 'Tiempo de proceso', value: dur(tools.ms.median), hint: tools.ms.count ? `mediana · p90 ${dur(tools.ms.p90)}` : 'mediana' }
+      ]);
+      columns($('chartFonts'), data.series, ['fontsOk', 'fontsFail'], ['var(--series-1)', 'var(--series-2)'],
+        d => `${dateEs(d.date)}<br><b>${nf.format(d.fontsOk)}</b> generadas · <b>${nf.format(d.fontsFail)}</b> fallidas`);
+      const tplName = id => data.templateNames[id] || id;
+      barList($('listReasons'), tools.reasons, { label: r => REASON[r.key] || r.key });
+      barList($('listTpl'), tools.templates, { label: r => tplName(r.key), max: 25 });
+      const byTpl = Object.entries(tools.byTemplate).map(([key, c]) => ({ key, value: c.ok + c.fail, ok: c.ok, fail: c.fail })).sort((a, b) => b.value - a.value);
+      barList($('listByTpl'), byTpl, { label: r => tplName(r.key), extra: r => `${nf.format(r.ok)} · ${nf.format(r.fail)}`, max: 25, share: false });
+      barList($('listInput'), tools.input, { label: r => INPUT[r.key] || r.key });
+
+      // ---------- Fase 2 ----------
+      const f = data.funnel;
+      const first = f.pv || Math.max(...Object.values(f)) || 1;
+      barList($('listFunnel'), FUNNEL.map(([k, label]) => ({ key: label, value: f[k] || 0 })), {
+        extra: r => `${nf.format(r.value)}<small>${pf.format(r.value / first)}</small>`, max: 10, share: false
+      });
+      const drops = FUNNEL.slice(1).map(([k, label], i) => {
+        const prev = f[FUNNEL[i][0]] || 0;
+        return { key: `${FUNNEL[i][1]} → ${label.toLowerCase()}`, value: Math.max(0, prev - (f[k] || 0)), rate: prev ? 1 - (f[k] || 0) / prev : null };
+      });
+      barList($('listDrop'), drops.filter(d => d.value), { extra: d => `${nf.format(d.value)}<small>${d.rate == null ? '' : `pierde ${pf.format(d.rate)}`}</small>`, max: 10, share: false });
+
+      const edLabel = r => EDITOR[r.key] || r.key;
+      const editorRows = data.editor.flatMap(r => {
+        if (r.key !== 'complemento') return [{ ...r, key: edLabel(r) }];
+        return data.editorDetail.filter(d => d.key.startsWith('complemento:')).map(d => ({ key: `Plantilla de ${(ADDON[d.key.split(':')[1]] || d.key.split(':')[1]).toLowerCase()}`, value: d.value }));
+      }).sort((a, b) => b.value - a.value);
+      barList($('listEditor'), editorRows);
+      barList($('listDlKind'), data.downloads.kind, { label: r => DLKIND[r.key] || r.key });
+      barList($('listDlFmt'), data.downloads.fmt, { label: r => String(r.key).toUpperCase() });
+      barList($('listDlCommunity'), data.downloads.community);
+
+      const a = data.accounts, ev = a.events || {};
+      const sumEv = prefix => Object.entries(ev).filter(([k]) => k.startsWith(prefix)).reduce((x, [, v]) => x + v, 0);
+      kpis($('kpiAccounts'), [
+        { label: 'Cuentas', value: nf.format(a.total), hint: `${nf.format(a.newUsers)} nuevas en el periodo` },
+        { label: 'Inicios de sesión', value: nf.format(sumEv('login:')) },
+        { label: 'Con sesión activa', value: nf.format(a.activeUsers), hint: 'visitantes con sesión (suma diaria)' },
+        { label: 'Cuentas con fuentes', value: nf.format(a.withFonts) },
+        { label: 'Fuentes guardadas', value: nf.format(a.saved.total), hint: `${nf.format(a.saved.period)} en el periodo` },
+        { label: 'Fuentes compartidas', value: nf.format(a.shared.total), hint: `${nf.format(a.shared.period)} en el periodo` }
+      ]);
+      barList($('listAcct'), Object.entries(ev).map(([key, value]) => ({ key, value })).sort((x, y) => y.value - x.value), { label: r => ACCT[r.key] || r.key });
+      barList($('listAcctMethod'), [{ key: 'Email y contraseña', value: a.totalEmail }, { key: 'Google', value: a.totalGoogle }].filter(r => r.value));
+
+      const h = data.health, sv = data.server;
+      const tot = h.routes.reduce((x, r) => ({ n: x.n + r.n, e4: x.e4 + r.e4, e5: x.e5 + r.e5 }), { n: 0, e4: 0, e5: 0 });
+      const up = s => (s >= 86400 ? `${Math.floor(s / 86400)} d ${Math.floor((s % 86400) / 3600)} h` : `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`);
+      kpis($('kpiHealth'), [
+        { label: 'Peticiones', value: nf.format(tot.n) },
+        { label: 'Errores del servidor (5xx)', value: nf.format(tot.e5), hint: tot.n ? pf.format(tot.e5 / tot.n) : '' },
+        { label: 'Errores de petición (4xx)', value: nf.format(tot.e4), hint: 'sin contar 404' },
+        { label: 'reCAPTCHA rechazados', value: nf.format(h.captcha.reduce((x, r) => x + r.value, 0)) },
+        { label: 'Generando ahora', value: nf.format(sv.jobsNow), hint: `máximo simultáneo: ${nf.format(h.maxJobs)}` },
+        { label: 'Memoria del proceso', value: bytes(sv.rss), hint: `carga ${sv.load.map(x => x.toFixed(2).replace('.', ',')).join(' · ')}` },
+        { label: 'En marcha desde hace', value: up(sv.uptime) }
+      ]);
+      $('tableRoutes').innerHTML = h.routes.length ? `<table class="table table-sm viz-table"><thead><tr><th>Tipo</th><th class="text-end">Peticiones</th><th class="text-end">4xx</th><th class="text-end">404</th><th class="text-end">5xx</th><th class="text-end">p50</th><th class="text-end">p95</th></tr></thead><tbody>${
+        h.routes.map(r => `<tr><td>${esc(r.key)}</td><td class="text-end">${nf.format(r.n)}</td><td class="text-end">${nf.format(r.e4)}</td><td class="text-end">${nf.format(r.nf)}</td><td class="text-end${r.e5 ? ' text-danger fw-bold' : ''}">${nf.format(r.e5)}</td><td class="text-end">${r.p50 == null ? '—' : nf.format(r.p50)}</td><td class="text-end">${r.p95 == null ? '—' : nf.format(r.p95)}</td></tr>`).join('')}</tbody></table>` : '<p class="viz-note">Sin datos todavía</p>';
+      barList($('listDisk'), sv.disk.folders.filter(r => r.value), { extra: r => bytes(r.value), share: false });
+      $('diskNote').textContent = sv.disk.free != null ? `Libre en el disco: ${bytes(sv.disk.free)} de ${bytes(sv.disk.size)} (${pf.format(sv.disk.free / sv.disk.size)}).` : '';
+      barList($('listCaptcha'), h.captcha, { label: r => CAPTCHA[r.key] || r.key });
+    };
+
+    document.querySelectorAll('.viz-filters .btn[data-days]').forEach(b => b.addEventListener('click', () => { days = b.dataset.days; load(); }));
+    let resizeTimer;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => lastData && render(lastData), 300); });
+    load();
+  })();
+</script>
+{{ end }}

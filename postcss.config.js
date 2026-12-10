@@ -1,0 +1,41 @@
+const purgecss = require("@fullhuman/postcss-purgecss")({
+  content: ["./hugo_stats.json"],
+  defaultExtractor: (content) => {
+    const els = JSON.parse(content).htmlElements;
+    return [...(els.tags || []), ...(els.classes || []), ...(els.ids || [])];
+  },
+  safelist: [
+    /dark/,
+    /^swiper-/,
+    /collapsing/,
+    /show/,
+    /[aria-expanded=true]/,
+    /[aria-expanded=false]/,
+    /^lb-/,
+    /^gl/,
+    /^go/,
+    /^gc/,
+    /^gs/,
+    /^gi/,
+    /^desc/,
+    /^zoom/,
+    /dragging/,
+    /fullscreen/,
+    /loaded/,
+    /visible/,
+    /current/,
+    /active/,
+    // clases que solo crea el JavaScript de la portada (no están en hugo_stats.json)
+    /^community-/,
+    /^auth-/,
+    /^editor-/,
+    /^lang-/,
+    /^legal-/,
+  ],
+});
+
+module.exports = {
+  plugins: [
+    ...(process.env.HUGO_ENVIRONMENT === "production" ? [purgecss] : []),
+  ],
+};
