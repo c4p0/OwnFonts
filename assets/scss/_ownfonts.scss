@@ -582,17 +582,17 @@ section[id] {
   font-size: clamp(2.3rem, 4.5vw, 3.2rem);
 }
 
-// Prueba: títulos de sección en Murah (rotulador); la portada y el nombre
+// Títulos de sección en Caveat Brush (rotulador, OFL); la portada y el nombre
 // del sitio siguen en Playball
 @font-face {
-  font-family: 'Murah OwnFonts';
-  src: url('/fuentes-libres/Murah.woff2') format('woff2');
+  font-family: 'Caveat Brush OwnFonts';
+  src: url('/fuentes-libres/CaveatBrush.woff2') format('woff2');
   font-display: swap;
 }
 
 .section-title,
 .legal-content h1 {
-  font-family: 'Murah OwnFonts', cursive;
+  font-family: 'Caveat Brush OwnFonts', cursive;
 }
 
 .section-title {
@@ -642,7 +642,7 @@ section[id] {
   color: #fff;
 }
 
-// Griego y ruso: Murah y Playball no tienen esas letras
+// Griego y ruso: Caveat Brush y Playball no tienen esas letras
 html.lang-el,
 html.lang-ru {
   .hero-area h1,
@@ -685,7 +685,7 @@ html.lang-ko {
   }
 }
 
-// Japonés: Murah y Playball no tienen kana ni kanji; los títulos van en la
+// Japonés: Caveat Brush y Playball no tienen kana ni kanji; los títulos van en la
 // fuente japonesa del sistema (el nombre del sitio sigue en Playball)
 html.lang-ja {
   .hero-area h1,
@@ -709,7 +709,7 @@ html.lang-ja {
 // sección, algo más pequeños; en griego, ruso, japonés, chino y coreano, la
 // misma fuente del sistema que esos títulos
 .templates-group-title {
-  font-family: 'Murah OwnFonts', cursive;
+  font-family: 'Caveat Brush OwnFonts', cursive;
   font-weight: 400;
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   letter-spacing: 0;

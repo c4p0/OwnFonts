@@ -2,7 +2,7 @@
 title: "이용 약관"
 description: "OwnFonts의 이용 조건, 개인정보 보호 및 라이선스."
 layout: "legal"
-updated: "2026년 12월 7일"
+updated: "2026년 12월 10일"
 ---
 
 OwnFonts(https://ownfonts.cielo.ovh)는 손글씨로 글꼴을 만드는 무료 실험 서비스이며, 100% 자유 소프트웨어([AGPLv3](#licencia))입니다. 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않으면 이용하지 마세요.
@@ -11,11 +11,14 @@ OwnFonts(https://ownfonts.cielo.ovh)는 손글씨로 글꼴을 만드는 무료 
 
 OwnFonts는 **c4p0**(https://github.com/c4p0)가 관리합니다. 문의, 개인 데이터 관련 요청, 상업 라이선스는 [OwnFonts 저장소](https://github.com/c4p0/OwnFonts/issues)에 이슈를 남겨 주세요.
 
+GitHub 이슈는 **공개**됩니다. 이메일이나 다른 개인 정보를 적지 마세요. OwnFonts의 표시 이름을 알려 주시면 비공개로 이어 가는 방법을 안내해 드립니다.
+
 ## 2. 서비스
 
 - 템플릿을 내려받아 손으로 채운 뒤 올리면 OwnFonts가 TTF, OTF, WOFF2 형식의 글꼴을 만듭니다.
 - 편집기에서 간격, 커닝, 합자, 이어 쓰는 필기체를 조정할 수 있습니다. **실험 기능**이므로 바뀌거나 오류가 나거나 없어질 수 있습니다.
 - 서비스는 **‘있는 그대로’** 제공되며 가용성이나 결과를 보장하지 않습니다. 글꼴은 따로 보관하세요. 저장 서비스가 아닙니다.
+- [사용 설명서](../manual/)에서 글꼴을 만들고 조정하고 설치하는 방법을 단계별로 설명합니다.
 
 ## 3. 허용되는 이용
 
@@ -33,6 +36,7 @@ OwnFonts는 **c4p0**(https://github.com/c4p0)가 관리합니다. 문의, 개인
 - **공유하지 않은** 글꼴은 **72시간** 뒤 자동으로 삭제됩니다. 그전까지는 파일 이름을 아는 사람이면 누구나 내려받을 수 있습니다.
 - 계정이 있으면 **글꼴을 계정에 저장**할 수 있습니다(최대 20개). 비공개이며 나만 보고 내려받을 수 있고 만료되지 않습니다. 직접 삭제하거나 계정이 삭제되면 지워집니다.
 - 컴퓨터에서 편집기로 올린 글꼴은 조정에만 쓰이고 **24시간** 뒤 삭제되며, 절대 게시되지 않습니다.
+- 생성된 모든 글꼴의 메타데이터에는 **출처 표시**("Created with OwnFonts", 소스 코드 링크, 글꼴을 생성한 사이트 주소)가 들어 있습니다. 개인 정보는 포함되지 않습니다. 글꼴은 여러분의 것이므로 글꼴 편집기로 이 메타데이터를 바꿀 수 있습니다.
 
 ## 5. 커뮤니티에 공유한 글꼴 {#compartidas}
 
@@ -45,13 +49,14 @@ OwnFonts는 **c4p0**(https://github.com/c4p0)가 관리합니다. 문의, 개인
 
 ## 6. 써 보기 영역의 무료 글꼴
 
-써 보기 영역의 예시 글꼴(Great Vibes, Playball, Murah)은 각 제작자의 것이며 해당 라이선스를 따릅니다. 글꼴마다 제작자, 라이선스, 원본 페이지를 표시합니다.
+써 보기 영역의 예시 글꼴은 각 제작자의 것이며 모두 **자유 라이선스**(SIL Open Font License 1.1 또는 Apache 2.0)로 배포됩니다. 글꼴마다 제작자, 라이선스, 원본 페이지를 표시하며 라이선스 전문을 내려받을 수 있습니다.
 
 ## 7. 계정
 
 - 이메일과 비밀번호로 계정을 만들거나 Google로 로그인할 수 있습니다.
 - 비밀번호를 안전하게 지킬 책임은 본인에게 있습니다.
 - 계정 삭제는 [OwnFonts 저장소](https://github.com/c4p0/OwnFonts/issues)에 요청하세요. 삭제 후에도 미리 삭제하지 않은 공유 글꼴은 CC BY 4.0으로 계속 게시될 수 있습니다.
+- 계정을 만들려면 거주 국가의 법률에 따라 이 약관에 스스로 동의할 수 있는 최소 연령이어야 하며, 그렇지 않으면 부모나 보호자의 허락이 필요합니다.
 
 ## 8. 개인정보 {#privacidad}
 
@@ -70,12 +75,18 @@ OwnFonts는 **c4p0**(https://github.com/c4p0)가 관리합니다. 문의, 개인
 - **제3자:** 업로드 양식은 남용 방지를 위해 **Google reCAPTCHA**를, 선택 사항인 로그인은 **Google**을 사용하며, 두 경우 모두 [Google 개인정보처리방침](https://policies.google.com/privacy)이 적용됩니다. 사이트는 Google Fonts에서 글꼴을 불러옵니다.
 - 데이터를 판매하거나 제공하지 않습니다.
 - [OwnFonts 저장소](https://github.com/c4p0/OwnFonts/issues)에서 데이터 열람, 정정, 삭제를 요청할 수 있습니다.
+- **법적 근거:** 계정 데이터와 파일은 요청하신 서비스를 제공하기 위해 처리하고, IP 주소와 통계는 서비스를 보호하고 개선하려는 정당한 이익에 근거해 처리합니다.
+- 데이터가 제대로 처리되지 않는다고 생각되면 거주 국가의 개인정보 보호 기관에 이의를 제기할 수 있습니다.
 
 ## 9. 소스 코드와 라이선스 {#licencia}
 
 OwnFonts의 코드는 **[GNU Affero 일반 공중 사용 허가서 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**에 따른 자유 소프트웨어입니다. AGPL 의무 없이 사용하려는 경우(예: 비공개 소스 제품)를 위해 **상업 라이선스**도 제공하며, [저장소](https://github.com/c4p0/OwnFonts)에서 요청할 수 있습니다. 사이트 테마(Themefisher의 Kross)는 MIT 라이선스입니다.
 
 **서드파티 소프트웨어.** OwnFonts는 다음 자유 소프트웨어 프로젝트를 사용하며, 각각 고유한 라이선스를 따릅니다. 서버: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick 라이선스), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). 브라우저: Bootstrap, Swiper, Shuffle, opentype.js(MIT 라이선스).
+
+**저작자 표시.** OwnFonts를 다른 서버에서 운영하는 사람은 소스 코드 링크가 있는 "제작 도구: OwnFonts" 표시와 생성된 글꼴의 출처 표시를 유지해야 합니다(AGPL 제7조에 따른 추가 조건, [LICENSING.md](https://github.com/c4p0/OwnFonts/blob/main/LICENSING.md) 참조).
+
+**이름과 로고.** "OwnFonts"와 "Of" 로고는 이 프로젝트를 나타냅니다. 코드 라이선스는 이를 사용할 권한을 주지 않습니다. 수정된 버전은 다른 이름과 로고를 써야 하지만, OwnFonts를 기반으로 했다는 점은 밝혀야 합니다.
 
 ## 10. 책임
 

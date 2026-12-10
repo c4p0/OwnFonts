@@ -2,7 +2,7 @@
 title: "Termos e condições"
 description: "Condições de utilização, privacidade e licenças do OwnFonts."
 layout: "legal"
-updated: "7 de dezembro de 2026"
+updated: "10 de dezembro de 2026"
 ---
 
 O OwnFonts (https://ownfonts.cielo.ovh) é um serviço gratuito e experimental, 100% software livre ([AGPLv3](#licencia)), para criar fontes tipográficas a partir da sua letra. Ao utilizá-lo, aceita estas condições. Se não concordar, não o utilize.
@@ -11,11 +11,14 @@ O OwnFonts (https://ownfonts.cielo.ovh) é um serviço gratuito e experimental, 
 
 O OwnFonts é mantido por **c4p0** (https://github.com/c4p0). Para qualquer dúvida, pedido sobre os seus dados ou licenças comerciais, abra uma questão no [repositório do OwnFonts](https://github.com/c4p0/OwnFonts/issues).
 
+As ocorrências (issues) do GitHub são **públicas**: não escreva nelas o seu email nem outros dados pessoais. Indique o seu nome visível no OwnFonts e explicaremos como continuar em privado.
+
 ## 2. O serviço
 
 - Descarrega um modelo, preenche-o à mão e envia-o; o OwnFonts gera a sua fonte em TTF, OTF e WOFF2.
 - O editor permite ajustar espaçamento, kerning, ligaduras e cursiva ligada. É **experimental**: pode mudar, falhar ou desaparecer.
 - O serviço é fornecido **«tal como está»**, sem garantias de disponibilidade nem de resultado. Guarde uma cópia das suas fontes: não somos um serviço de armazenamento.
+- O [manual de utilização](../manual/) explica passo a passo como criar, ajustar e instalar a sua fonte.
 
 ## 3. Utilização aceitável
 
@@ -33,6 +36,7 @@ Podemos retirar conteúdo e encerrar contas que não cumpram estas regras.
 - As fontes **não partilhadas** são apagadas automaticamente após **72 horas**. Até lá, qualquer pessoa que conheça o nome do ficheiro pode descarregá-las.
 - Com conta pode **guardar uma fonte na sua conta** (até 20): é privada, só você a vê e descarrega, e não expira. É apagada quando a remove ou se a sua conta for eliminada.
 - As fontes que envia para o editor a partir do seu computador são usadas apenas para as ajustar e são apagadas após **24 horas**; nunca são publicadas.
+- Cada fonte gerada leva nos seus metadados uma **marca de origem**: «Created with OwnFonts», a ligação para o código e o endereço do site que a gerou. Não contém dados seus. Como a fonte é sua, pode alterar esses metadados com qualquer editor de fontes.
 
 ## 5. Fontes partilhadas com a comunidade {#compartidas}
 
@@ -45,13 +49,14 @@ Para partilhar uma fonte precisa de uma conta. Ao partilhá-la:
 
 ## 6. Fontes livres do testador
 
-As fontes de exemplo do testador (Great Vibes, Playball e Murah) pertencem aos seus autores e regem-se pelas respetivas licenças. Junto de cada uma indica-se o autor, a licença e a página original.
+As fontes de exemplo do testador pertencem aos seus autores e são **livres**: são distribuídas com a SIL Open Font License 1.1 ou com a licença Apache 2.0. Junto a cada uma indica-se o autor, a licença e a página original, e pode descarregar o texto da licença.
 
 ## 7. Contas
 
 - Pode criar uma conta com email e palavra-passe ou entrar com o Google.
 - É responsável por manter a sua palavra-passe segura.
 - Para apagar a sua conta, peça-o no [repositório do OwnFonts](https://github.com/c4p0/OwnFonts/issues). Depois de apagada, as suas fontes partilhadas podem continuar publicadas com CC BY 4.0, a menos que as remova antes.
+- Para criar uma conta tem de ter a idade mínima exigida pela lei do seu país para aceitar estas condições ou, se não a tiver, a autorização dos seus pais ou tutores.
 
 ## 8. Privacidade {#privacidad}
 
@@ -70,12 +75,18 @@ Tratamos apenas os dados necessários para o funcionamento do serviço:
 - **Terceiros:** o formulário de envio usa o **Google reCAPTCHA** para evitar abusos, e o início de sessão opcional usa o **Google**; em ambos os casos aplica-se a [política de privacidade da Google](https://policies.google.com/privacy). O site carrega tipos de letra a partir do Google Fonts.
 - Não vendemos nem cedemos os seus dados.
 - Pode pedir o acesso, a retificação ou o apagamento dos seus dados no [repositório do OwnFonts](https://github.com/c4p0/OwnFonts/issues).
+- **Fundamento jurídico:** tratamos os dados da sua conta e os seus ficheiros para prestar o serviço que pede, e o IP e as estatísticas com base no nosso interesse legítimo em proteger e melhorar o serviço.
+- Se achar que não tratamos bem os seus dados, pode apresentar reclamação à autoridade de proteção de dados do seu país.
 
 ## 9. Código-fonte e licença {#licencia}
 
 O código do OwnFonts é software livre sob a **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Também é disponibilizado com **licença comercial** para quem o queira usar sem as obrigações da AGPL (por exemplo, num produto de código fechado); peça-a no [repositório](https://github.com/c4p0/OwnFonts). O tema do site (Kross, da Themefisher) tem licença MIT.
 
 **Software de terceiros.** O OwnFonts assenta nestes projetos livres, cada um com a sua licença. No servidor: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licença ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). No navegador: Bootstrap, Swiper, Shuffle, opentype.js (licença MIT).
+
+**Avisos de autoria.** Quem instalar o OwnFonts noutro servidor tem de manter o aviso «Feito com OwnFonts» com a ligação para o código, e a marca de origem das fontes geradas (termos adicionais nos termos da secção 7 da AGPL, em [LICENSING.md](https://github.com/c4p0/OwnFonts/blob/main/LICENSING.md)).
+
+**Nome e logótipo.** «OwnFonts» e o logótipo «Of» identificam este projeto. A licença do código não dá autorização para os usar: uma versão modificada tem de ter outro nome e outro logótipo, embora tenha de indicar que se baseia no OwnFonts.
 
 ## 10. Responsabilidade
 

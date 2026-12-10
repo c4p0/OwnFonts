@@ -2,7 +2,7 @@
 title: "Conditions générales"
 description: "Conditions d’utilisation, confidentialité et licences d’OwnFonts."
 layout: "legal"
-updated: "7 décembre 2026"
+updated: "10 décembre 2026"
 ---
 
 OwnFonts (https://ownfonts.cielo.ovh) est un service gratuit et expérimental, 100 % logiciel libre ([AGPLv3](#licencia)), pour créer des polices à partir de votre écriture. En l’utilisant, vous acceptez ces conditions. Si vous n’êtes pas d’accord, ne l’utilisez pas.
@@ -11,11 +11,14 @@ OwnFonts (https://ownfonts.cielo.ovh) est un service gratuit et expérimental, 1
 
 OwnFonts est maintenu par **c4p0** (https://github.com/c4p0). Pour toute question, demande concernant vos données ou licence commerciale, ouvrez un ticket dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues).
 
+Les tickets GitHub sont **publics** : n'y écrivez ni votre e-mail ni d'autres données personnelles. Indiquez votre nom affiché sur OwnFonts et nous vous expliquerons comment poursuivre en privé.
+
 ## 2. Le service
 
 - Vous téléchargez un modèle, le remplissez à la main et l’envoyez ; OwnFonts génère votre police en TTF, OTF et WOFF2.
 - L’éditeur permet d’ajuster l’espacement, le crénage, les ligatures et la cursive liée. Il est **expérimental** : il peut changer, échouer ou disparaître.
 - Le service est fourni **« tel quel »**, sans garantie de disponibilité ni de résultat. Gardez une copie de vos polices : nous ne sommes pas un service de stockage.
+- Le [mode d'emploi](../manual/) explique pas à pas comment créer, ajuster et installer votre police.
 
 ## 3. Utilisation acceptable
 
@@ -33,6 +36,7 @@ Nous pouvons retirer du contenu et fermer les comptes qui ne respectent pas ces 
 - Les polices **non partagées** sont supprimées automatiquement au bout de **72 heures**. D’ici là, toute personne connaissant le nom du fichier pourrait les télécharger.
 - Avec un compte, vous pouvez **enregistrer une police dans votre compte** (jusqu’à 20) : elle est privée, vous seul la voyez et la téléchargez, et elle n’expire pas. Elle est supprimée quand vous la retirez ou si votre compte est supprimé.
 - Les polices que vous envoyez à l’éditeur depuis votre ordinateur servent uniquement à les ajuster et sont supprimées au bout de **24 heures** ; elles ne sont jamais publiées.
+- Chaque police générée porte dans ses métadonnées une **marque d'origine** : « Created with OwnFonts », le lien vers le code source et l'adresse du site qui l'a générée. Elle ne contient aucune donnée vous concernant. Comme la police vous appartient, vous pouvez modifier ces métadonnées avec n'importe quel éditeur de polices.
 
 ## 5. Polices partagées avec la communauté {#compartidas}
 
@@ -45,13 +49,14 @@ Pour partager une police, vous avez besoin d’un compte. En la partageant :
 
 ## 6. Polices libres de l’outil d’essai
 
-Les polices d’exemple de l’outil d’essai (Great Vibes, Playball et Murah) appartiennent à leurs auteurs et sont régies par leurs licences. L’auteur, la licence et la page d’origine de chacune sont indiqués à côté.
+Les polices d'exemple de l'outil d'essai appartiennent à leurs auteurs et sont **libres** : elles sont distribuées sous SIL Open Font License 1.1 ou sous licence Apache 2.0. Pour chacune sont indiqués son auteur, sa licence et sa page d'origine, et vous pouvez télécharger le texte de la licence.
 
 ## 7. Comptes
 
 - Vous pouvez créer un compte avec un e-mail et un mot de passe, ou vous connecter avec Google.
 - Vous êtes responsable de la sécurité de votre mot de passe.
 - Pour supprimer votre compte, demandez-le dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues). Après la suppression, vos polices partagées peuvent rester publiées sous CC BY 4.0, sauf si vous les retirez avant.
+- Pour créer un compte, vous devez avoir l'âge minimum exigé par la loi de votre pays pour accepter vous-même ces conditions ou, à défaut, l'autorisation de vos parents ou tuteurs.
 
 ## 8. Confidentialité {#privacidad}
 
@@ -70,12 +75,18 @@ Nous ne traitons que les données nécessaires au fonctionnement du service :
 - **Tiers :** le formulaire d’envoi utilise **Google reCAPTCHA** pour éviter les abus, et la connexion facultative utilise **Google** ; dans les deux cas, la [politique de confidentialité de Google](https://policies.google.com/privacy) s’applique. Le site charge des polices depuis Google Fonts.
 - Nous ne vendons ni ne cédons vos données.
 - Vous pouvez demander l’accès, la rectification ou la suppression de vos données dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues).
+- **Base légale :** nous traitons les données de votre compte et vos fichiers pour fournir le service que vous demandez, et l'adresse IP et les statistiques sur la base de notre intérêt légitime à protéger et améliorer le service.
+- Si vous estimez que nous ne traitons pas correctement vos données, vous pouvez déposer une réclamation auprès de l'autorité de protection des données de votre pays.
 
 ## 9. Code source et licence {#licencia}
 
 Le code d’OwnFonts est un logiciel libre sous **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Il est aussi proposé sous **licence commerciale** à qui veut l’utiliser sans les obligations de l’AGPL (par exemple, dans un produit propriétaire) ; demandez-la dans le [dépôt](https://github.com/c4p0/OwnFonts). Le thème du site (Kross, de Themefisher) est sous licence MIT.
 
 **Logiciels tiers.** OwnFonts s'appuie sur ces projets libres, chacun sous sa propre licence. Sur le serveur : Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licence ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Dans le navigateur : Bootstrap, Swiper, Shuffle, opentype.js (licence MIT).
+
+**Mentions d'auteur.** Quiconque installe OwnFonts sur un autre serveur doit conserver la mention « Fait avec OwnFonts » avec le lien vers le code, ainsi que la marque d'origine des polices générées (conditions supplémentaires selon la section 7 de l'AGPL, dans [LICENSING.md](https://github.com/c4p0/OwnFonts/blob/main/LICENSING.md)).
+
+**Nom et logo.** « OwnFonts » et le logo « Of » identifient ce projet. La licence du code n'autorise pas leur utilisation : une version modifiée doit porter un autre nom et un autre logo, tout en indiquant qu'elle est basée sur OwnFonts.
 
 ## 10. Responsabilité
 

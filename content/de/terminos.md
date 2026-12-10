@@ -2,7 +2,7 @@
 title: "Nutzungsbedingungen"
 description: "Nutzungsbedingungen, Datenschutz und Lizenzen von OwnFonts."
 layout: "legal"
-updated: "7. Dezember 2026"
+updated: "10. Dezember 2026"
 ---
 
 OwnFonts (https://ownfonts.cielo.ovh) ist ein kostenloser und experimenteller Dienst – 100 % freie Software ([AGPLv3](#licencia)) –, mit dem du aus deiner Handschrift Schriften erstellen kannst. Mit der Nutzung akzeptierst du diese Bedingungen. Wenn du nicht einverstanden bist, nutze den Dienst nicht.
@@ -11,11 +11,14 @@ OwnFonts (https://ownfonts.cielo.ovh) ist ein kostenloser und experimenteller Di
 
 OwnFonts wird von **c4p0** (https://github.com/c4p0) betrieben. Für Fragen, Anfragen zu deinen Daten oder kommerzielle Lizenzen eröffne ein Issue im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues).
 
+GitHub-Issues sind **öffentlich**: Schreibe dort weder deine E-Mail-Adresse noch andere personenbezogene Daten hinein. Gib deinen Anzeigenamen bei OwnFonts an, und wir erklären dir, wie es privat weitergeht.
+
 ## 2. Der Dienst
 
 - Du lädst eine Vorlage herunter, füllst sie von Hand aus und lädst sie hoch; OwnFonts erzeugt deine Schrift als TTF, OTF und WOFF2.
 - Mit dem Editor kannst du Abstände, Kerning, Ligaturen und verbundene Schreibschrift anpassen. Er ist **experimentell**: Er kann sich ändern, Fehler haben oder wegfallen.
 - Der Dienst wird **„wie besehen“** angeboten, ohne Gewähr für Verfügbarkeit oder Ergebnis. Bewahre eine Kopie deiner Schriften auf: Wir sind kein Speicherdienst.
+- Die [Anleitung](../manual/) erklärt Schritt für Schritt, wie du deine Schrift erstellst, anpasst und installierst.
 
 ## 3. Zulässige Nutzung
 
@@ -33,6 +36,7 @@ Wir können Inhalte entfernen und Konten schließen, die gegen diese Regeln vers
 - **Nicht geteilte** Schriften werden nach **72 Stunden** automatisch gelöscht. Bis dahin könnte sie jeder herunterladen, der den Dateinamen kennt.
 - Mit einem Konto kannst du **eine Schrift in deinem Konto speichern** (bis zu 20): Sie ist privat, nur du siehst und lädst sie herunter, und sie läuft nicht ab. Sie wird gelöscht, wenn du sie entfernst oder dein Konto gelöscht wird.
 - Schriften, die du von deinem Computer in den Editor lädst, werden nur zum Anpassen verwendet und nach **24 Stunden** gelöscht; sie werden nie veröffentlicht.
+- Jede erzeugte Schrift enthält in ihren Metadaten eine **Herkunftsangabe**: „Created with OwnFonts“, den Link zum Quellcode und die Adresse der Website, die sie erzeugt hat. Sie enthält keine Daten über dich. Da die Schrift dir gehört, kannst du diese Metadaten mit jedem Schrifteditor ändern.
 
 ## 5. Mit der Community geteilte Schriften {#compartidas}
 
@@ -45,13 +49,14 @@ Zum Teilen einer Schrift brauchst du ein Konto. Wenn du sie teilst:
 
 ## 6. Freie Schriften im Tester
 
-Die Beispielschriften im Tester (Great Vibes, Playball und Murah) gehören ihren Urhebern und unterliegen deren Lizenzen. Bei jeder sind Urheber, Lizenz und Originalseite angegeben.
+Die Beispielschriften im Tester gehören ihren Urhebern und sind **frei**: Sie stehen unter der SIL Open Font License 1.1 oder der Apache-2.0-Lizenz. Zu jeder Schrift werden Urheber, Lizenz und Originalseite angezeigt, und du kannst den Lizenztext herunterladen.
 
 ## 7. Konten
 
 - Du kannst ein Konto mit E-Mail-Adresse und Passwort erstellen oder dich mit Google anmelden.
 - Du bist dafür verantwortlich, dein Passwort sicher aufzubewahren.
 - Um dein Konto zu löschen, bitte im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues) darum. Nach dem Löschen können deine geteilten Schriften unter CC BY 4.0 veröffentlicht bleiben, sofern du sie nicht vorher entfernst.
+- Um ein Konto zu erstellen, musst du das Mindestalter haben, das das Recht deines Landes verlangt, um diese Bedingungen selbst zu akzeptieren, oder andernfalls die Erlaubnis deiner Eltern oder Erziehungsberechtigten.
 
 ## 8. Datenschutz {#privacidad}
 
@@ -70,12 +75,18 @@ Wir verarbeiten nur die Daten, die für den Betrieb des Dienstes nötig sind:
 - **Dritte:** Das Upload-Formular nutzt **Google reCAPTCHA** gegen Missbrauch, und die optionale Anmeldung nutzt **Google**; in beiden Fällen gilt die [Datenschutzerklärung von Google](https://policies.google.com/privacy). Die Website lädt Schriften von Google Fonts.
 - Wir verkaufen deine Daten nicht und geben sie nicht weiter.
 - Auskunft, Berichtigung oder Löschung deiner Daten kannst du im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues) beantragen.
+- **Rechtsgrundlage:** Wir verarbeiten deine Kontodaten und Dateien, um den von dir gewünschten Dienst zu erbringen, und die IP-Adresse sowie die Statistiken aufgrund unseres berechtigten Interesses, den Dienst zu schützen und zu verbessern.
+- Wenn du meinst, dass wir deine Daten nicht richtig behandeln, kannst du dich bei der Datenschutzbehörde deines Landes beschweren.
 
 ## 9. Quellcode und Lizenz {#licencia}
 
 Der Code von OwnFonts ist freie Software unter der **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Er wird außerdem unter einer **kommerziellen Lizenz** angeboten, für alle, die ihn ohne die Pflichten der AGPL nutzen möchten (zum Beispiel in einem Closed-Source-Produkt); frage sie im [Repository](https://github.com/c4p0/OwnFonts) an. Das Theme der Website (Kross von Themefisher) steht unter der MIT-Lizenz.
 
 **Software von Drittanbietern.** OwnFonts baut auf diesen freien Projekten auf, jedes mit seiner eigenen Lizenz. Auf dem Server: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick-Lizenz), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Im Browser: Bootstrap, Swiper, Shuffle, opentype.js (MIT-Lizenz).
+
+**Urheberhinweise.** Wer OwnFonts auf einem anderen Server betreibt, muss den Hinweis „Erstellt mit OwnFonts“ mit dem Link zum Quellcode und die Herkunftsangabe der erzeugten Schriften beibehalten (zusätzliche Bedingungen nach Abschnitt 7 der AGPL, in [LICENSING.md](https://github.com/c4p0/OwnFonts/blob/main/LICENSING.md)).
+
+**Name und Logo.** „OwnFonts“ und das Logo „Of“ kennzeichnen dieses Projekt. Die Lizenz des Codes erlaubt nicht, sie zu verwenden: Eine veränderte Version muss einen anderen Namen und ein anderes Logo tragen, aber angeben, dass sie auf OwnFonts beruht.
 
 ## 10. Haftung
 

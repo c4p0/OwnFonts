@@ -2,7 +2,7 @@
 title: "Baldintzak"
 description: "OwnFontsen erabilera-baldintzak, pribatutasuna eta lizentziak."
 layout: "legal"
-updated: "2026ko abenduaren 7a"
+updated: "2026ko abenduaren 10a"
 ---
 
 OwnFonts (https://ownfonts.cielo.ovh) zerbitzu doakoa eta esperimentala da, % 100 software librea ([AGPLv3](#licencia)), zure letratik letra-tipoak sortzeko. Erabiltzean baldintza hauek onartzen dituzu. Ados ez bazaude, ez erabili.
@@ -11,11 +11,14 @@ OwnFonts (https://ownfonts.cielo.ovh) zerbitzu doakoa eta esperimentala da, % 10
 
 OwnFonts **c4p0**-k mantentzen du (https://github.com/c4p0). Edozein kontsulta, zure datuei buruzko eskaera edo lizentzia komertzialetarako, ireki intzidentzia bat [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues).
 
+GitHub-eko intzidentziak **publikoak** dira: ez idatzi bertan zure posta elektronikoa edo beste datu pertsonalik. Adierazi OwnFonts-en duzun izen ikusgaia, eta pribatuan nola jarraitu azalduko dizugu.
+
 ## 2. Zerbitzua
 
 - Txantiloi bat deskargatzen duzu, eskuz betetzen duzu eta igotzen duzu; OwnFontsek zure letra-tipoa sortzen du TTF, OTF eta WOFF2 formatuetan.
 - Editoreak tartea, kerninga, loturak eta kurtsiba lotua doitzeko aukera ematen du. **Esperimentala** da: alda daiteke, huts egin dezake edo desager daiteke.
 - Zerbitzua **«dagoen bezala»** eskaintzen da, erabilgarritasun- edo emaitza-bermerik gabe. Gorde zure letra-tipoen kopia: ez gara biltegiratze-zerbitzu bat.
+- [Erabiltzailearen gidak](../manual/) urratsez urrats azaltzen du zure letra-tipoa nola sortu, doitu eta instalatu.
 
 ## 3. Erabilera onargarria
 
@@ -33,6 +36,7 @@ Arau hauek betetzen ez dituzten edukiak kendu eta kontuak itxi ditzakegu.
 - **Partekatzen ez diren** letra-tipoak automatikoki ezabatzen dira **72 orduren** buruan. Ordura arte, fitxategiaren izena dakien edonork deskarga ditzake.
 - Kontuarekin **letra-tipo bat zure kontuan gorde** dezakezu (20 arte): pribatua da, zuk bakarrik ikusi eta deskarga dezakezu, eta ez da iraungitzen. Kentzen duzunean edo zure kontua ezabatzen bada ezabatzen da.
 - Zure ordenagailutik editorera igotzen dituzun letra-tipoak doitzeko bakarrik erabiltzen dira eta **24 orduren** buruan ezabatzen dira; ez dira inoiz argitaratzen.
+- Sortutako letra-tipo bakoitzak **jatorri-marka** bat darama metadatuetan: «Created with OwnFonts», koderako esteka eta sortu zuen gunearen helbidea. Ez dauka zure daturik. Letra-tipoa zurea denez, metadatu horiek edozein letra-tipo editorerekin alda ditzakezu.
 
 ## 5. Komunitatearekin partekatutako letra-tipoak {#compartidas}
 
@@ -45,13 +49,14 @@ Letra-tipo bat partekatzeko kontu bat behar duzu. Partekatzean:
 
 ## 6. Probatzailearen letra-tipo libreak
 
-Probatzailearen adibide-letra-tipoak (Great Vibes, Playball eta Murah) haien egileenak dira eta haien lizentzien mende daude. Bakoitzaren ondoan egilea, lizentzia eta jatorrizko orria adierazten dira.
+Probatzailearen adibide-letra-tipoak haien egileenak dira eta **libreak** dira: SIL Open Font License 1.1 edo Apache 2.0 lizentziarekin banatzen dira. Bakoitzaren ondoan egilea, lizentzia eta jatorrizko orria adierazten dira, eta lizentziaren testua deskargatu dezakezu.
 
 ## 7. Kontuak
 
 - Kontu bat sor dezakezu helbide elektronikoarekin eta pasahitzarekin, edo Googlerekin sartu.
 - Zure pasahitza seguru mantentzearen arduraduna zara.
 - Zure kontua ezabatzeko, eskatu [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues). Ezabatzean, zure letra-tipo partekatuek CC BY 4.0 lizentziarekin argitaratuta jarrai dezakete, aurretik kentzen ez badituzu.
+- Kontu bat sortzeko, zure herrialdeko legeak baldintza hauek zeuk onartzeko eskatzen duen gutxieneko adina izan behar duzu, edo, ez baduzu, gurasoen edo tutoreen baimena.
 
 ## 8. Pribatutasuna {#privacidad}
 
@@ -70,12 +75,18 @@ Zerbitzuak funtzionatzeko beharrezkoak diren datuak bakarrik tratatzen ditugu:
 - **Hirugarrenak:** igotzeko formularioak **Google reCAPTCHA** erabiltzen du gehiegikeriak saihesteko, eta aukerako saio-hasierak **Google** erabiltzen du; bi kasuetan [Googleren pribatutasun-politika](https://policies.google.com/privacy) aplikatzen da. Guneak Google Fontsetik kargatzen ditu letra-tipoak.
 - Ez ditugu zure datuak saltzen ezta lagatzen ere.
 - Zure datuak ikusteko, zuzentzeko edo ezabatzeko eska dezakezu [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues).
+- **Oinarri juridikoa:** zure kontuko datuak eta fitxategiak eskatzen duzun zerbitzua emateko tratatzen ditugu, eta IPa eta estatistikak zerbitzua babesteko eta hobetzeko dugun interes legitimoagatik.
+- Zure datuak behar bezala tratatzen ez ditugula uste baduzu, zure herrialdeko datuak babesteko agintaritzaren aurrean erreklamatu dezakezu.
 
 ## 9. Iturburu-kodea eta lizentzia {#licencia}
 
 OwnFontsen kodea software librea da, **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** lizentziarekin. **Lizentzia komertzialarekin** ere eskaintzen da AGPLren betebeharrik gabe erabili nahi duenarentzat (adibidez, kode itxiko produktu batean); eskatu [biltegian](https://github.com/c4p0/OwnFonts). Gunearen gaiak (Kross, Themefisherrena) MIT lizentzia du.
 
 **Hirugarrenen softwarea.** OwnFonts proiektu libre hauetan oinarritzen da, bakoitza bere lizentziarekin. Zerbitzarian: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick lizentzia), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Nabigatzailean: Bootstrap, Swiper, Shuffle, opentype.js (MIT lizentzia).
+
+**Egiletza-oharrak.** OwnFonts beste zerbitzari batean instalatzen duenak «Honekin egina: OwnFonts» oharra gorde behar du koderako estekarekin, baita sortutako letra-tipoen jatorri-marka ere (AGPLren 7. ataleko termino gehigarriak, [LICENSING.md](https://github.com/c4p0/OwnFonts/blob/main/LICENSING.md) fitxategian).
+
+**Izena eta logotipoa.** «OwnFonts» izenak eta «Of» logotipoak proiektu hau identifikatzen dute. Kodearen lizentziak ez du horiek erabiltzeko baimenik ematen: bertsio aldatu batek beste izen eta logotipo bat izan behar du, nahiz eta OwnFonts-en oinarritzen dela adierazi behar duen.
 
 ## 10. Erantzukizuna
 

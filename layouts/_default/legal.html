@@ -6,7 +6,7 @@
       <div class="col-lg-8 legal-content">
         <h1 class="mb-2">{{ .Title }}</h1>
         {{ with .Params.updated }}<p class="form-text mb-4">{{ $t.legal_updated }}: {{ . }}</p>{{ end }}
-        {{ with $t.legal_translation }}<p class="legal-note">{{ replace . "{url}" ("/terminos/" | relURL) | safeHTML }}</p>{{ end }}
+        {{ if ne .Params.translation_note false }}{{ with $t.legal_translation }}<p class="legal-note">{{ replace . "{url}" ("/terminos/" | relURL) | safeHTML }}</p>{{ end }}{{ end }}
         {{ .Content }}
       </div>
     </div>

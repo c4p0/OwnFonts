@@ -2,7 +2,7 @@
 title: "条款与条件"
 description: "OwnFonts 的使用条款、隐私和许可。"
 layout: "legal"
-updated: "2026年12月7日"
+updated: "2026年12月10日"
 ---
 
 OwnFonts（https://ownfonts.cielo.ovh）是一项免费的实验性服务，100% 自由软件（[AGPLv3](#licencia)），用于根据你的手写字体制作字体。使用本服务即表示你接受这些条款。如果你不同意，请不要使用。
@@ -11,11 +11,14 @@ OwnFonts（https://ownfonts.cielo.ovh）是一项免费的实验性服务，100%
 
 OwnFonts 由 **c4p0**（https://github.com/c4p0）维护。如有任何疑问、关于你的数据的请求或商业许可需求，请在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中提交 issue。
 
+GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子邮箱或其他个人信息。请提供你在 OwnFonts 的显示名称，我们会说明如何私下继续沟通。
+
 ## 2. 服务内容
 
 - 你下载模板，手写填好后上传；OwnFonts 会生成 TTF、OTF 和 WOFF2 格式的字体。
 - 编辑器可以调整间距、字距、连字和连笔草书。它是**实验功能**：可能变更、出错或停用。
 - 本服务按**“现状”**提供，不保证可用性或结果。请自行备份字体：我们不是存储服务。
+- [使用指南](../manual/)一步一步说明如何创建、调整和安装你的字体。
 
 ## 3. 可接受的使用
 
@@ -33,6 +36,7 @@ OwnFonts 由 **c4p0**（https://github.com/c4p0）维护。如有任何疑问、
 - **未分享**的字体会在 **72 小时**后自动删除。在此之前，任何知道文件名的人都可能下载它们。
 - 有账户时，你可以**把字体保存到账户**（最多 20 个）：它是私有的，只有你能查看和下载，且不会过期。你移除它或账户被删除时，它会被删除。
 - 你从电脑上传到编辑器的字体只用于调整，并会在 **24 小时**后删除；它们从不公开。
+- 每个生成的字体都会在元数据中带有**来源标记**：“Created with OwnFonts”、源代码链接以及生成该字体的网站地址。其中不包含你的个人数据。字体归你所有，你可以用任何字体编辑器修改这些元数据。
 
 ## 5. 与社区分享的字体 {#compartidas}
 
@@ -45,13 +49,14 @@ OwnFonts 由 **c4p0**（https://github.com/c4p0）维护。如有任何疑问、
 
 ## 6. 试用区的免费字体
 
-试用区的示例字体（Great Vibes、Playball 和 Murah）归其作者所有，受各自许可证约束。每款字体旁都注明了作者、许可证和原始页面。
+试用区的示例字体归其作者所有，均为**自由字体**，以 SIL Open Font License 1.1 或 Apache 2.0 许可证发布。每个字体旁都注明了作者、许可证和原始页面，并可下载许可证全文。
 
 ## 7. 账户
 
 - 你可以用电子邮件和密码创建账户，或使用 Google 登录。
 - 你有责任保管好自己的密码。
 - 如需删除账户，请在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中提出。删除后，你分享的字体可能继续以 CC BY 4.0 发布，除非你事先移除。
+- 创建账户时，你须达到所在国家法律规定的可自行接受本条款的最低年龄；如未达到，须获得父母或监护人的许可。
 
 ## 8. 隐私 {#privacidad}
 
@@ -70,12 +75,18 @@ OwnFonts 由 **c4p0**（https://github.com/c4p0）维护。如有任何疑问、
 - **第三方：** 上传表单使用 **Google reCAPTCHA** 防止滥用，可选的登录方式使用 **Google**；两者均适用 [Google 隐私权政策](https://policies.google.com/privacy)。本站从 Google Fonts 加载字体。
 - 我们不出售也不转让你的数据。
 - 你可以在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中申请访问、更正或删除你的数据。
+- **法律依据：**我们为提供你所请求的服务而处理你的账户数据和文件；基于保护和改进服务的正当利益处理 IP 地址和统计数据。
+- 如果你认为我们没有妥善处理你的数据，可以向你所在国家的数据保护机构投诉。
 
 ## 9. 源代码与许可 {#licencia}
 
 OwnFonts 的代码是自由软件，采用 **[GNU Affero 通用公共许可证 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**。对于希望在不承担 AGPL 义务的情况下使用它的人（例如用于闭源产品），也提供**商业许可**；请在[代码库](https://github.com/c4p0/OwnFonts)中申请。网站主题（Themefisher 的 Kross）采用 MIT 许可证。
 
 **第三方软件。** OwnFonts 使用以下自由软件项目，各自遵循其许可证。服务器端：Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick 许可证), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL)。浏览器端：Bootstrap, Swiper, Shuffle, opentype.js（MIT 许可证）。
+
+**作者署名.** 在其他服务器上运行 OwnFonts 的人必须保留带有源代码链接的“技术支持: OwnFonts”提示，以及所生成字体的来源标记（依据 AGPL 第 7 条的附加条款，见 [LICENSING.md](https://github.com/c4p0/OwnFonts/blob/main/LICENSING.md)）。
+
+**名称和标志.** “OwnFonts”和“Of”标志代表本项目。代码许可证并不授权使用它们：修改后的版本必须使用其他名称和标志，但须注明其基于 OwnFonts。
 
 ## 10. 责任
 

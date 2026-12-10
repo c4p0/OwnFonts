@@ -37,6 +37,15 @@ Si una versión modificada cambia el aviso, debe seguir indicando que deriva de
 OwnFonts y enlazar a https://github.com/c4p0/OwnFonts. La marca de las fuentes no da
 al autor de OwnFonts ningún derecho sobre ellas: son de quien las dibuja.
 
+## Nombre y logo (sección 7(e) de la AGPL-3.0)
+
+«OwnFonts» y el logo «Of» identifican este proyecto y a su autor. Ni la AGPL ni
+estos términos conceden permiso para usarlos como nombre o imagen de otro producto o
+servicio. Una versión modificada que se distribuya u ofrezca como servicio debe
+llevar otro nombre y otro logo, y a la vez conservar los avisos de autoría del
+apartado anterior («Hecho con OwnFonts» con el enlace al código). Se puede seguir
+nombrando OwnFonts para describir el origen, por ejemplo «basado en OwnFonts».
+
 ## Contribuciones
 
 Para poder mantener la doble licencia, al enviar una contribución (pull request,
@@ -49,8 +58,8 @@ antes de enviarla.
 | Componente | Licencia | Dónde |
 |---|---|---|
 | Tema Kross Hugo (Themefisher) y los archivos derivados de él en `layouts/` y `assets/` | MIT | [themes/kross-hugo/LICENSE](themes/kross-hugo/LICENSE) |
-| Great Vibes, Playball (TypeSETit) | SIL Open Font License 1.1 | `static/fuentes-libres/OFL-*.txt` |
-| Murah (Afkari Studio) | Gratuita para uso personal y comercial según su autor; no se redistribuye para descargar | `data/fuentes_libres.json` |
+| Fuentes de ejemplo del probador y títulos del sitio (Caveat Brush): Allura, Architects Daughter, Caveat, Caveat Brush, Dancing Script, Gloria Hallelujah, Gochi Hand, Great Vibes, Handlee, Indie Flower, Kaushan Script, Nothing You Could Do, Pacifico, Parisienne, Patrick Hand, Playball, Playwrite ES, Reenie Beanie, Sacramento, Shadows Into Light, Mynerve, Marck Script, Pangolin, Yomogi, Gaegu, Nanum Pen Script, Long Cang | SIL Open Font License 1.1 | `static/fuentes-libres/OFL-*.txt` |
+| Fuentes de ejemplo del probador: Homemade Apple, Permanent Marker, Satisfy, Schoolbell, Yellowtail | Apache License 2.0 | `static/fuentes-libres/Apache-*.txt` |
 | Dependencias de Node.js | Las de cada paquete | `package.json` |
 
 Las fuentes que crean los usuarios no forman parte de este código: son de sus autores

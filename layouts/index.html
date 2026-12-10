@@ -264,10 +264,16 @@
                   <option value="'Arial', sans-serif">Arial</option>
                   <option value="'Times New Roman', serif">Times New Roman</option>
                   {{ with site.Data.fuentes_libres }}
-                  <optgroup label="{{ $t.tester_free }}">
+                  {{ $fonts := . }}
+                  {{ range slice "latino" "griego" "cirilico" "japones" "coreano" "chino" }}
+                  {{ $script := . }}
+                  {{ with where $fonts "script" $script }}
+                  <optgroup label="{{ $t.tester_free }} · {{ index $t.tester_scripts $script }}">
                     {{ range . }}<option value="'{{ .family }}', sans-serif"{{ if eq .name "Playball" }} selected{{ end }}>{{ .name }}</option>
                     {{ end }}
                   </optgroup>
+                  {{ end }}
+                  {{ end }}
                   {{ end }}
                 </select>
               </div>
@@ -367,10 +373,24 @@
       const link = (href, text) => Object.assign(document.createElement('a'), { href, textContent: text, target: '_blank', rel: 'noopener' });
       const license = f.licenseKey ? tf(f.licenseKey) : f.license;
       credit.append(`${f.name}${f.author ? ` ${tf('credit_by', { author: f.author })}` : ''} · ${license} · `, link(f.source, tf('credit_source')));
-      if (f.ttf) {
-        credit.append(' · ', Object.assign(link(`/fuentes-libres/${f.ttf}`, tf('credit_ttf')), { download: '' }), ' · ', link(`/fuentes-libres/${f.licenseFile}`, tf('credit_license')));
-      }
+      if (f.ttf) credit.append(' · ', Object.assign(link(`/fuentes-libres/${f.ttf}`, tf('credit_ttf')), { download: '' }));
+      if (f.licenseFile) credit.append(' · ', link(`/fuentes-libres/${f.licenseFile}`, tf('credit_license')));
     };
+    // Texto de ejemplo en la escritura de la fuente elegida (solo si no lo has cambiado)
+    const text = document.getElementById('font-text');
+    const samples = {
+      latino: text.defaultValue,
+      griego: 'Γράφω με το δικό μου χέρι: αβγδεζηθικλμνξοπρστυφχψω',
+      cirilico: 'Съешь же ещё этих мягких французских булок, да выпей чаю.',
+      japones: 'いろはにほへと ちりぬるを わかよたれそ つねならむ',
+      coreano: '다람쥐 헌 쳇바퀴에 타고파. 손으로 쓴 글씨를 글꼴로 만들어요.',
+      chino: '我能吞下玻璃而不伤身体。天地玄黄，宇宙洪荒。',
+    };
+    const isSample = () => Object.values(samples).includes(text.value);
+    select.addEventListener('change', () => {
+      const f = (window.ownfontsFreeFonts || []).find(x => select.value === `'${x.family}', sans-serif`);
+      if (f && samples[f.script] && isSample()) text.value = samples[f.script];
+    });
     select.addEventListener('change', show);
     show();
   })();
