@@ -470,6 +470,7 @@ h1, h2, h3, h4, h5, h6,
   background: #fff;
   touch-action: none;
   cursor: crosshair;
+  user-select: none;     // el doble clic del editor de nodos no selecciona texto
 
   canvas {
     position: absolute;
@@ -486,6 +487,34 @@ h1, h2, h3, h4, h5, h6,
   #edGuides {
     pointer-events: none;
   }
+
+  // Editor de nodos (Bézier): relleno, contorno, tiradores y nodos
+  .editor-nodes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+    touch-action: none;
+    outline: none;
+
+    .nodes-fill { fill: rgba(0, 0, 0, 0.78); }
+    .nodes-stroke { fill: none; stroke: #41228e; }
+    .nodes-hit { fill: none; stroke: transparent; }
+    .nodes-arm { stroke: #8f7fc4; }
+    .nodes-handle { fill: #fff; stroke: #41228e; cursor: grab; }
+    .nodes-node { fill: #fff; stroke: #41228e; cursor: grab; }
+    .nodes-node.is-sel { fill: #41228e; }
+  }
+
+  &.is-nodes {
+    cursor: default;
+  }
+}
+
+// En modo nodos el lienzo crece para afinar mejor
+.editor-viewers .editor-canvas-wrap.is-nodes {
+  max-width: 480px;
 }
 
 // Caracteres sin dibujar tras generar
@@ -815,6 +844,20 @@ html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
 
 .editor-glyph-tools {
   max-width: 420px;
+
+  // Lápiz | Borrador | Nodos: se reparten el ancho (en móvil no caben con el relleno del tema)
+  .btn-group {
+    display: flex;
+    width: 100%;
+
+    .btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding-left: 0.4rem;
+      padding-right: 0.4rem;
+      white-space: nowrap;
+    }
+  }
 }
 
 @media (min-width: 992px) {

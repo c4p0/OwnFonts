@@ -6,6 +6,8 @@
 //   cursive.sfd         minúsculas enlazadas de la plantilla de cursiva (opcional)
 //   variants.sfd        otras versiones de las letras (plantilla de variantes, opcional)
 //   glyphs/<glifo>.svg  letras redibujadas en el lienzo del editor (opcional)
+//   glyphs/<glifo>.json contornos retocados con el editor de nodos (Bézier, opcional)
+//   glyphs/_added.json  letras añadidas que la fuente no tenía: { glifo: { code, width } }
 //   replaced.sfd        letras reemplazadas subiendo otra vez páginas de la plantilla (opcional)
 //   meta.json           { kind: 'generated'|'upload', fontName, tokenHash, owner, settings, created,
 //                         ligatures|cursive: { status: 'processing'|'ready'|'error', error?, available?, updated },
@@ -48,9 +50,68 @@ const ADDONS = {
   variants: { template: 'variantes', p: 'var' }
 };
 const drawnDir = id => path.join(docDir(id), 'glyphs');
-const validGlyph = name => /^[A-Za-z0-9._-]{1,64}$/.test(name) && !name.startsWith('.');
+const validGlyph = name => /^[A-Za-z0-9._-]{1,64}$/.test(name) && !/^[._]/.test(name);
+// Letras corregidas: con lápiz (.svg) o con nodos (.json); lo último gana, así que no hay de los dos
 const drawnList = id => (fs.existsSync(drawnDir(id))
-  ? fs.readdirSync(drawnDir(id)).filter(n => n.endsWith('.svg')).map(n => n.slice(0, -4)) : []);
+  ? [...new Set(fs.readdirSync(drawnDir(id)).filter(n => /^[^._].*\.(svg|json)$/.test(n)).map(n => n.replace(/\.(svg|json)$/, '')))]
+  : []);
+const removeDrawn = (id, name) => {
+  for (const ext of ['svg', 'json']) fs.rmSync(path.join(drawnDir(id), `${name}.${ext}`), { force: true });
+};
+// Letras añadidas (la fuente no las tenía): nombre uniXXXX / uXXXXX como en FontForge
+const addedPath = id => path.join(drawnDir(id), '_added.json');
+const readAdded = id => {
+  const data = auth.readJson(addedPath(id), {});
+  return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+};
+const writeAdded = (id, added) => {
+  if (!Object.keys(added).length) return fs.rmSync(addedPath(id), { force: true });
+  fs.mkdirSync(drawnDir(id), { recursive: true });
+  auth.writeJson(addedPath(id), added);
+};
+const nameForCode = code => (code <= 0xFFFF
+  ? `uni${code.toString(16).toUpperCase().padStart(4, '0')}`
+  : `u${code.toString(16).toUpperCase().padStart(5, '0')}`);
+// Un carácter que se pueda dibujar (no de control, formato, separador ni suplente)
+const drawableCode = v => {
+  const code = Number(v);
+  if (!Number.isInteger(code) || code < 0x21 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) return null;
+  return /[\p{C}\p{Z}]/u.test(String.fromCodePoint(code)) ? null : code;
+};
+const glyphWidth = v => Math.min(3000, Math.max(50, Math.round(Number(v) || 500)));
+
+// Contornos del editor de nodos: [[[x, y, on, smooth], ...], ...] cúbicos y cerrados
+// (entre dos nodos, 0 o 2 puntos de control). Devuelve la versión limpia o null.
+const MAX_CONTOURS = 200, MAX_POINTS = 3500;
+const cleanContours = list => {
+  if (!Array.isArray(list) || !list.length || list.length > MAX_CONTOURS) return null;
+  let total = 0;
+  const out = [];
+  for (const c of list) {
+    if (!Array.isArray(c) || c.length < 2) return null;
+    total += c.length;
+    if (total > MAX_POINTS) return null;
+    const pts = [];
+    for (const p of c) {
+      if (!Array.isArray(p) || p.length < 3) return null;
+      const [x, y] = [Number(p[0]), Number(p[1])];
+      if (![x, y].every(v => Number.isFinite(v) && v >= -3000 && v <= 4000)) return null;
+      const on = p[2] ? 1 : 0;
+      pts.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10, on, on && p[3] ? 1 : 0]);
+    }
+    if (!pts[0][2]) return null;
+    let nodes = 0, run = 0;
+    for (const p of [...pts, pts[0]]) {
+      if (p[2]) {
+        if (run !== 0 && run !== 2) return null;
+        nodes++; run = 0;
+      } else run++;
+    }
+    if (nodes - 1 < 2) return null;
+    out.push(pts);
+  }
+  return out;
+};
 const addonPath = (id, kind) => path.join(docDir(id), `${kind}.sfd`);
 const replacedPath = id => path.join(docDir(id), 'replaced.sfd');
 const RT_MAX_CHARS = 40;
@@ -305,6 +366,7 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
       canKeep: meta.kind === 'generated' && fs.existsSync(path.join(fonts, `${meta.fontName}.ttf`)),
       missing: meta.missing || [],
       drawn: drawnList(req.doc.id),
+      added: Object.keys(readAdded(req.doc.id)),
       ...(meta.kind === 'generated'
         ? {
           ...Object.fromEntries(Object.keys(ADDONS).map(k => [k, addonInfo(meta, k)])),
@@ -393,8 +455,8 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
   // Lista de glifos (con los complementos según los ajustes guardados)
   router.get('/:id/glyphs', limit, access, async (req, res) => {
     try {
-      const glyphs = await runQuery(req.doc.id, req.doc.meta.settings || {}, '--glyphs');
-      res.set('Cache-Control', 'no-store').json({ success: true, glyphs });
+      const { glyphs, width } = await runQuery(req.doc.id, req.doc.meta.settings || {}, '--glyphs');
+      res.set('Cache-Control', 'no-store').json({ success: true, glyphs, width, added: Object.keys(readAdded(req.doc.id)) });
     } catch (err) {
       res.status(422).json({ success: false, error: err.msg || err.message });
     }
@@ -413,50 +475,141 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     }
   });
 
-  // Lo dibujado en el lienzo (PNG en blanco y negro) sustituye al glifo
+  // Lo dibujado en el lienzo (PNG en blanco y negro) se vectoriza con potrace
   const glyphUpload = multer({
     dest: path.join(EDITOR_DIR, '.incoming'),
     limits: { fileSize: 2 * 1024 * 1024 },
     fileFilter: (req, file, cb) => cb(null, file.mimetype === 'image/png')
   }).single('image');
+  const run = (cmd, args) => new Promise((resolve, reject) =>
+    execFile(cmd, args, { timeout: 30000 }, e => (e ? reject(e) : resolve())));
+  const traceToSvg = async tmp => {
+    await run('convert', [`png:${tmp}`, '-background', 'white', '-alpha', 'remove', '-alpha', 'off',
+      '-resize', '600x600!', '-colorspace', 'Gray', '-threshold', '50%', `pbm:${tmp}.pbm`]);
+    await run('potrace', [`${tmp}.pbm`, '-s', '-a', '1', '-t', '4', '-O', '0.5', '-o', `${tmp}.svg`]);
+    return `${tmp}.svg`;
+  };
+  const cleanTmp = tmp => { if (tmp) for (const f of [tmp, `${tmp}.pbm`, `${tmp}.svg`]) fs.rmSync(f, { force: true }); };
+  const glyphState = id => ({
+    success: true, drawn: drawnList(id), replaced: replacedList(readMeta(id)).map(r => r.name),
+    added: Object.keys(readAdded(id))
+  });
+
+  // Letra nueva (code): el nombre tiene que ser el suyo y la fuente no debe tenerla ya
+  // (salvo que sea una añadida antes, que se vuelve a guardar)
+  const checkNew = async (req, name, codeIn) => {
+    if (codeIn === undefined || codeIn === null || codeIn === '') return null;
+    const code = drawableCode(codeIn);
+    if (code === null || nameForCode(code) !== name) throw new UserError('glyph_unknown');
+    if (!readAdded(req.doc.id)[name]) {
+      const { glyphs } = await runQuery(req.doc.id, req.doc.meta.settings || {}, '--glyphs');
+      if (glyphs.some(g => g.name === name || g.char === String.fromCodePoint(code))) {
+        throw Object.assign(new UserError('glyph_exists'), { status: 409 });
+      }
+    }
+    return code;
+  };
+  const registerNew = (id, name, code, width) => {
+    if (code === null) return;
+    writeAdded(id, { ...readAdded(id), [name]: { code, width: glyphWidth(width) } });
+  };
+
   router.post('/:id/glyph/:name', limit, access, (req, res) => glyphUpload(req, res, async err => {
     const name = req.params.name;
     const tmp = req.file?.path;
-    const done = (code, body) => {
-      if (tmp) for (const f of [tmp, `${tmp}.pbm`, `${tmp}.svg`]) fs.rmSync(f, { force: true });
-      res.status(code).json(body);
-    };
+    const done = (code, body) => { cleanTmp(tmp); res.status(code).json(body); };
     if (err || !tmp || !validGlyph(name)) return done(400, { success: false, error: msg('glyph_image') });
-    const run = (cmd, args) => new Promise((resolve, reject) =>
-      execFile(cmd, args, { timeout: 30000 }, e => (e ? reject(e) : resolve())));
+    let code;
     try {
-      await run('convert', [`png:${tmp}`, '-background', 'white', '-alpha', 'remove', '-alpha', 'off',
-        '-resize', '600x600!', '-colorspace', 'Gray', '-threshold', '50%', `pbm:${tmp}.pbm`]);
-      await run('potrace', [`${tmp}.pbm`, '-s', '-a', '1', '-t', '4', '-O', '0.5', '-o', `${tmp}.svg`]);
+      code = await checkNew(req, name, req.body?.code);
+    } catch (e) {
+      return done(e.msg ? e.status || 400 : 422, { success: false, error: e.msg || msg('glyph_image') });
+    }
+    try {
+      const svg = await traceToSvg(tmp);
       fs.mkdirSync(drawnDir(req.doc.id), { recursive: true });
-      fs.renameSync(`${tmp}.svg`, path.join(drawnDir(req.doc.id), `${name}.svg`));
+      removeDrawn(req.doc.id, name);
+      fs.renameSync(svg, path.join(drawnDir(req.doc.id), `${name}.svg`));
+      registerNew(req.doc.id, name, code, req.body?.width);
       await unreplace(req.doc.id, name);   // lo último gana
-      done(200, { success: true, drawn: drawnList(req.doc.id), replaced: replacedList(readMeta(req.doc.id)).map(r => r.name) });
+      done(200, glyphState(req.doc.id));
     } catch (e) {
       console.error(`Dibujo de ${name} (${req.doc.id}):`, e.message);
       done(422, { success: false, error: msg('glyph_image') });
     }
   }));
 
-  // Volver al glifo original
-  router.delete('/:id/glyph/:name', access, async (req, res) => {
-    if (!validGlyph(req.params.name)) return res.status(400).json({ success: false, error: msg('glyph_unknown') });
+  // Del lápiz a los nodos: vectoriza el dibujo y devuelve sus contornos (no guarda nada)
+  router.post('/:id/glyph-trace', limit, access, (req, res) => glyphUpload(req, res, async err => {
+    const tmp = req.file?.path;
+    const done = (code, body) => { cleanTmp(tmp); res.status(code).json(body); };
+    if (err || !tmp) return done(400, { success: false, error: msg('glyph_image') });
+    try {
+      const svg = await traceToSvg(tmp);
+      const { contours } = await runQuery(req.doc.id, {}, `--trace=${svg}`);
+      done(200, { success: true, contours });
+    } catch (e) {
+      console.error(`Vectorizar dibujo (${req.doc.id}):`, e.message);
+      done(422, { success: false, error: msg('glyph_image') });
+    }
+  }));
+
+  // Contornos retocados con el editor de nodos
+  router.post('/:id/glyph-outline/:name', limit, access, async (req, res) => {
+    const name = req.params.name;
+    const contours = cleanContours(req.body?.contours);
+    if (!validGlyph(name) || !contours) return res.status(400).json({ success: false, error: msg('outline_bad') });
     if (readMeta(req.doc.id)?.retemplate?.status === 'processing') {
       return res.status(409).json({ success: false, error: msg('wait_processing') });
     }
-    fs.rmSync(path.join(drawnDir(req.doc.id), `${req.params.name}.svg`), { force: true });
     try {
-      await unreplace(req.doc.id, req.params.name);
+      const code = await checkNew(req, name, req.body?.code);
+      fs.mkdirSync(drawnDir(req.doc.id), { recursive: true });
+      removeDrawn(req.doc.id, name);
+      auth.writeJson(path.join(drawnDir(req.doc.id), `${name}.json`), { contours });
+      registerNew(req.doc.id, name, code, req.body?.width);
+      await unreplace(req.doc.id, name);   // lo último gana
+      res.json(glyphState(req.doc.id));
     } catch (e) {
-      console.error(`Revertir ${req.params.name} (${req.doc.id}):`, e.message);
+      if (e.msg) return res.status(e.status || 400).json({ success: false, error: e.msg });
+      console.error(`Nodos de ${name} (${req.doc.id}):`, e.message);
+      res.status(500).json({ success: false, error: msg('internal') });
+    }
+  });
+
+  // Acentuada nueva compuesta con su letra base y el acento (no guarda nada:
+  // el resultado se abre en el editor de nodos)
+  router.post('/:id/glyph-compose', limit, access, async (req, res) => {
+    const chars = [...String(req.body?.char || '')];
+    const code = chars.length === 1 ? drawableCode(chars[0].codePointAt(0)) : null;
+    if (code === null) return res.status(400).json({ success: false, error: msg('glyph_unknown') });
+    try {
+      const out = await runQuery(req.doc.id, req.doc.meta.settings || {}, `--compose=${code}`);
+      if (out.error === 'exists') return res.status(409).json({ success: false, error: msg('glyph_exists') });
+      if (out.error) return res.status(422).json({ success: false, error: msg('compose_fail') });
+      res.json({ success: true, name: nameForCode(code), code, contours: out.contours, width: out.width });
+    } catch (err) {
+      res.status(422).json({ success: false, error: err.msg || err.message });
+    }
+  });
+
+  // Volver al glifo original (una letra añadida se quita)
+  router.delete('/:id/glyph/:name', access, async (req, res) => {
+    const name = req.params.name;
+    if (!validGlyph(name)) return res.status(400).json({ success: false, error: msg('glyph_unknown') });
+    if (readMeta(req.doc.id)?.retemplate?.status === 'processing') {
+      return res.status(409).json({ success: false, error: msg('wait_processing') });
+    }
+    removeDrawn(req.doc.id, name);
+    const added = readAdded(req.doc.id);
+    if (added[name]) { delete added[name]; writeAdded(req.doc.id, added); }
+    try {
+      await unreplace(req.doc.id, name);
+    } catch (e) {
+      console.error(`Revertir ${name} (${req.doc.id}):`, e.message);
       return res.status(500).json({ success: false, error: msg('internal') });
     }
-    res.json({ success: true, drawn: drawnList(req.doc.id), replaced: replacedList(readMeta(req.doc.id)).map(r => r.name) });
+    res.json(glyphState(req.doc.id));
   });
 
   // ---------- reemplazar letras subiendo otra vez la plantilla ----------
@@ -530,8 +683,16 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
       const result = JSON.parse((await pyRun(['--merge', made, replacedPath(id), sourceOf(id), ...plan.codes.map(String)]))
         .trim().split('\n').pop());
       if (!result.done.length) return fail(msg('rt_none'));
-      // Lo último gana: se quitan los redibujos de esas letras
-      for (const r of result.done) fs.rmSync(path.join(drawnDir(id), `${r.name}.svg`), { force: true });
+      // Lo último gana: se quitan los redibujos de esas letras (también si se añadieron
+      // en el editor con otro nombre: cuenta el código)
+      const added = readAdded(id);
+      for (const r of result.done) {
+        removeDrawn(id, r.name);
+        for (const [n, v] of Object.entries(added)) {
+          if (v.code === r.code) { removeDrawn(id, n); delete added[n]; }
+        }
+      }
+      writeAdded(id, added);
       const names = new Set(result.done.map(r => r.name));
       const replaced = [...replacedList(readMeta(id)).filter(r => !names.has(r.name)), ...result.done];
       const chr = c => String.fromCodePoint(c);

@@ -36,17 +36,34 @@
                   </div>
                 </div>
                 <div class="col-lg-5" id="edGlyphView" style="display:none">
-                  <div class="d-flex align-items-center gap-2 mb-2">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                     <label for="edGlyph" class="form-label m-0">{{ $t.gl_char }}</label>
                     <select id="edGlyph" class="form-select form-select-sm w-auto"></select>
-                    <span class="editor-status" id="edGlyphStatus" role="status"></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="edAddToggle" aria-expanded="false" aria-controls="edAddRow">{{ $t.gl_add }}</button>
+                    <span class="editor-status w-100" id="edGlyphStatus" role="status"></span>
                   </div>
-                  <div class="editor-canvas-wrap">
+                  <div id="edAddRow" style="display:none">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <label for="edAddChar" class="form-text m-0">{{ $t.gl_add_label }}</label>
+                      <input type="text" id="edAddChar" class="form-control form-control-sm editor-char" maxlength="2" autocomplete="off">
+                      <button type="button" class="btn btn-sm btn-primary" id="edAddGo">{{ $t.gl_add_go }}</button>
+                    </div>
+                  </div>
+                  <div class="editor-canvas-wrap" id="edCanvasWrap">
                     <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
                     <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
+                    <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
                   </div>
                   <div id="edGlyphBox" class="editor-glyph-panel mt-3" style="display:none">
                     <p class="form-text mt-0">{{ $t.gl_intro }}</p>
+                    <div id="edNewBox" class="editor-new-glyph mb-2" style="display:none">
+                      <p class="form-text mt-0 mb-2" id="edNewText"></p>
+                      <div class="editor-range editor-glyph-range" data-key="gWidth" data-label="{{ $t.gl_width }}" data-min="100" data-max="1500" data-step="10" data-value="500"></div>
+                      <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edCompose" style="display:none">{{ $t.gl_compose }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edFromTpl">{{ $t.gl_from_tpl }}</button>
+                      </div>
+                    </div>
                     <div class="editor-glyph-tools">
                     <div class="editor-range editor-glyph-range" data-key="gDy" data-label="{{ $t.gl_up }}" data-min="-200" data-max="200" data-value="0"></div>
                     <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="50" data-max="200" data-value="100"></div>
@@ -55,8 +72,18 @@
                       <label class="btn btn-outline-primary" for="edToolPen">{{ $t.gl_draw }}</label>
                       <input type="radio" class="btn-check" name="edTool" id="edToolErase" value="erase">
                       <label class="btn btn-outline-primary" for="edToolErase">{{ $t.gl_erase }}</label>
+                      <input type="radio" class="btn-check" name="edTool" id="edToolNodes" value="nodes">
+                      <label class="btn btn-outline-primary" for="edToolNodes">{{ $t.gl_nodes }}</label>
                     </div>
-                    <div class="editor-range editor-glyph-range mt-2" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
+                    <div class="editor-range editor-glyph-range mt-2" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
+                    <div id="edNodesBox" class="mt-2" style="display:none">
+                      <p class="form-text mt-0 mb-2">{{ $t.gl_nodes_help }}</p>
+                      <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="edNodesUndo">{{ $t.gl_undo }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="edNodesRedo">{{ $t.gl_redo }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="edNodesDel">{{ $t.gl_del_node }}</button>
+                      </div>
+                    </div>
                     <div class="d-flex flex-wrap gap-2 mt-2">
                       <button type="button" class="btn btn-sm btn-primary" id="edGlyphApply">{{ $t.gl_apply }}</button>
                       <button type="button" class="btn btn-sm btn-link" id="edGlyphRevert">{{ $t.gl_revert }}</button>
@@ -269,6 +296,7 @@
   </div>
 </section>
 
+<script>{{ (resources.Get "js/editor-nodes.js" | minify).Content | safeJS }}</script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -297,7 +325,7 @@
     input.dataset.default = el.dataset.value;
     input.value = el.dataset.value;
     out.textContent = input.value;
-    input.addEventListener('input', () => { out.textContent = input.value; if (key !== 'gBrush') schedule(); });
+    input.addEventListener('input', () => { out.textContent = input.value; if (key !== 'gBrush' && key !== 'gWidth') schedule(); });
     el.append(label, input);
     ranges[key] = { input, out };
   });
@@ -774,10 +802,29 @@
   });
 
   // ---------- corrección de letras ----------
-  const canvas = $('edCanvas'), guides = $('edGuides');
+  // Lápiz y borrador pintan en el lienzo (se vectoriza con potrace al aplicar);
+  // Nodos edita los contornos Bézier (editor-nodes.js). Se puede pasar de uno a
+  // otro: el dibujo a lápiz se vectoriza y los nodos se pintan en el lienzo.
+  const canvas = $('edCanvas'), guides = $('edGuides'), nodesSvg = $('edNodes');
   const ctx = canvas.getContext('2d');
-  let glyphName = null, drawing = false, last = null, box = null, dirty = false;
+  const DEFAULT_BOX = [-150, -400, 1150, 900];
+  let glyphName = null, drawing = false, last = null, box = null;
+  let penDirty = false;      // trazos de lápiz/borrador sin aplicar (ni pasados a nodos)
+  let nodesDirty = false;    // cambios en los nodos sin aplicar
+  let glyphData = null;      // última respuesta de glyph-view
+  let newGlyph = null;       // { char, code, name }: letra que la fuente aún no tiene
+  let defaultWidth = 500;    // ancho típico de una minúscula (para letras nuevas)
+  let prevTool = 'pen';
+  const nodes = window.OFNodes(nodesSvg, { onChange: () => { nodesDirty = true; nodesButtons(); } });
   const gStatus = (m, error) => { $('edGlyphStatus').textContent = m; $('edGlyphStatus').classList.toggle('editor-error', !!error); };
+  const tool = () => document.querySelector('input[name="edTool"]:checked').value;
+  const setTool = v => { document.querySelector(`input[name="edTool"][value="${v}"]`).checked = true; prevTool = v; toolUI(); };
+  const isAdded = name => (doc?.added || []).includes(name);
+  const glyphChar = () => $('edGlyph').selectedOptions[0]?.dataset.char || '';
+  const nameForCode = code => (code <= 0xFFFF
+    ? `uni${code.toString(16).toUpperCase().padStart(4, '0')}`
+    : `u${code.toString(16).toUpperCase().padStart(5, '0')}`);
+  const canvasK = () => 600 / (box[2] - box[0]);
 
   function showGlyphAdj() {
     const v = glyphAdj[glyphName] || { dy: 0, scale: 100 };
@@ -798,10 +845,12 @@
   let bboxCx = 250;
   function showAdjust() {
     const dy = +ranges.gDy.input.value, s = +ranges.gScale.input.value / 100;
-    if (!box) { canvas.style.transform = ''; return; }
-    const w = box[2] - box[0], h = box[3] - box[1];
-    canvas.style.transformOrigin = `${(bboxCx - box[0]) / w * 100}% ${box[3] / h * 100}%`;
-    canvas.style.transform = dy || s !== 1 ? `translateY(${-dy / h * 100}%) scale(${s})` : '';
+    for (const el of [canvas, nodesSvg]) {
+      if (!box) { el.style.transform = ''; continue; }
+      const w = box[2] - box[0], h = box[3] - box[1];
+      el.style.transformOrigin = `${(bboxCx - box[0]) / w * 100}% ${box[3] / h * 100}%`;
+      el.style.transform = dy || s !== 1 ? `translateY(${-dy / h * 100}%) scale(${s})` : '';
+    }
   }
 
   // Visor y herramientas de letras: solo fuentes de OwnFonts; sin ellos la frase ocupa todo el ancho
@@ -809,16 +858,33 @@
     $('edGlyphBox').style.display = $('edGlyphView').style.display = on ? '' : 'none';
     $('edTextCol').className = on ? 'col-lg-7' : 'col-12';
   }
+  const glyphOption = (g, changed) => {
+    const o = new Option(changed ? `${g.char} ✎` : g.char, g.name);
+    o.dataset.char = g.char;
+    return o;
+  };
+  const newOption = g => {
+    const o = new Option(`${g.char} (${tf('gl_new')})`, g.name);
+    o.dataset.char = g.char;
+    o.dataset.new = '1';
+    return o;
+  };
   async function loadGlyphs() {
     if (!doc || doc.kind !== 'generated') { showGlyphUI(false); return; }
     const r = await call(`/${doc.id}/glyphs`, { cache: 'no-store' });
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.success) return;
+    defaultWidth = data.width || 500;
+    doc.added = data.added || [];
     const keep = $('edGlyph').value;
     const changed = new Set([...(doc.replaced || []), ...(doc.drawn || [])]);
-    $('edGlyph').replaceChildren(...data.glyphs.map(g => new Option(changed.has(g.name) ? `${g.char} ✎` : g.char, g.name)));
+    const opts = data.glyphs.map(g => glyphOption(g, changed.has(g.name)));
+    // Una letra nueva sin guardar sigue en la lista hasta que se aplique
+    if (newGlyph && data.glyphs.some(g => g.name === newGlyph.name || g.char === newGlyph.char)) newGlyph = null;
+    if (newGlyph) opts.push(newOption(newGlyph));
+    $('edGlyph').replaceChildren(...opts);
     showGlyphUI(data.glyphs.length > 0);
-    if (keep && data.glyphs.some(g => g.name === keep)) $('edGlyph').value = keep;
+    if (keep && opts.some(o => o.value === keep)) $('edGlyph').value = keep;
     showGlyph();
     rtPlan();
   }
@@ -827,7 +893,7 @@
     const g = guides.getContext('2d');
     g.clearRect(0, 0, 600, 600);
     if (!box) return;
-    const k = 600 / (box[2] - box[0]);
+    const k = canvasK();
     const y = v => (box[3] - v) * k, x = v => (v - box[0]) * k;
     g.lineWidth = 1;
     for (const [v, color] of [[0, '#41228e'], [750, '#c9c2e0'], [-250, '#c9c2e0']]) {
@@ -837,19 +903,70 @@
     for (const v of [0, box.width || 500]) { g.beginPath(); g.moveTo(x(v), 0); g.lineTo(x(v), 600); g.stroke(); }
   }
 
+  // Herramienta activa: lápiz/borrador (lienzo) o nodos (svg encima)
+  function toolUI() {
+    const on = tool() === 'nodes';
+    nodesSvg.style.display = on ? '' : 'none';
+    canvas.style.visibility = on ? 'hidden' : '';
+    $('edBrushBox').style.display = on ? 'none' : '';
+    $('edNodesBox').style.display = on ? '' : 'none';
+    $('edCanvasWrap').classList.toggle('is-nodes', on);
+    if (on) { nodes.redraw(); nodesButtons(); }
+  }
+  function nodesButtons() {
+    $('edNodesUndo').disabled = !nodes.canUndo();
+    $('edNodesRedo').disabled = !nodes.canRedo();
+  }
+
+  // Letra nueva o añadida: ancho propio, componer y plantilla
+  function newBoxUI() {
+    const mine = !!newGlyph || isAdded(glyphName);
+    $('edNewBox').style.display = mine ? '' : 'none';
+    const ch = glyphChar();
+    $('edNewText').textContent = newGlyph ? tf('gl_new_intro', { char: ch }) : '';
+    $('edCompose').style.display = newGlyph && ch.normalize('NFD') !== ch ? '' : 'none';
+    $('edFromTpl').style.display = newGlyph ? '' : 'none';
+    $('edGlyphRevert').textContent = mine ? tf('gl_remove') : tf('gl_revert');
+  }
+  ranges.gWidth.input.addEventListener('input', () => {
+    if (!box) return;
+    box.width = +ranges.gWidth.input.value;
+    drawGuides();
+  });
+
+  const blank = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 600, 600); };
+  let viewSeq = 0;
   async function showGlyph() {
-    glyphName = $('edGlyph').value || null;
+    const opt = $('edGlyph').selectedOptions[0];
+    glyphName = opt?.value || null;
+    if (!opt?.dataset.new) newGlyph = newGlyph && newGlyph.name === glyphName ? newGlyph : null;
     showGlyphAdj();
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, 600, 600);
-    dirty = false;
+    blank();
+    penDirty = nodesDirty = false;
+    glyphData = null;
+    newBoxUI();
     if (!glyphName) return;
+    const mine = ++viewSeq;
+    if (newGlyph) {
+      setRange('gWidth', ranges.gWidth.input.value === ranges.gWidth.input.dataset.default ? defaultWidth : ranges.gWidth.input.value);
+      box = Object.assign([...(box || DEFAULT_BOX)], { width: +ranges.gWidth.input.value });
+      bboxCx = box.width / 2;
+      showAdjust();
+      drawGuides();
+      nodes.load([], box, box.width);
+      nodesButtons();
+      gStatus(tf('gl_new_hint'));
+      return;
+    }
     gStatus(tf('st_loading'));
     const r = await jsonCall(`/${doc.id}/glyph-view`, collect(), { name: glyphName });
     const data = await r.json().catch(() => ({}));
+    if (mine !== viewSeq) return;
     if (!r.ok || !data.success) return gStatus(data.error || tf('st_glyph_fail'), true);
     const g = data.glyph;
+    glyphData = g;
     box = Object.assign([...g.box], { width: g.width });
+    if (isAdded(glyphName)) setRange('gWidth', g.width);
     bboxCx = g.bbox ? (g.bbox[0] + g.bbox[2]) / 2 : g.width / 2;
     showAdjust();
     const k = g.canvas / (box[2] - box[0]);
@@ -859,9 +976,43 @@
     ctx.fill(new Path2D(g.path), 'nonzero');
     ctx.restore();
     drawGuides();
+    nodes.load(g.contours || [], box, g.width);
+    nodesButtons();
     gStatus(data.drawn ? tf('gl_saved') : (doc.replaced || []).includes(glyphName) ? tf('gl_replaced') : '');
   }
   $('edGlyph').addEventListener('change', () => { showGlyph(); rtPlan(); });
+
+  // Cambio de herramienta: del lápiz a nodos se vectoriza lo dibujado (si hay
+  // trazos sin aplicar); de nodos al lápiz se pintan los contornos en el lienzo
+  document.querySelectorAll('input[name="edTool"]').forEach(r => r.addEventListener('change', async () => {
+    const now = tool();
+    if (now === 'nodes' && prevTool !== 'nodes' && penDirty && glyphName) {
+      prevTool = now;
+      toolUI();
+      gStatus(tf('gl_tracing'));
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const fd = new FormData();
+      fd.append('image', blob, 'trazo.png');
+      const res = await call(`/${doc.id}/glyph-trace`, { method: 'POST', body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) return gStatus(data.error || tf('st_file_fail'), true);
+      nodes.load(data.contours, box, box.width);
+      penDirty = false;
+      nodesDirty = true;
+      nodesButtons();
+      return gStatus(tf('gl_traced'));
+    }
+    if (now !== 'nodes' && prevTool === 'nodes' && nodesDirty) {
+      blank();
+      nodes.paint(ctx, canvasK());
+      penDirty = true;
+    }
+    prevTool = now;
+    toolUI();
+  }));
+  $('edNodesUndo').addEventListener('click', () => nodes.undo());
+  $('edNodesRedo').addEventListener('click', () => nodes.redo());
+  $('edNodesDel').addEventListener('click', () => nodes.deleteSelected());
 
   // Los eventos van al contenedor: con la letra achicada el lienzo no lo cubre entero
   const wrap = canvas.parentElement;
@@ -882,47 +1033,138 @@
   ranges.gBrush.input.addEventListener('change', () => setTimeout(drawGuides, 800));
   wrap.addEventListener('pointerleave', () => { if (!drawing) drawGuides(); });
   const stroke = (a, b) => {
-    ctx.strokeStyle = ctx.fillStyle = document.querySelector('input[name="edTool"]:checked').value === 'erase' ? '#fff' : '#000';
+    ctx.strokeStyle = ctx.fillStyle = tool() === 'erase' ? '#fff' : '#000';
     ctx.lineWidth = +ranges.gBrush.input.value;
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
-    dirty = true;
+    penDirty = true;
   };
   wrap.addEventListener('pointerdown', e => {
-    if (!glyphName) return;
+    if (!glyphName || tool() === 'nodes') return;
     drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId); stroke(last, last);
   });
   wrap.addEventListener('pointermove', e => {
+    if (tool() === 'nodes') return;
     if (e.pointerType === 'mouse') showBrush(pos(e, guides));
     if (drawing) { const p = pos(e); stroke(last, p); last = p; }
   });
   for (const ev of ['pointerup', 'pointercancel']) wrap.addEventListener(ev, () => { drawing = false; });
-  $('edGlyphClear').addEventListener('click', () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 600, 600); dirty = true; });
+  $('edGlyphClear').addEventListener('click', () => {
+    if (tool() === 'nodes') return nodes.clear();
+    blank();
+    penDirty = true;
+  });
+
+  // Letra nueva o añadida: su código y el ancho elegido viajan con el dibujo
+  const newFields = () => {
+    if (!newGlyph && !isAdded(glyphName)) return null;
+    const code = newGlyph ? newGlyph.code : glyphChar().codePointAt(0);
+    return { code, width: +ranges.gWidth.input.value };
+  };
 
   $('edGlyphApply').addEventListener('click', async () => {
     if (!doc || !glyphName) return;
-    gStatus(tf('st_uploading'));
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    const fd = new FormData();
-    fd.append('image', blob, `${glyphName}.png`);
-    const r = await call(`/${doc.id}/glyph/${encodeURIComponent(glyphName)}`, { method: 'POST', body: fd });
+    const extra = newFields();
+    let r;
+    if (tool() === 'nodes') {
+      if (nodes.isEmpty()) return gStatus(tf('gl_nodes_empty'), true);
+      gStatus(tf('st_uploading'));
+      r = await call(`/${doc.id}/glyph-outline/${encodeURIComponent(glyphName)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contours: nodes.points(), ...(extra || {}) })
+      });
+    } else {
+      gStatus(tf('st_uploading'));
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const fd = new FormData();
+      if (extra) { fd.append('code', extra.code); fd.append('width', extra.width); }
+      fd.append('image', blob, `${glyphName}.png`);
+      r = await call(`/${doc.id}/glyph/${encodeURIComponent(glyphName)}`, { method: 'POST', body: fd });
+    }
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.success) return gStatus(data.error || tf('st_file_fail'), true);
-    dirty = false;
-    doc.drawn = data.drawn; doc.replaced = data.replaced;
+    penDirty = nodesDirty = false;
+    doc.drawn = data.drawn; doc.replaced = data.replaced; doc.added = data.added || [];
     gStatus(tf('gl_saved'));
     preview();
     loadGlyphs();
   });
   $('edGlyphRevert').addEventListener('click', async () => {
     if (!doc || !glyphName) return;
+    if (newGlyph) {         // sin guardar: basta con quitarla de la lista
+      newGlyph = null;
+      $('edGlyph').selectedOptions[0]?.remove();
+      showGlyph();
+      rtPlan();
+      return;
+    }
     delete glyphAdj[glyphName];
     const r = await call(`/${doc.id}/glyph/${encodeURIComponent(glyphName)}`, { method: 'DELETE' });
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.success) return gStatus(data.error || tf('st_remove_fail'), true);
-    doc.drawn = data.drawn; doc.replaced = data.replaced;
+    doc.drawn = data.drawn; doc.replaced = data.replaced; doc.added = data.added || [];
     preview();
     loadGlyphs();
+  });
+
+  // ---------- añadir una letra que la fuente no tiene ----------
+  $('edAddToggle').addEventListener('click', () => {
+    const open = $('edAddRow').style.display === 'none';
+    $('edAddRow').style.display = open ? '' : 'none';
+    $('edAddToggle').setAttribute('aria-expanded', String(open));
+    if (open) $('edAddChar').focus();
+  });
+  function addGlyph() {
+    const ch = [...$('edAddChar').value.trim()][0];
+    if (!ch) return;
+    if (/[\p{C}\p{Z}]/u.test(ch)) return gStatus(tf('gl_add_bad'), true);
+    $('edAddChar').value = '';
+    $('edAddRow').style.display = 'none';
+    $('edAddToggle').setAttribute('aria-expanded', 'false');
+    const have = [...$('edGlyph').options].find(o => o.dataset.char === ch);
+    if (have) {             // ya está: se elige para corregirla
+      $('edGlyph').value = have.value;
+    } else {
+      [...$('edGlyph').options].filter(o => o.dataset.new).forEach(o => o.remove());
+      const code = ch.codePointAt(0);
+      newGlyph = { char: ch, code, name: nameForCode(code) };
+      setRange('gWidth', defaultWidth);
+      $('edGlyph').append(newOption(newGlyph));
+      $('edGlyph').value = newGlyph.name;
+    }
+    showGlyph();
+    rtPlan();
+  }
+  $('edAddGo').addEventListener('click', addGlyph);
+  $('edAddChar').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addGlyph(); } });
+
+  // Acentuada nueva: base + acento de la propia fuente, para retocar con nodos
+  $('edCompose').addEventListener('click', async () => {
+    if (!doc || !newGlyph) return;
+    gStatus(tf('st_loading'));
+    const r = await call(`/${doc.id}/glyph-compose`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ char: newGlyph.char })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return gStatus(data.error || tf('st_glyph_fail'), true);
+    setRange('gWidth', data.width);
+    box.width = data.width;
+    drawGuides();
+    setTool('nodes');
+    nodes.load(data.contours, box, data.width);
+    nodesDirty = true;
+    nodesButtons();
+    gStatus(tf('gl_composed'));
+  });
+
+  // La letra nueva también se puede dibujar en la plantilla y subirla
+  $('edFromTpl').addEventListener('click', () => {
+    const sec = $('edRtBox');
+    sec.open = true;
+    $('edRtModeOne').checked = true;
+    $('edRtMany').style.display = 'none';
+    rtPlan();
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // ---------- reemplazar letras subiendo otra vez la plantilla ----------
@@ -934,7 +1176,7 @@
   const tplName = id => window.OF_T.tpl?.[id]?.name || id;
   const rtMode = () => document.querySelector('input[name="edRtMode"]:checked').value;
   const rtCellInputs = () => [...$('edRtCells').querySelectorAll('input')];
-  const rtSelectedChar = () => $('edGlyph').selectedOptions[0]?.text.replace(/ ✎$/, '') || '';
+  const rtSelectedChar = () => $('edGlyph').selectedOptions[0]?.dataset.char || '';
   // Letras elegidas: la del selector (una sola, sin variantes ni ligaduras) o las celdas
   const rtChars = () => {
     if (rtMode() === 'one') {
@@ -1024,6 +1266,7 @@
     if (!doc || doc.id !== id) return;
     doc.replaced = data.replaced || [];
     doc.drawn = data.drawn || [];
+    doc.added = data.added || [];
     rtRender(data.retemplate);
     if (data.retemplate?.status === 'ready') { preview(); loadGlyphs(); }
   }
@@ -1032,6 +1275,7 @@
     clearTimeout(rtPoll);
     doc.replaced = data.replaced || [];
     doc.drawn = data.drawn || [];
+    doc.added = data.added || [];
     rtTemplates = data.templates || [];
     $('edRtBox').style.display = data.kind === 'generated' && rtTemplates.length ? '' : 'none';
     if (data.kind !== 'generated') return;

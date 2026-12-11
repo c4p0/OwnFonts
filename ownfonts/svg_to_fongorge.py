@@ -276,45 +276,51 @@ def compose_accented(font):
     targets = (list(range(0x00C0, 0x0180)) + list(range(0x0386, 0x03CF)) * 2   # ΐ = ϊ + ́: dos pasadas
                + list(range(0x0400, 0x0460)) + list(range(0x3041, 0x3100)))
     for code in targets:
-        if has_outline(font, code):
-            continue
-        decomp = unicodedata.decomposition(chr(code)).split()
-        if len(decomp) != 2 or decomp[0].startswith('<'):
-            continue
-        base, mark = int(decomp[0], 16), chr(int(decomp[1], 16))
-        if base == ord('i') and mark not in BELOW and has_outline(font, 0x0131):
-            base = 0x0131
-        accent = next((ord(a) for a in ACCENTS.get(mark, []) if has_outline(font, ord(a))), None)
-        if accent is None or not has_outline(font, base):
-            continue
-        bx0, by0, bx1, by1 = glyph_bbox(font, base)
-        ax0, ay0, ax1, ay1 = glyph_bbox(font, accent)
-        dx = (bx0 + bx1) / 2 - (ax0 + ax1) / 2
-        if mark == '́' and 0x0386 <= code <= 0x038F:
-            # Mayúscula griega con tonos: el acento va a la izquierda, arriba
-            gap = ACCENT_GAP / 2
-            shift = (ax1 - ax0) + gap
-            g = font.createChar(code)
-            g.clear()
-            g.addReference(font[base].glyphname, (1, 0, 0, 1, shift, 0))
-            g.addReference(font[accent].glyphname, (1, 0, 0, 1, bx0 - ax0, by1 - ay1))
-            g.width = font[base].width + int(shift)
-            sys.stderr.write(f'Compuesta: {chr(code)} = {chr(accent)} + {chr(base)}\n')
-            continue
-        if mark in KANA_MARKS:
-            # Arriba a la derecha, montando un poco sobre la esquina de la letra
-            dx = bx1 - ax0 - (ax1 - ax0) * 0.45
-            dy = by1 - ay1 + (ay1 - ay0) * 0.35
-        elif mark in BELOW:
-            dy = (by0 - ACCENT_GAP / 2) - ay1
-        else:
-            dy = (by1 + ACCENT_GAP) - ay0
+        if not has_outline(font, code):
+            compose_one(font, code)
+
+
+def compose_one(font, code):
+    """Compone una acentuada (base + acento dibujado) si están las dos piezas.
+    Devuelve True si la creó."""
+    decomp = unicodedata.decomposition(chr(code)).split()
+    if len(decomp) != 2 or decomp[0].startswith('<'):
+        return False
+    base, mark = int(decomp[0], 16), chr(int(decomp[1], 16))
+    if base == ord('i') and mark not in BELOW and has_outline(font, 0x0131):
+        base = 0x0131
+    accent = next((ord(a) for a in ACCENTS.get(mark, []) if has_outline(font, ord(a))), None)
+    if accent is None or not has_outline(font, base):
+        return False
+    bx0, by0, bx1, by1 = glyph_bbox(font, base)
+    ax0, ay0, ax1, ay1 = glyph_bbox(font, accent)
+    dx = (bx0 + bx1) / 2 - (ax0 + ax1) / 2
+    if mark == '́' and 0x0386 <= code <= 0x038F:
+        # Mayúscula griega con tonos: el acento va a la izquierda, arriba
+        gap = ACCENT_GAP / 2
+        shift = (ax1 - ax0) + gap
         g = font.createChar(code)
         g.clear()
-        g.addReference(font[base].glyphname)
-        g.addReference(font[accent].glyphname, (1, 0, 0, 1, dx, dy))
-        g.width = font[base].width
-        sys.stderr.write(f'Compuesta: {chr(code)} = {chr(base)} + {chr(accent)}\n')
+        g.addReference(font[base].glyphname, (1, 0, 0, 1, shift, 0))
+        g.addReference(font[accent].glyphname, (1, 0, 0, 1, bx0 - ax0, by1 - ay1))
+        g.width = font[base].width + int(shift)
+        sys.stderr.write(f'Compuesta: {chr(code)} = {chr(accent)} + {chr(base)}\n')
+        return True
+    if mark in KANA_MARKS:
+        # Arriba a la derecha, montando un poco sobre la esquina de la letra
+        dx = bx1 - ax0 - (ax1 - ax0) * 0.45
+        dy = by1 - ay1 + (ay1 - ay0) * 0.35
+    elif mark in BELOW:
+        dy = (by0 - ACCENT_GAP / 2) - ay1
+    else:
+        dy = (by1 + ACCENT_GAP) - ay0
+    g = font.createChar(code)
+    g.clear()
+    g.addReference(font[base].glyphname)
+    g.addReference(font[accent].glyphname, (1, 0, 0, 1, dx, dy))
+    g.width = font[base].width
+    sys.stderr.write(f'Compuesta: {chr(code)} = {chr(base)} + {chr(accent)}\n')
+    return True
 
 
 def compose_small_kana(font):

@@ -46,7 +46,12 @@ las acentuadas compuestas siguen apuntando a la letra, así que también cambian
   edit_font.py --unmerge <replaced.sfd> <código>   quita una (y el archivo si queda vacío)
 Modos auxiliares del editor (mismos complementos que una edición):
   edit_font.py --glyphs <fuente> <ajustes.json> [complementos]   lista de glifos
-  edit_font.py --glyph=<nombre> <fuente> <ajustes.json> [...]    contorno SVG de uno
+  edit_font.py --glyph=<nombre> <fuente> <ajustes.json> [...]    contorno SVG y nodos de uno
+  edit_font.py --trace=<dibujo.svg> <fuente> <ajustes.json>     nodos de un dibujo del lienzo
+  edit_font.py --compose=<código> <fuente> <ajustes.json> [...]  nodos de una acentuada nueva
+Editor de nodos: drawn=<carpeta> también admite <glifo>.json con los contornos
+({"contours": [[[x, y, on, smooth], ...], ...]}, cúbicos, unidades de la fuente) y
+_added.json con las letras añadidas que la fuente no tenía ({glifo: {code, width}}).
 Las variantes (glifos a.alt1, a.alt2… de la plantilla de variantes) se alternan
 al escribir con la función calt: tras una letra normal va la versión 1, tras la
 1 la 2 y tras la 2 otra vez la normal, así una letra repetida no sale igual.
@@ -295,26 +300,222 @@ def variants_feature(font, alts):
         os.unlink(f.name)
 
 
-def apply_drawn(font, folder):
-    """Sustituye los glifos redibujados en el editor (conserva su ancho)."""
-    import os
+def canvas_matrix(font):
+    """Matriz que lleva un SVG del lienzo (CANVAS px, recuadro BOX) a unidades de la fuente."""
     import svg_to_fongorge as base
-    if not folder or not os.path.isdir(folder):
-        return
     sx, tx, sy, ty = base.svg_map(font, CANVAS, CANVAS)
     k = CANVAS / (BOX[2] - BOX[0])
     # px del lienzo -> unidades: x = x0 + px/k, y = y1 - py/k
-    matrix = (1 / (sx * k), 0, 0, 1 / (sy * k), BOX[0] - tx / (sx * k), BOX[3] - ty / (sy * k))
-    for name in sorted(os.listdir(folder)):
-        glyph_name = name[:-4]
-        if not name.endswith('.svg') or glyph_name not in font:
+    return (1 / (sx * k), 0, 0, 1 / (sy * k), BOX[0] - tx / (sx * k), BOX[3] - ty / (sy * k))
+
+
+def _smooth_at(pts, i):
+    """Nodo suave: sus vecinos (al menos uno de control) quedan alineados en sentidos opuestos."""
+    import math
+    n = len(pts)
+    p, a, b = pts[i], pts[i - 1], pts[(i + 1) % n]
+    if a[2] and b[2]:
+        return False
+    va, vb = (a[0] - p[0], a[1] - p[1]), (b[0] - p[0], b[1] - p[1])
+    la, lb = math.hypot(*va), math.hypot(*vb)
+    if la < 1e-6 or lb < 1e-6:
+        return False
+    cos = (va[0] * vb[0] + va[1] * vb[1]) / (la * lb)
+    return cos < -math.cos(math.radians(3))
+
+
+def contour_points(c):
+    """Puntos de un contorno cúbico cerrado: [[x, y, on]], empezando por un nodo,
+    con 0 o 2 puntos de control entre nodos (1 se eleva a cúbica)."""
+    raw = [(p.x, p.y, bool(p.on_curve)) for p in c]
+    start = next((i for i, p in enumerate(raw) if p[2]), None)
+    if start is None:
+        return []
+    raw = raw[start:] + raw[:start]
+    out, i, n = [], 0, len(raw)
+    while i < n:
+        p = raw[i]
+        out.append([p[0], p[1], True])
+        j = i + 1
+        while j < n and not raw[j][2]:
+            j += 1
+        offs, to = raw[i + 1:j], raw[j % n]
+        if len(offs) == 1:      # cuadrática: dos controles equivalentes
+            q = offs[0]
+            offs = [(p[0] + 2 / 3 * (q[0] - p[0]), p[1] + 2 / 3 * (q[1] - p[1]), False),
+                    (to[0] + 2 / 3 * (q[0] - to[0]), to[1] + 2 / 3 * (q[1] - to[1]), False)]
+        elif len(offs) > 2:     # no debería pasar en cúbicas: se queda con los extremos
+            offs = [offs[0], offs[-1]]
+        out.extend([o[0], o[1], False] for o in offs)
+        i = j
+    return out
+
+
+def glyph_contours(g):
+    """Contornos del glifo para el editor de nodos: [[[x, y, on, smooth], ...], ...]
+    en cúbicas y unidades de la fuente (las referencias se desarman)."""
+    if g.references:
+        g.unlinkRef()
+    layer = g.foreground
+    if layer.is_quadratic:
+        layer = layer.dup()
+        layer.is_quadratic = False
+    out = []
+    for c in layer:
+        if not c.closed:
             continue
-        g = font[glyph_name]
-        width = g.width
-        g.clear()
-        g.importOutlines(os.path.join(folder, name))
-        g.transform(matrix)
+        pts = contour_points(c)
+        if len([p for p in pts if p[2]]) < 2:
+            continue
+        out.append([[round(p[0], 1), round(p[1], 1), 1 if p[2] else 0,
+                     1 if p[2] and _smooth_at(pts, i) else 0] for i, p in enumerate(pts)])
+    return out
+
+
+def set_contours(g, contours):
+    """Pone en el glifo los contornos del editor de nodos (conserva cuadrática/cúbica)."""
+    quadratic = g.foreground.is_quadratic
+    layer = fontforge.layer()
+    layer.is_quadratic = False
+    for pts in contours:
+        c = fontforge.contour()
+        c.is_quadratic = False
+        for p in pts:
+            c += fontforge.point(float(p[0]), float(p[1]), bool(p[2]))
+        c.closed = True
+        layer += c
+    if quadratic:
+        layer.is_quadratic = True
+    g.foreground = layer
+    g.correctDirection()
+
+
+def read_added(folder):
+    """Letras añadidas en el editor: {glifo: {code, width}} (glyphs/_added.json)."""
+    import os
+    path = os.path.join(folder or '', '_added.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def apply_drawn(font, folder):
+    """Sustituye los glifos corregidos en el editor: <glifo>.svg (lápiz, vectorizado
+    con potrace) o <glifo>.json (contornos del editor de nodos). Conservan su ancho;
+    las letras añadidas (_added.json) se crean con el ancho elegido."""
+    import os
+    if not folder or not os.path.isdir(folder):
+        return
+    added = read_added(folder)
+    matrix = None
+    for name in sorted(os.listdir(folder)):
+        glyph_name, ext = os.path.splitext(name)
+        if name.startswith('_') or ext not in ('.svg', '.json'):
+            continue
+        if glyph_name in font:
+            g = font[glyph_name]
+            width = g.width
+        else:
+            info = added.get(glyph_name)
+            if not isinstance(info, dict) or not isinstance(info.get('code'), int):
+                continue
+            code = info['code']
+            # createChar devuelve la letra si ya existe (font[código] falla con
+            # códigos fuera de la codificación de la fuente)
+            g = font.createChar(code) if code in font else font.createChar(code, glyph_name)
+            width = int(clamp(info.get('width', 500), 50, 3000))
+        if ext == '.svg':
+            if matrix is None:
+                matrix = canvas_matrix(font)
+            g.clear()
+            g.importOutlines(os.path.join(folder, name))
+            g.transform(matrix)
+        else:
+            try:
+                with open(os.path.join(folder, name), encoding='utf-8') as f:
+                    data = json.load(f)
+                g.clear()
+                set_contours(g, data.get('contours') or [])
+            except (OSError, ValueError, TypeError, AttributeError) as e:
+                sys.stderr.write(f'Contornos de {glyph_name} ilegibles: {e}\n')
+                continue
         g.width = width
+
+
+def trace_contours(font, svg_path):
+    """Contornos (para el editor de nodos) de un dibujo del lienzo vectorizado con potrace."""
+    g = font.createChar(-1, '_ownfonts_trace')
+    g.clear()
+    g.importOutlines(svg_path)
+    g.transform(canvas_matrix(font))
+    g.simplify(1.5, ('mergelines',))
+    g.round()
+    out = glyph_contours(g)
+    font.removeGlyph(g)
+    return out
+
+
+def compose_contours(font, code):
+    """Acentuada nueva: base + acento dibujado (como al generar la fuente) o, si no
+    hay acento suelto, el acento de otra letra con la misma marca (p. ej. ő a
+    partir de ű). Devuelve {contours, width} o {error}."""
+    import svg_to_fongorge as base
+    if base.has_outline(font, code):
+        return {'error': 'exists'}
+    if not base.compose_one(font, code):
+        decomp = unicodedata.decomposition(chr(code)).split()
+        if len(decomp) != 2 or decomp[0].startswith('<'):
+            return {'error': 'compose'}
+        b, mark = int(decomp[0], 16), int(decomp[1], 16)
+        if not base.has_outline(font, b):
+            return {'error': 'compose'}
+        below = chr(mark) in base.BELOW or mark in (0x0323, 0x0326, 0x0328, 0x0331)
+        donor = None
+        for d in font.glyphs():
+            u = d.unicode
+            if u is None or u < 0 or u == code or not has_outline(d):
+                continue
+            dd = unicodedata.decomposition(chr(u)).split()
+            if len(dd) == 2 and not dd[0].startswith('<') and int(dd[1], 16) == mark \
+                    and base.has_outline(font, int(dd[0], 16)):
+                donor = (d, int(dd[0], 16))
+                break
+        if not donor:
+            return {'error': 'compose'}
+        d, db = donor
+        dbb = font[db].boundingBox()
+        bb = font[b].boundingBox()
+        if d.references:
+            d.unlinkRef()
+        accent = [c for c in d.foreground
+                  if (c.boundingBox()[3] <= dbb[1] + 20 if below else c.boundingBox()[1] >= dbb[3] - 20)]
+        if not accent:
+            return {'error': 'compose'}
+        dx = (bb[0] + bb[2]) / 2 - (dbb[0] + dbb[2]) / 2
+        dy = bb[1] - dbb[1] if below else bb[3] - dbb[3]
+        g = font.createChar(code)
+        g.clear()
+        g.addReference(font[b].glyphname)
+        g.unlinkRef()
+        layer = g.foreground
+        for c in accent:
+            c = c.dup()
+            c.transform((1, 0, 0, 1, dx, dy))
+            layer += c
+        g.foreground = layer
+        g.width = font[b].width
+    g = font.createChar(code)
+    return {'contours': glyph_contours(g), 'width': g.width}
+
+
+def default_width(font):
+    """Ancho típico de una minúscula (mediana de a-z), para las letras nuevas."""
+    widths = sorted(font[ord(c)].width for c in 'abcdefghijklmnopqrstuvwxyz'
+                    if ord(c) in font and has_outline(font[ord(c)]))
+    return widths[len(widths) // 2] if widths else 500
 
 
 def own_outline(g):
@@ -331,7 +532,9 @@ def apply_replaced(font, path):
     for src in rep.glyphs():
         if src.unicode is None or src.unicode < 0 or not own_outline(src):
             continue
-        g = font.createChar(src.unicode)
+        # Letra que la fuente no tenía: el mismo nombre que anota --merge
+        g = font.createChar(src.unicode) if src.unicode in font \
+            else font.createChar(src.unicode, fontforge.nameFromUnicode(src.unicode))
         g.clear()
         g.foreground = src.foreground
         g.width = src.width
@@ -673,7 +876,7 @@ def main():
         print(json.dumps(out))
         return
     mode = None
-    if sys.argv[1] == '--glyphs' or sys.argv[1].startswith('--glyph='):
+    if sys.argv[1] == '--glyphs' or sys.argv[1].startswith(('--glyph=', '--trace=', '--compose=')):
         mode = sys.argv.pop(1)
         sys.argv.insert(3, '-')
         sys.argv.insert(4, '-')
@@ -684,13 +887,19 @@ def main():
         s = as_dict(json.load(f))
 
     font = fontforge.open(src)
+    if mode and mode.startswith('--trace='):
+        print(json.dumps({'contours': trace_contours(font, mode.split('=', 1)[1])}))
+        return
     apply_replaced(font, extras.get('replaced'))
     joined = add_cursive(font, extras.get('cursive'), as_dict(s.get('cursive')))
     ligatures = add_ligatures(font, lig_path, as_dict(s.get('ligatures')))
     alts = add_variants(font, extras.get('variants'), as_dict(s.get('variants')), joined)
     apply_drawn(font, extras.get('drawn'))
     if mode == '--glyphs':
-        print(json.dumps(glyph_list(font), ensure_ascii=False))
+        print(json.dumps({'glyphs': glyph_list(font), 'width': default_width(font)}, ensure_ascii=False))
+        return
+    if mode and mode.startswith('--compose='):
+        print(json.dumps(compose_contours(font, int(mode.split('=', 1)[1]))))
         return
     if mode:
         import specimen
@@ -700,7 +909,8 @@ def main():
             return
         g = font[name]
         print(json.dumps({'name': name, 'width': g.width, 'path': specimen.svg_path(g),
-                          'bbox': list(g.boundingBox()), 'canvas': CANVAS, 'box': BOX}))
+                          'bbox': list(g.boundingBox()), 'canvas': CANVAS, 'box': BOX,
+                          'contours': glyph_contours(g)}))
         return
     apply_glyph_adjust(font, as_dict(s.get('glyphs')))
     chars = s.get('previewChars')
