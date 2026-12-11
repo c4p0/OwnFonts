@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $t := partial "t.html" . }}
+<section class="section legal-section manifesto-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 legal-content manifesto-content">
+        <h1 class="mb-4">{{ .Title }}</h1>
+        {{ with .Params.video }}
+        <div class="manifesto-video mb-4">
+          <video src="{{ . | relURL }}" {{ with $.Params.poster }}poster="{{ . | relURL }}"{{ end }} controls playsinline preload="none"></video>
+        </div>
+        {{ end }}
+        {{ .Content }}
+        {{ with .Params.closing }}<p class="manifesto-end">{{ . }}</p>{{ end }}
+        <div class="manifesto-cta">
+          <a class="btn btn-primary" href="{{ "/#plantillas" | relLangURL }}">{{ $t.manifesto_create }}</a>
+          <a class="btn btn-outline-primary" href="{{ site.Params.ownfonts_source }}" target="_blank" rel="noopener">{{ $t.manifesto_github }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

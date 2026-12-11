@@ -357,9 +357,10 @@
     option.textContent = fontName;
     select.appendChild(option);
 
-    // Seleccionar la nueva fuente
+    // Seleccionar la nueva fuente (el evento change aplica la fuente y quita
+    // el crédito de la fuente libre que estuviera elegida)
     select.value = option.value;
-    document.getElementById('font-text').style.fontFamily = option.value;
+    select.dispatchEvent(new Event('change'));
   });
 
   // Crédito y licencia de la fuente libre elegida en el probador

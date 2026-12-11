@@ -383,6 +383,9 @@ lig_pair_hint: "Prefires non debuxalas? Une dúas letras axustando a súa separa
 foot_made_with: "Feito con"
 foot_source: "Código fonte"
 nav_manual: "Manual de uso"
+nav_manifesto: "Manifesto"
+manifesto_create: "Crea a túa fonte"
+manifesto_github: "Colabora en GitHub"
 tester_scripts:
   latino: "Latino"
   griego: "Grego"

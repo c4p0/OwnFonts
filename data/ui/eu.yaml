@@ -383,6 +383,9 @@ lig_pair_hint: "Ez dituzu marraztu nahi? Lotu bi letra haien tartea doituz hemen
 foot_made_with: "Honekin egina:"
 foot_source: "Iturburu-kodea"
 nav_manual: "Erabiltzailearen gida"
+nav_manifesto: "Manifestua"
+manifesto_create: "Sortu zure letra-tipoa"
+manifesto_github: "Lagundu GitHub-en"
 tester_scripts:
   latino: "Latinoa"
   griego: "Grekoa"

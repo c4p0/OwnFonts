@@ -383,6 +383,9 @@ lig_pair_hint: "그리고 싶지 않다면 간격을 조절해 두 글자를 이
 foot_made_with: "제작 도구:"
 foot_source: "소스 코드"
 nav_manual: "사용 설명서"
+nav_manifesto: "선언문"
+manifesto_create: "나만의 글꼴 만들기"
+manifesto_github: "GitHub에서 참여하기"
 tester_scripts:
   latino: "라틴 문자"
   griego: "그리스 문자"

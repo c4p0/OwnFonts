@@ -373,6 +373,9 @@ lig_pair_hint: "描きたくない場合は、間隔を調整して2文字をつ
 foot_made_with: "使用ソフトウェア:"
 foot_source: "ソースコード"
 nav_manual: "使い方ガイド"
+nav_manifesto: "マニフェスト"
+manifesto_create: "フォントを作る"
+manifesto_github: "GitHub で参加する"
 tester_scripts:
   latino: "ラテン文字"
   griego: "ギリシャ文字"

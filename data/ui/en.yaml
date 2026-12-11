@@ -373,6 +373,9 @@ lig_pair_hint: "Rather not draw them? Join two letters by adjusting their spacin
 foot_made_with: "Made with"
 foot_source: "Source code"
 nav_manual: "User guide"
+nav_manifesto: "Manifesto"
+manifesto_create: "Create your font"
+manifesto_github: "Contribute on GitHub"
 tester_scripts:
   latino: "Latin"
   griego: "Greek"

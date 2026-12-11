@@ -383,6 +383,9 @@ lig_pair_hint: "Προτιμάς να μην τα σχεδιάσεις; Ένωσ
 foot_made_with: "Φτιαγμένο με"
 foot_source: "Πηγαίος κώδικας"
 nav_manual: "Οδηγός χρήσης"
+nav_manifesto: "Μανιφέστο"
+manifesto_create: "Φτιάξε τη γραμματοσειρά σου"
+manifesto_github: "Συνεισφορά στο GitHub"
 tester_scripts:
   latino: "Λατινικά"
   griego: "Ελληνικά"

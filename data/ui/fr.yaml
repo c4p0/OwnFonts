@@ -383,6 +383,9 @@ lig_pair_hint: "Vous préférez ne pas les dessiner ? Unissez deux lettres en r�
 foot_made_with: "Fait avec"
 foot_source: "Code source"
 nav_manual: "Mode d'emploi"
+nav_manifesto: "Manifeste"
+manifesto_create: "Crée ta police"
+manifesto_github: "Contribue sur GitHub"
 tester_scripts:
   latino: "Latin"
   griego: "Grec"

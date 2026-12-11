@@ -383,6 +383,9 @@ lig_pair_hint: "Не хотите рисовать? Соедините две б
 foot_made_with: "Сделано с помощью"
 foot_source: "Исходный код"
 nav_manual: "Руководство"
+nav_manifesto: "Манифест"
+manifesto_create: "Создай свой шрифт"
+manifesto_github: "Участвуй на GitHub"
 tester_scripts:
   latino: "Латиница"
   griego: "Греческий"

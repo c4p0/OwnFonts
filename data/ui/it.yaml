@@ -373,6 +373,9 @@ lig_pair_hint: "Preferisci non disegnarle? Unisci due lettere regolandone la dis
 foot_made_with: "Realizzato con"
 foot_source: "Codice sorgente"
 nav_manual: "Guida all'uso"
+nav_manifesto: "Manifesto"
+manifesto_create: "Crea il tuo font"
+manifesto_github: "Collabora su GitHub"
 tester_scripts:
   latino: "Latino"
   griego: "Greco"

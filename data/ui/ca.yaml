@@ -373,6 +373,9 @@ lig_pair_hint: "Prefereixes no dibuixar-les? Uneix dues lletres ajustant-ne la s
 foot_made_with: "Fet amb"
 foot_source: "Codi font"
 nav_manual: "Manual d'ús"
+nav_manifesto: "Manifest"
+manifesto_create: "Crea la teva font"
+manifesto_github: "Col·labora a GitHub"
 tester_scripts:
   latino: "Llatí"
   griego: "Grec"

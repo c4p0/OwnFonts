@@ -49,6 +49,10 @@
         <li class="nav-item{{ if strings.HasSuffix .RelPermalink "/manual/" }} active{{ end }}">
           <a class="nav-link" href="{{ "/manual/" | relLangURL }}">{{ $t.nav_manual }}</a>
         </li>
+        <!-- Manifiesto (en todas las páginas) -->
+        <li class="nav-item{{ if strings.HasSuffix .RelPermalink "/manifiesto/" }} active{{ end }}">
+          <a class="nav-link" href="{{ "/manifiesto/" | relLangURL }}">{{ $t.nav_manifesto }}</a>
+        </li>
         {{ if .IsHome }}
         <li class="nav-item">
           <a class="nav-link" href="#" id="authLink" data-bs-toggle="modal" data-bs-target="#authModal">{{ $t.nav_login }}</a>
@@ -81,6 +85,7 @@
             <a class="dropdown-item" href="{{ "/#editor" | relLangURL }}">{{ $t.nav_editor }}</a>
             <div class="dropdown-divider"></div>
             <a class="dropdown-item" href="{{ "/manual/" | relLangURL }}">{{ $t.nav_manual }}</a>
+            <a class="dropdown-item" href="{{ "/manifiesto/" | relLangURL }}">{{ $t.nav_manifesto }}</a>
             <a class="dropdown-item" href="{{ "/terminos/" | relLangURL }}">{{ $t.nav_terms }}</a>
           </div>
         </li>

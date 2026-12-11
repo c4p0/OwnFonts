@@ -950,3 +950,56 @@ $fill-base: #e8731c;
     font-variant-numeric: tabular-nums;
   }
 }
+
+// ---------- Manifiesto ----------
+.manifesto-content {
+  > p:first-of-type {
+    font-size: 1.2rem;
+  }
+
+  h2 {
+    font-family: 'Caveat Brush OwnFonts', cursive;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-top: 2.25rem;
+  }
+
+  ol {
+    list-style: decimal;
+    padding-left: 1.6rem;
+  }
+
+  ol li {
+    list-style: decimal;
+    margin-bottom: 0.4rem;
+  }
+}
+
+.manifesto-video {
+  text-align: center;
+
+  video {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    background: #41228e;
+    box-shadow: 0 16px 40px rgba(42, 20, 99, 0.25);
+  }
+}
+
+.manifesto-end {
+  font-family: 'Caveat Brush OwnFonts', cursive;
+  font-size: 2.4rem;
+  text-align: center;
+  margin: 2.5rem 0 1.5rem;
+  color: #41228e;
+}
+
+.manifesto-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 1rem;
+}

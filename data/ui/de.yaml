@@ -373,6 +373,9 @@ lig_pair_hint: "Lieber nicht zeichnen? Verbinde zwei Buchstaben über ihren Abst
 foot_made_with: "Erstellt mit"
 foot_source: "Quellcode"
 nav_manual: "Anleitung"
+nav_manifesto: "Manifest"
+manifesto_create: "Erstelle deine Schrift"
+manifesto_github: "Auf GitHub mitmachen"
 tester_scripts:
   latino: "Lateinisch"
   griego: "Griechisch"
