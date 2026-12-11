@@ -1,5 +1,6 @@
 // Editor de nodos (Bézier) del editor de fuentes: mover nodos y tiradores (los
-// del nodo elegido y sus vecinos),
+// del nodo elegido y sus vecinos), elegir varios nodos con un rectángulo (o con
+// Mayús + clic) y moverlos juntos,
 // nodo suave/esquina (doble clic en el nodo), añadir nodo (doble clic en el
 // trazo), borrar nodo, deshacer y rehacer. Trabaja en unidades de la fuente
 // (y hacia arriba) sobre un <svg> que se superpone al lienzo.
@@ -92,7 +93,9 @@
     let contours = [];
     let undo = [], redo = [];
     let sel = null;          // { c, i } nodo seleccionado
-    let drag = null;         // { c, i, kind: 'node'|'in'|'out', start, moved }
+    let drag = null;         // { c, i, kind: 'node'|'in'|'out'|'group', last, moved }
+    let picked = new Set();  // nodos elegidos ('c:i'); con uno solo se ven sus tiradores
+    let marquee = null;      // { a: [x, y], b: [x, y], add } rectángulo de selección
     let box = [-150, -400, 1150, 900];
     let advance = 500;
     let frame = 0;
@@ -105,6 +108,11 @@
 
     const unitsPerPx = () => (box[2] - box[0]) / (svg.getBoundingClientRect().width || 400);
     const changed = () => { if (onChange) onChange(); };
+    const key = (c, i) => `${c}:${i}`;
+    const keyOf = k => k.split(':').map(Number);
+    // Un solo nodo elegido (o ninguno)
+    const pickOne = (c, i) => { sel = c === null ? null : { c, i }; picked = new Set(c === null ? [] : [key(c, i)]); };
+    const pickedNodes = () => [...picked].map(keyOf).map(([c, i]) => contours[c]?.[i]).filter(Boolean);
     const snapshot = () => {
       undo.push(clone(contours));
       if (undo.length > MAX_UNDO) undo.shift();
@@ -130,12 +138,12 @@
       el('path', { d: pathData(contours), class: 'nodes-hit', 'stroke-width': 14 * u, 'data-hit': 'path' });
       // Tiradores: solo los del nodo elegido y sus vecinos (con todos se satura el lienzo)
       const near = (c, i) => {
-        if (!sel || sel.c !== c) return false;
+        if (!sel || sel.c !== c || picked.size > 1) return false;
         const len = contours[c].length;
         return i === sel.i || i === (sel.i + 1) % len || i === (sel.i - 1 + len) % len;
       };
       contours.forEach((nodes, c) => nodes.forEach((n, i) => {
-        const selected = sel && sel.c === c && sel.i === i;
+        const selected = picked.has(key(c, i));
         for (const kind of ['in', 'out']) {
           const h = n[kind];
           if (!h || !near(c, i)) continue;
@@ -146,6 +154,11 @@
         if (n.smooth) el('circle', { cx: n.x, cy: n.y, r, ...attrs });
         else el('rect', { x: n.x - r, y: n.y - r, width: 2 * r, height: 2 * r, ...attrs });
       }));
+      if (marquee) {
+        const [x0, x1] = [marquee.a[0], marquee.b[0]].sort((a, b) => a - b);
+        const [y0, y1] = [marquee.a[1], marquee.b[1]].sort((a, b) => a - b);
+        el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, class: 'nodes-marquee', 'stroke-width': u, 'stroke-dasharray': `${4 * u} ${3 * u}` });
+      }
     }
     const draw = () => { if (!frame) frame = requestAnimationFrame(render); };
 
@@ -217,7 +230,7 @@
         node = { x: Math.round(f[0]), y: Math.round(f[1]), smooth: true, in: rd(d), out: rd(e) };
       }
       nodes.splice(k + 1, 0, node);
-      sel = { c, i: k + 1 };
+      pickOne(c, k + 1);
     }
 
     function toggleSmooth(n) {
@@ -236,15 +249,30 @@
       n.out = [Math.round(n.x + dir[0] * lout), Math.round(n.y + dir[1] * lout)];
     }
 
+    // Borra los nodos elegidos; un contorno con menos de 2 nodos desaparece
     function deleteSelected() {
-      if (!sel || !contours[sel.c]) return false;
+      const list = [...picked].map(keyOf).filter(([c, i]) => contours[c]?.[i]);
+      if (!list.length) return false;
       snapshot();
-      const nodes = contours[sel.c];
-      nodes.splice(sel.i, 1);
-      if (nodes.length < 2) contours.splice(sel.c, 1);
-      sel = null;
+      list.sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+      for (const [c, i] of list) contours[c].splice(i, 1);
+      contours = contours.filter(n => n.length >= 2);
+      pickOne(null);
       render(); changed();
       return true;
+    }
+
+    // Nodos dentro del rectángulo (unidades de la fuente)
+    function pickInside(a, b, add) {
+      const [x0, x1] = [a[0], b[0]].sort((p, q) => p - q);
+      const [y0, y1] = [a[1], b[1]].sort((p, q) => p - q);
+      const next = add ? new Set(picked) : new Set();
+      contours.forEach((nodes, c) => nodes.forEach((n, i) => {
+        if (n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1) next.add(key(c, i));
+      }));
+      picked = next;
+      const only = picked.size === 1 ? keyOf([...picked][0]) : null;
+      sel = only ? { c: only[0], i: only[1] } : null;
     }
 
     // Nodo o tirador (visible) más cercano al puntero, dentro de un radio que en
@@ -272,31 +300,65 @@
 
     // ---------- puntero ----------
     svg.addEventListener('pointerdown', e => {
-      const hit = hitTest(e);
-      if (!hit) { sel = null; draw(); return; }
+      if (e.button !== undefined && e.button !== 0) return;
       e.preventDefault();
       svg.focus({ preventScroll: true });
-      const { c, i, kind } = hit;
-      sel = { c, i };
-      drag = { c, i, kind, moved: false, before: clone(contours) };
       svg.setPointerCapture(e.pointerId);
+      const hit = hitTest(e);
+      const p = toFont(e);
+      if (!hit) {
+        // Zona vacía: rectángulo de selección (con Mayús se suma a lo elegido)
+        if (!e.shiftKey) pickOne(null);
+        marquee = { a: p, b: p, add: e.shiftKey };
+        draw();
+        return;
+      }
+      const { c, i, kind } = hit;
+      if (kind === 'node' && e.shiftKey) {
+        // Mayús + clic: añade o quita ese nodo de la selección
+        const k = key(c, i);
+        if (picked.has(k)) picked.delete(k); else picked.add(k);
+        const only = picked.size === 1 ? keyOf([...picked][0]) : null;
+        sel = only ? { c: only[0], i: only[1] } : null;
+        draw();
+        return;
+      }
+      if (kind === 'node' && picked.has(key(c, i)) && picked.size > 1) {
+        drag = { kind: 'group', last: p, moved: false, before: clone(contours) };
+      } else {
+        if (kind === 'node' || !sel || sel.c !== c) pickOne(c, i);
+        drag = { c, i, kind, moved: false, before: clone(contours) };
+      }
       draw();
     });
     svg.addEventListener('pointermove', e => {
+      if (marquee) { marquee.b = toFont(e); draw(); return; }
       if (!drag) return;
-      const n = contours[drag.c]?.[drag.i];
-      if (!n) return;
       const p = toFont(e);
+      const n = drag.kind === 'group' ? null : contours[drag.c]?.[drag.i];
+      if (drag.kind !== 'group' && !n) return;
       if (!drag.moved) {
         undo.push(drag.before);
         if (undo.length > MAX_UNDO) undo.shift();
         redo = [];
         drag.moved = true;
       }
-      if (drag.kind === 'node') moveNode(n, p); else moveHandle(n, drag.kind, p);
+      if (drag.kind === 'group') {
+        const dx = p[0] - drag.last[0], dy = p[1] - drag.last[1];
+        drag.last = p;
+        for (const m of pickedNodes()) moveNode(m, [m.x + dx, m.y + dy]);
+      } else if (drag.kind === 'node') moveNode(n, p); else moveHandle(n, drag.kind, p);
       draw();
     });
-    const endDrag = () => { if (drag?.moved) changed(); drag = null; };
+    const endDrag = () => {
+      if (marquee) {
+        pickInside(marquee.a, marquee.b, marquee.add);
+        marquee = null;
+        draw();
+      }
+      if (drag?.moved) changed();
+      drag = null;
+    };
     svg.addEventListener('pointerup', endDrag);
     svg.addEventListener('pointercancel', endDrag);
     // Doble clic, o doble toque en pantallas táctiles (no todos los navegadores
@@ -330,17 +392,33 @@
       const mod = e.ctrlKey || e.metaKey;
       if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); (e.shiftKey ? api.redo : api.undo)(); return; }
       if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); api.redo(); return; }
+      if (mod && e.key.toLowerCase() === 'a') {   // elegir todos los nodos
+        e.preventDefault();
+        picked = new Set(contours.flatMap((nodes, c) => nodes.map((_, i) => key(c, i))));
+        sel = null;
+        render();
+        return;
+      }
+      if (e.key === 'Escape') { pickOne(null); render(); return; }
       if (e.key === 'Delete' || e.key === 'Backspace') { if (deleteSelected()) e.preventDefault(); return; }
       const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
-      if (arrows[e.key] && sel && contours[sel.c]?.[sel.i]) {
+      const list = pickedNodes();
+      if (arrows[e.key] && list.length) {
         e.preventDefault();
         snapshot();
-        const n = contours[sel.c][sel.i], k = e.shiftKey ? 10 : 1;
-        moveNode(n, [n.x + arrows[e.key][0] * k, n.y + arrows[e.key][1] * k]);
+        const k = e.shiftKey ? 10 : 1;
+        for (const n of list) moveNode(n, [n.x + arrows[e.key][0] * k, n.y + arrows[e.key][1] * k]);
         render(); changed();
       }
     });
     window.addEventListener('resize', draw);
+
+    // Nodos a los que se aplican tensión y suavizado: los elegidos, o todos
+    const targets = () => {
+      const all = contours.flatMap((nodes, c) => nodes.map((_, i) => [c, i]));
+      return picked.size ? all.filter(([c, i]) => picked.has(key(c, i))) : all;
+    };
+    let tensionBase = null;   // contornos al empezar a mover el control (la tensión es relativa a ellos)
 
     const api = {
       // Carga contornos nuevos (borra el historial)
@@ -348,15 +426,44 @@
         contours = fromPoints(points);
         if (newBox) box = [...newBox];
         if (width) advance = width;
-        undo = []; redo = []; sel = null;
+        undo = []; redo = []; pickOne(null);
         render();
       },
       points: () => toPoints(contours),
       isEmpty: () => !contours.length,
-      clear() { if (!contours.length) return; snapshot(); contours = []; sel = null; render(); changed(); },
-      undo() { if (!undo.length) return; redo.push(clone(contours)); contours = undo.pop(); sel = null; render(); changed(); },
-      redo() { if (!redo.length) return; undo.push(clone(contours)); contours = redo.pop(); sel = null; render(); changed(); },
+      clear() { if (!contours.length) return; snapshot(); contours = []; pickOne(null); render(); changed(); },
+      undo() { if (!undo.length) return; redo.push(clone(contours)); contours = undo.pop(); pickOne(null); render(); changed(); },
+      redo() { if (!redo.length) return; undo.push(clone(contours)); contours = redo.pop(); pickOne(null); render(); changed(); },
       deleteSelected,
+      selectedCount: () => picked.size,
+      count: () => contours.reduce((a, nodes) => a + nodes.length, 0),
+      // Sustituye los contornos (p. ej. tras simplificar); se puede deshacer
+      setPoints(points) { snapshot(); contours = fromPoints(points); pickOne(null); render(); changed(); },
+      // Tensión de las curvas (%): alarga o acorta los tiradores respecto del nodo.
+      // Menos: curvas más relajadas; más: curvas más llenas. Mientras se mueve el
+      // control se parte siempre de la forma inicial; tensionEnd la fija.
+      tension(pct) {
+        if (!tensionBase) { tensionBase = clone(contours); snapshot(); }
+        const k = pct / 100;
+        for (const [c, i] of targets()) {
+          const b = tensionBase[c]?.[i], n = contours[c]?.[i];
+          if (!b || !n) continue;
+          for (const kind of ['in', 'out']) {
+            n[kind] = b[kind] ? [Math.round(b.x + (b[kind][0] - b.x) * k), Math.round(b.y + (b[kind][1] - b.y) * k)] : null;
+          }
+        }
+        draw();
+      },
+      tensionEnd() { if (tensionBase) { tensionBase = null; changed(); } },
+      // Suavizar uniones: las esquinas con tiradores pasan a nodos suaves. Devuelve cuántas
+      smoothCorners() {
+        const list = targets().map(([c, i]) => contours[c][i]).filter(n => !n.smooth && (n.in || n.out));
+        if (!list.length) return 0;
+        snapshot();
+        for (const n of list) toggleSmooth(n);
+        render(); changed();
+        return list.length;
+      },
       canUndo: () => undo.length > 0,
       canRedo: () => redo.length > 0,
       // Pinta el relleno en un canvas 2D (para seguir con el lápiz)

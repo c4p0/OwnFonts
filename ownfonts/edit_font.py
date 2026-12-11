@@ -49,6 +49,7 @@ Modos auxiliares del editor (mismos complementos que una edición):
   edit_font.py --glyph=<nombre> <fuente> <ajustes.json> [...]    contorno SVG y nodos de uno
   edit_font.py --trace=<dibujo.svg> <fuente> <ajustes.json>     nodos de un dibujo del lienzo
   edit_font.py --compose=<código> <fuente> <ajustes.json> [...]  nodos de una acentuada nueva
+  edit_font.py --simplify=<tolerancia> <fuente> <{"contours": ...}>  los mismos contornos con menos nodos
 Editor de nodos: drawn=<carpeta> también admite <glifo>.json con los contornos
 ({"contours": [[[x, y, on, smooth], ...], ...]}, cúbicos, unidades de la fuente) y
 _added.json con las letras añadidas que la fuente no tenía ({glifo: {code, width}}).
@@ -452,6 +453,18 @@ def trace_contours(font, svg_path):
     g.importOutlines(svg_path)
     g.transform(canvas_matrix(font))
     g.simplify(1.5, ('mergelines',))
+    g.round()
+    out = glyph_contours(g)
+    font.removeGlyph(g)
+    return out
+
+
+def simplify_contours(font, contours, error):
+    """Menos nodos con la misma forma (FontForge simplify con tolerancia en unidades)."""
+    g = font.createChar(-1, '_ownfonts_simplify')
+    g.clear()
+    set_contours(g, contours)
+    g.simplify(clamp(error, 1, 20), ('mergelines',))
     g.round()
     out = glyph_contours(g)
     font.removeGlyph(g)
@@ -876,7 +889,7 @@ def main():
         print(json.dumps(out))
         return
     mode = None
-    if sys.argv[1] == '--glyphs' or sys.argv[1].startswith(('--glyph=', '--trace=', '--compose=')):
+    if sys.argv[1] == '--glyphs' or sys.argv[1].startswith(('--glyph=', '--trace=', '--compose=', '--simplify=')):
         mode = sys.argv.pop(1)
         sys.argv.insert(3, '-')
         sys.argv.insert(4, '-')
@@ -889,6 +902,9 @@ def main():
     font = fontforge.open(src)
     if mode and mode.startswith('--trace='):
         print(json.dumps({'contours': trace_contours(font, mode.split('=', 1)[1])}))
+        return
+    if mode and mode.startswith('--simplify='):   # los contornos llegan en el archivo de ajustes
+        print(json.dumps({'contours': simplify_contours(font, s.get('contours') or [], float(mode.split('=', 1)[1]))}))
         return
     apply_replaced(font, extras.get('replaced'))
     joined = add_cursive(font, extras.get('cursive'), as_dict(s.get('cursive')))

@@ -77,11 +77,21 @@
                     </div>
                     <div class="editor-range editor-glyph-range mt-2" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
                     <div id="edNodesBox" class="mt-2" style="display:none">
+                      <p class="form-text editor-nodes-tip mt-0 mb-2" id="edNodesTip">{{ $t.gl_nodes_desktop }}</p>
                       <p class="form-text mt-0 mb-2">{{ $t.gl_nodes_help }}</p>
                       <div class="d-flex flex-wrap gap-2">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" id="edNodesUndo">{{ $t.gl_undo }}</button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" id="edNodesRedo">{{ $t.gl_redo }}</button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" id="edNodesDel">{{ $t.gl_del_node }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edNodesUndo">{{ $t.gl_undo }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edNodesRedo">{{ $t.gl_redo }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edNodesDel">{{ $t.gl_del_node }}</button>
+                      </div>
+                      <div class="editor-nodes-shape mt-3">
+                        <p class="form-label mb-1">{{ $t.gl_shape }}</p>
+                        <p class="form-text mt-0 mb-2">{{ $t.gl_shape_intro }}</p>
+                        <div class="editor-range editor-glyph-range" data-key="gSimplify" data-label="{{ $t.gl_simplify_level }}" data-min="1" data-max="20" data-step="1" data-value="6"></div>
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-2" id="edSimplify">{{ $t.gl_simplify }}</button>
+                        <div class="editor-range editor-glyph-range" data-key="gTension" data-label="{{ $t.gl_tension }}" data-min="50" data-max="150" data-step="5" data-value="100"></div>
+                        <p class="form-text mt-0 mb-2">{{ $t.gl_tension_help }}</p>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edSmoothCorners">{{ $t.gl_smooth_corners }}</button>
                       </div>
                     </div>
                     <div class="d-flex flex-wrap gap-2 mt-2">
@@ -325,7 +335,7 @@
     input.dataset.default = el.dataset.value;
     input.value = el.dataset.value;
     out.textContent = input.value;
-    input.addEventListener('input', () => { out.textContent = input.value; if (key !== 'gBrush' && key !== 'gWidth') schedule(); });
+    input.addEventListener('input', () => { out.textContent = input.value; if (!['gBrush', 'gWidth', 'gSimplify', 'gTension'].includes(key)) schedule(); });
     el.append(label, input);
     ranges[key] = { input, out };
   });
@@ -1013,6 +1023,30 @@
   $('edNodesUndo').addEventListener('click', () => nodes.undo());
   $('edNodesRedo').addEventListener('click', () => nodes.redo());
   $('edNodesDel').addEventListener('click', () => nodes.deleteSelected());
+
+  // Ajustar el trazado: simplificar (en el servidor, con FontForge), tensión y suavizar uniones
+  $('edSimplify').addEventListener('click', async () => {
+    if (!doc || nodes.isEmpty()) return;
+    const before = nodes.count();
+    gStatus(tf('st_loading'));
+    const r = await call(`/${doc.id}/glyph-simplify`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contours: nodes.points(), amount: +ranges.gSimplify.input.value })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return gStatus(data.error || tf('st_glyph_fail'), true);
+    nodes.setPoints(data.contours);
+    gStatus(tf('gl_simplified', { before, after: nodes.count() }));
+  });
+  ranges.gTension.input.addEventListener('input', () => nodes.tension(+ranges.gTension.input.value));
+  ranges.gTension.input.addEventListener('change', () => {
+    nodes.tensionEnd();
+    setRange('gTension', 100);    // cada movimiento es relativo a la forma de ese momento
+  });
+  $('edSmoothCorners').addEventListener('click', () => {
+    const n = nodes.smoothCorners();
+    gStatus(tf('gl_smoothed', { n }));
+  });
 
   // Los eventos van al contenedor: con la letra achicada el lienzo no lo cubre entero
   const wrap = canvas.parentElement;

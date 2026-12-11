@@ -505,11 +505,20 @@ h1, h2, h3, h4, h5, h6,
     .nodes-handle { fill: #fff; stroke: #41228e; cursor: grab; }
     .nodes-node { fill: #fff; stroke: #41228e; cursor: grab; }
     .nodes-node.is-sel { fill: #41228e; }
+    .nodes-marquee { fill: rgba(65, 34, 142, 0.08); stroke: #41228e; }
   }
 
   &.is-nodes {
     cursor: default;
   }
+}
+
+// Recomendación: el editor de nodos se usa mejor con ratón y pantalla grande
+.editor-nodes-tip {
+  border-left: 3px solid #41228e;
+  background: rgba(65, 34, 142, 0.06);
+  padding: 6px 10px;
+  border-radius: 4px;
 }
 
 // En modo nodos el lienzo crece para afinar mejor

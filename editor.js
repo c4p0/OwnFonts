@@ -577,6 +577,19 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     }
   });
 
+  // Simplificar el trazado del editor de nodos: menos nodos, misma forma (no guarda nada)
+  router.post('/:id/glyph-simplify', limit, access, async (req, res) => {
+    const contours = cleanContours(req.body?.contours);
+    if (!contours) return res.status(400).json({ success: false, error: msg('outline_bad') });
+    const amount = Math.min(20, Math.max(1, Number(req.body?.amount) || 6));
+    try {
+      const out = await runQuery(req.doc.id, { contours }, `--simplify=${amount}`);
+      res.json({ success: true, contours: out.contours });
+    } catch (err) {
+      res.status(422).json({ success: false, error: err.msg || err.message });
+    }
+  });
+
   // Acentuada nueva compuesta con su letra base y el acento (no guarda nada:
   // el resultado se abre en el editor de nodos)
   router.post('/:id/glyph-compose', limit, access, async (req, res) => {
