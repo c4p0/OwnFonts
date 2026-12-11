@@ -5,7 +5,7 @@ layout: "legal"
 updated: "2026년 12월 10일"
 ---
 
-OwnFonts(https://ownfonts.cielo.ovh)는 손글씨로 글꼴을 만드는 무료 실험 서비스이며, 100% 자유 소프트웨어([AGPLv3](#licencia))입니다. 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않으면 이용하지 마세요.
+OwnFonts(https://ownfonts.org)는 손글씨로 글꼴을 만드는 무료 실험 서비스이며, 100% 자유 소프트웨어([AGPLv3](#licencia))입니다. 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않으면 이용하지 마세요.
 
 ## 1. 책임자와 연락처 {#contacto}
 

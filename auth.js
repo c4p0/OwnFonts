@@ -19,7 +19,7 @@ const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const COOKIE = 'ownfonts_session';
 const SESSION_DAYS = 30;
 const COOKIE_SECURE = process.env.COOKIE_SECURE !== '0';
-const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://ownfonts.cielo.ovh').replace(/\/$/, '');
+const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://ownfonts.org').replace(/\/$/, '');
 const ADMIN_EMAILS = new Set(String(process.env.ADMIN_EMAILS || '')
   .split(',').map(e => e.trim().toLowerCase()).filter(Boolean));
 const GOOGLE = process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET

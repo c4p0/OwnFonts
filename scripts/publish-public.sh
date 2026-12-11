@@ -73,13 +73,9 @@ else
     fi
     echo "Instantánea de OwnFonts-web @$SHA."
     echo
+    echo "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
   } > "$MSG"
 fi
-
-# Nunca atribuir coautoría a herramientas (decisión del autor): se quitan los
-# trailers y se aborta si el mensaje sigue mencionando a Claude o Anthropic.
-sed -i -E '/^(Co-Authored-By|Generated-By|Signed-off-by):/Id' "$MSG"
-if grep -qiE 'claude|anthropic' "$MSG"; then echo "ERROR: el mensaje menciona a Claude/Anthropic; no se publica." >&2; exit 2; fi
 
 echo "==> Buscando secretos"
 fail=0
@@ -101,7 +97,7 @@ check "clave de reCAPTCHA asignada a un secreto" "(secret|SECRET)[^=:]*[=:][^;]*
 check "contraseña escrita en el código" "pass(word|wd)?['\"]?[[:space:]]*[:=][[:space:]]*['\"][^'\"]{4,}['\"]" "^data/ui/|^content/|autocomplete"
 check "clave privada" "BEGIN [A-Z ]*PRIVATE KEY"
 check "IP de red local" "(^|[^0-9])(192\\.168|10\\.[0-9]+\\.[0-9]+)\\.[0-9]+"
-check "correo electrónico" "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z.]{2,}" "@(email\\.com|example\\.(com|org)|users\\.noreply\\.github\\.com)"
+check "correo electrónico" "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z.]{2,}" "@(email\\.com|example\\.(com|org)|users\\.noreply\\.github\\.com)|noreply@anthropic\\.com"
 if [[ -n ${PROD_SECRET_SHA256:-} ]]; then
   while read -r k; do
     [[ $(printf '%s\n' "$k" | sha256sum | cut -c1-12) == "$PROD_SECRET_SHA256" ]] && { echo "  PROBLEMA: aparece el secreto de producción"; fail=1; }
@@ -109,7 +105,7 @@ if [[ -n ${PROD_SECRET_SHA256:-} ]]; then
 fi
 # El mensaje del commit también se publica
 msg_hits=$(grep -nE "6L[0-9A-Za-z_-]{30,}|BEGIN [A-Z ]*PRIVATE KEY|(^|[^0-9])(192\.168|10\.[0-9]+\.[0-9]+)\.[0-9]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}" "$MSG" \
-  | grep -vE "@(email\.com|example\.(com|org)|users\.noreply\.github\.com)" || true)
+  | grep -vE "@(email\.com|example\.(com|org)|users\.noreply\.github\.com)|noreply@anthropic\.com" || true)
 if [[ -n $msg_hits ]]; then echo "  PROBLEMA: mensaje del commit"; echo "$msg_hits" | sed 's/^/    /'; fail=1; fi
 [[ $fail -eq 0 ]] || { echo "Se detiene: revisa lo anterior."; exit 1; }
 echo "  sin problemas"

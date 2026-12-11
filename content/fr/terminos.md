@@ -5,7 +5,7 @@ layout: "legal"
 updated: "10 décembre 2026"
 ---
 
-OwnFonts (https://ownfonts.cielo.ovh) est un service gratuit et expérimental, 100 % logiciel libre ([AGPLv3](#licencia)), pour créer des polices à partir de votre écriture. En l’utilisant, vous acceptez ces conditions. Si vous n’êtes pas d’accord, ne l’utilisez pas.
+OwnFonts (https://ownfonts.org) est un service gratuit et expérimental, 100 % logiciel libre ([AGPLv3](#licencia)), pour créer des polices à partir de votre écriture. En l’utilisant, vous acceptez ces conditions. Si vous n’êtes pas d’accord, ne l’utilisez pas.
 
 ## 1. Responsable et contact {#contacto}
 

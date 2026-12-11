@@ -293,6 +293,9 @@ def cell_box(i, span=1):
 
 FONT_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FONT_CJK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+# Dominio impreso en una segunda línea del pie (vacío = sin línea). Va debajo
+# del pie, entre las marcas de esquina y fuera de la rejilla (no se vectoriza).
+SITE_URL = os.environ.get('OWNFONTS_TEMPLATE_URL', '').strip()
 
 
 def is_cjk(c):
@@ -306,6 +309,13 @@ def number_page(img, p, n):
         return img
     d = ImageDraw.Draw(img)
     d.text((img.width / 2, GRID_Y / 2), f'{p} / {n}', fill='black', font=ImageFont.truetype(FONT_BOLD, 120), anchor='mm')
+    return img
+
+
+def add_site_url(img):
+    if SITE_URL:
+        ImageDraw.Draw(img).text((img.width / 2, 4400), SITE_URL, fill=(60, 60, 60),
+                                 font=ImageFont.truetype(FONT_BOLD, 40), anchor='mm')
     return img
 
 
@@ -351,7 +361,7 @@ def draw_page(base_page, cells, footer, span=1, kind='font', face=0):
             f = font if len(label) == 1 or span > 1 else small
         d.text((x + cell_w / 2, y + LABEL_H / 2 + 1), label, fill='black', font=f, anchor='mm')
     d.text((img.width / 2, 4330), footer, fill=(60, 60, 60), font=ImageFont.truetype(FONT, 46), anchor='mm')
-    return img
+    return add_site_url(img)
 
 
 def build():
@@ -365,7 +375,7 @@ def build():
             pngs = []
             for p, src in enumerate(ORIGINAL_PAGES, 1):
                 out = os.path.join(tdir, f'pagina{p}.png')
-                number_page(Image.open(src).convert('RGB'), p, len(ORIGINAL_PAGES)).convert('L').save(out, optimize=True)
+                number_page(add_site_url(Image.open(src).convert('RGB')), p, len(ORIGINAL_PAGES)).convert('L').save(out, optimize=True)
                 pngs.append(out)
                 refs.append(os.path.basename(out))
             pdf = 'Plantilla.pdf'

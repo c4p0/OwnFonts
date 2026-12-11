@@ -5,7 +5,7 @@ layout: "legal"
 updated: "2026ko abenduaren 10a"
 ---
 
-OwnFonts (https://ownfonts.cielo.ovh) zerbitzu doakoa eta esperimentala da, % 100 software librea ([AGPLv3](#licencia)), zure letratik letra-tipoak sortzeko. Erabiltzean baldintza hauek onartzen dituzu. Ados ez bazaude, ez erabili.
+OwnFonts (https://ownfonts.org) zerbitzu doakoa eta esperimentala da, % 100 software librea ([AGPLv3](#licencia)), zure letratik letra-tipoak sortzeko. Erabiltzean baldintza hauek onartzen dituzu. Ados ez bazaude, ez erabili.
 
 ## 1. Arduraduna eta harremana {#contacto}
 

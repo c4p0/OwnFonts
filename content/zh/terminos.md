@@ -5,7 +5,7 @@ layout: "legal"
 updated: "2026年12月10日"
 ---
 
-OwnFonts（https://ownfonts.cielo.ovh）是一项免费的实验性服务，100% 自由软件（[AGPLv3](#licencia)），用于根据你的手写字体制作字体。使用本服务即表示你接受这些条款。如果你不同意，请不要使用。
+OwnFonts（https://ownfonts.org）是一项免费的实验性服务，100% 自由软件（[AGPLv3](#licencia)），用于根据你的手写字体制作字体。使用本服务即表示你接受这些条款。如果你不同意，请不要使用。
 
 ## 1. 负责人与联系方式 {#contacto}
 

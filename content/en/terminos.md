@@ -5,7 +5,7 @@ layout: "legal"
 updated: "December 10, 2026"
 ---
 
-OwnFonts (https://ownfonts.cielo.ovh) is a free and experimental service, 100% free software ([AGPLv3](#licencia)), for creating fonts from your handwriting. By using it you accept these terms. If you do not agree, do not use it.
+OwnFonts (https://ownfonts.org) is a free and experimental service, 100% free software ([AGPLv3](#licencia)), for creating fonts from your handwriting. By using it you accept these terms. If you do not agree, do not use it.
 
 ## 1. Owner and contact {#contacto}
 

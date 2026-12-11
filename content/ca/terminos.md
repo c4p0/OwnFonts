@@ -5,7 +5,7 @@ layout: "legal"
 updated: "10 de desembre de 2026"
 ---
 
-OwnFonts (https://ownfonts.cielo.ovh) és un servei gratuït i experimental, 100 % programari lliure ([AGPLv3](#licencia)), per crear fonts tipogràfiques a partir de la teva lletra. Si el fas servir, acceptes aquestes condicions. Si no hi estàs d’acord, no el facis servir.
+OwnFonts (https://ownfonts.org) és un servei gratuït i experimental, 100 % programari lliure ([AGPLv3](#licencia)), per crear fonts tipogràfiques a partir de la teva lletra. Si el fas servir, acceptes aquestes condicions. Si no hi estàs d’acord, no el facis servir.
 
 ## 1. Responsable i contacte {#contacto}
 

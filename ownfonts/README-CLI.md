@@ -2,7 +2,7 @@
 
 Crea una fuente con tu letra sin servidor ni navegador: imprimes una plantilla,
 la rellenas a mano, la escaneas y `ownfonts-cli` genera la fuente en TTF, OTF,
-WOFF2 y SFD (FontForge). Usa el mismo motor que la web https://ownfonts.cielo.ovh.
+WOFF2 y SFD (FontForge). Usa el mismo motor que la web https://ownfonts.org.
 
 ## Requisitos
 

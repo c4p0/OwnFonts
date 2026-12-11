@@ -5,7 +5,7 @@ layout: "legal"
 updated: "10 de decembro de 2026"
 ---
 
-OwnFonts (https://ownfonts.cielo.ovh) é un servizo gratuíto e experimental, 100 % software libre ([AGPLv3](#licencia)), para crear fontes tipográficas a partir da túa letra. Ao usalo aceptas estas condicións. Se non estás de acordo, non o uses.
+OwnFonts (https://ownfonts.org) é un servizo gratuíto e experimental, 100 % software libre ([AGPLv3](#licencia)), para crear fontes tipográficas a partir da túa letra. Ao usalo aceptas estas condicións. Se non estás de acordo, non o uses.
 
 ## 1. Responsable e contacto {#contacto}
 
