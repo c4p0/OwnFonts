@@ -36,6 +36,7 @@
                   </div>
                 </div>
                 <div class="col-lg-5" id="edGlyphView" style="display:none">
+                  <p class="form-text mt-0 mb-2" id="edGlyphIntro">{{ $t.gl_intro }}</p>
                   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                     <label for="edGlyph" class="form-label m-0">{{ $t.gl_char }}</label>
                     <select id="edGlyph" class="form-select form-select-sm w-auto"></select>
@@ -49,13 +50,7 @@
                       <button type="button" class="btn btn-sm btn-primary" id="edAddGo">{{ $t.gl_add_go }}</button>
                     </div>
                   </div>
-                  <div class="editor-canvas-wrap" id="edCanvasWrap">
-                    <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
-                    <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
-                    <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
-                  </div>
-                  <div id="edGlyphBox" class="editor-glyph-panel mt-3" style="display:none">
-                    <p class="form-text mt-0">{{ $t.gl_intro }}</p>
+                  <div id="edGlyphBox" class="editor-glyph-panel" style="display:none">
                     <div id="edNewBox" class="editor-new-glyph mb-2" style="display:none">
                       <p class="form-text mt-0 mb-2" id="edNewText"></p>
                       <div class="editor-range editor-glyph-range" data-key="gWidth" data-label="{{ $t.gl_width }}" data-min="100" data-max="1500" data-step="10" data-value="500"></div>
@@ -64,34 +59,40 @@
                         <button type="button" class="btn btn-sm btn-outline-primary" id="edFromTpl">{{ $t.gl_from_tpl }}</button>
                       </div>
                     </div>
-                    <div class="editor-glyph-tools">
-                    <div class="editor-range editor-glyph-range" data-key="gDy" data-label="{{ $t.gl_up }}" data-min="-200" data-max="200" data-value="0"></div>
-                    <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="50" data-max="200" data-value="100"></div>
-                    <div class="btn-group btn-group-sm mt-2" role="group">
-                      <input type="radio" class="btn-check" name="edTool" id="edToolPen" value="pen" checked>
-                      <label class="btn btn-outline-primary" for="edToolPen">{{ $t.gl_draw }}</label>
-                      <input type="radio" class="btn-check" name="edTool" id="edToolErase" value="erase">
-                      <label class="btn btn-outline-primary" for="edToolErase">{{ $t.gl_erase }}</label>
-                      <input type="radio" class="btn-check" name="edTool" id="edToolNodes" value="nodes">
-                      <label class="btn btn-outline-primary" for="edToolNodes">{{ $t.gl_nodes }}</label>
+                    <div class="editor-glyph-tools mb-2">
+                      <div class="btn-group btn-group-sm" role="group" aria-label="{{ $t.gl_char }}">
+                        <input type="radio" class="btn-check" name="edTool" id="edToolPen" value="pen" checked>
+                        <label class="btn btn-outline-primary" for="edToolPen">{{ $t.gl_draw }}</label>
+                        <input type="radio" class="btn-check" name="edTool" id="edToolErase" value="erase">
+                        <label class="btn btn-outline-primary" for="edToolErase">{{ $t.gl_erase }}</label>
+                        <input type="radio" class="btn-check" name="edTool" id="edToolNodes" value="nodes">
+                        <label class="btn btn-outline-primary" for="edToolNodes">{{ $t.gl_nodes }}</label>
+                      </div>
                     </div>
-                    <div class="editor-range editor-glyph-range mt-2" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
-                    <div id="edNodesBox" class="mt-2" style="display:none">
-                      <p class="form-text editor-nodes-tip mt-0 mb-2" id="edNodesTip">{{ $t.gl_nodes_desktop }}</p>
-                      <p class="form-text mt-0 mb-2">{{ $t.gl_nodes_help }}</p>
-                      <div class="d-flex flex-wrap gap-2">
+                  </div>
+                  <div class="editor-canvas-wrap" id="edCanvasWrap">
+                    <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
+                    <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
+                    <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
+                  </div>
+                  <div id="edGlyphBox2" class="editor-glyph-panel editor-glyph-tools mt-2" style="display:none">
+                    <div class="editor-range editor-glyph-range" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
+                    <div id="edNodesBox" style="display:none">
+                      <div class="editor-btn-row">
                         <button type="button" class="btn btn-sm btn-outline-primary" id="edNodesUndo">{{ $t.gl_undo }}</button>
                         <button type="button" class="btn btn-sm btn-outline-primary" id="edNodesRedo">{{ $t.gl_redo }}</button>
                         <button type="button" class="btn btn-sm btn-outline-primary" id="edNodesDel">{{ $t.gl_del_node }}</button>
                       </div>
-                      <div class="editor-nodes-shape mt-3">
-                        <p class="form-label mb-1">{{ $t.gl_shape }}</p>
-                        <p class="form-text mt-0 mb-2">{{ $t.gl_shape_intro }}</p>
-                        <div class="editor-range editor-glyph-range" data-key="gSimplify" data-label="{{ $t.gl_simplify_level }}" data-min="1" data-max="20" data-step="1" data-value="6"></div>
-                        <button type="button" class="btn btn-sm btn-outline-primary mb-2" id="edSimplify">{{ $t.gl_simplify }}</button>
-                        <div class="editor-range editor-glyph-range" data-key="gTension" data-label="{{ $t.gl_tension }}" data-min="50" data-max="150" data-step="5" data-value="100"></div>
-                        <p class="form-text mt-0 mb-2">{{ $t.gl_tension_help }}</p>
-                        <button type="button" class="btn btn-sm btn-outline-primary" id="edSmoothCorners">{{ $t.gl_smooth_corners }}</button>
+                      <div class="editor-nodes-shape mt-2">
+                        <p class="form-label fw-semibold mb-0">{{ $t.gl_shape }}</p>
+                        <div class="editor-range-row">
+                          <div class="editor-range editor-glyph-range" data-key="gSimplify" data-label="{{ $t.gl_simplify_level }}" data-min="1" data-max="20" data-step="1" data-value="6"></div>
+                          <button type="button" class="btn btn-sm btn-outline-primary" id="edSimplify">{{ $t.gl_simplify }}</button>
+                        </div>
+                        <div class="editor-range-row">
+                          <div class="editor-range editor-glyph-range" data-key="gTension" data-label="{{ $t.gl_tension }}" data-min="50" data-max="150" data-step="5" data-value="100"></div>
+                          <button type="button" class="btn btn-sm btn-outline-primary" id="edSmoothCorners">{{ $t.gl_smooth_corners }}</button>
+                        </div>
                       </div>
                     </div>
                     <div class="d-flex flex-wrap gap-2 mt-2">
@@ -99,7 +100,23 @@
                       <button type="button" class="btn btn-sm btn-link" id="edGlyphRevert">{{ $t.gl_revert }}</button>
                       <button type="button" class="btn btn-sm btn-link text-danger" id="edGlyphClear">{{ $t.gl_clear }}</button>
                     </div>
-                    </div>
+                    <p class="form-text editor-nodes-tip editor-touch-only mt-2 mb-0" id="edNodesTip" style="display:none">{{ $t.gl_nodes_desktop }}</p>
+                    <details class="editor-sec editor-sec-sm mt-2" data-sec="glyphpos" id="edPosBox">
+                      <summary>{{ $t.gl_pos }} <span class="editor-sec-val" id="edPosVal"></span></summary>
+                      <div class="editor-sec-body">
+                        <div class="editor-range editor-glyph-range" data-key="gDy" data-label="{{ $t.gl_up }}" data-min="-200" data-max="200" data-value="0"></div>
+                        <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="50" data-max="200" data-value="100"></div>
+                      </div>
+                    </details>
+                    <details class="editor-sec editor-sec-sm mt-2" data-sec="nodeshelp" id="edNodesHelp" style="display:none">
+                      <summary>{{ $t.gl_help }}</summary>
+                      <div class="editor-sec-body">
+                        <p class="form-text mt-0 mb-2">{{ $t.gl_nodes_help }}</p>
+                        <p class="form-text mt-0 mb-2">{{ $t.gl_tension_help }}</p>
+                        <p class="form-text mt-0 mb-2">{{ $t.gl_shape_intro }}</p>
+                        <p class="form-text editor-nodes-tip editor-fine-only mt-0 mb-0">{{ $t.gl_nodes_desktop }}</p>
+                      </div>
+                    </details>
                   </div>
                 </div>
               </div>
@@ -840,11 +857,18 @@
     const v = glyphAdj[glyphName] || { dy: 0, scale: 100 };
     setRange('gDy', v.dy);
     setRange('gScale', v.scale);
+    posVal();
+  }
+  // Resumen en el título del desplegable cuando la letra está movida o escalada
+  function posVal() {
+    const dy = +ranges.gDy.input.value, sc = +ranges.gScale.input.value;
+    $('edPosVal').textContent = dy || sc !== 100 ? `${dy > 0 ? '+' : ''}${dy} · ${sc} %` : '';
   }
   for (const key of ['gDy', 'gScale']) {
     ranges[key].input.addEventListener('input', () => {
       if (!glyphName) return;
       glyphAdj[glyphName] = { dy: +ranges.gDy.input.value, scale: +ranges.gScale.input.value };
+      posVal();
       showAdjust();
     });
   }
@@ -865,7 +889,7 @@
 
   // Visor y herramientas de letras: solo fuentes de OwnFonts; sin ellos la frase ocupa todo el ancho
   function showGlyphUI(on) {
-    $('edGlyphBox').style.display = $('edGlyphView').style.display = on ? '' : 'none';
+    $('edGlyphBox').style.display = $('edGlyphBox2').style.display = $('edGlyphView').style.display = on ? '' : 'none';
     $('edTextCol').className = on ? 'col-lg-7' : 'col-12';
   }
   const glyphOption = (g, changed) => {
@@ -919,8 +943,9 @@
     nodesSvg.style.display = on ? '' : 'none';
     canvas.style.visibility = on ? 'hidden' : '';
     $('edBrushBox').style.display = on ? 'none' : '';
-    $('edNodesBox').style.display = on ? '' : 'none';
+    $('edNodesBox').style.display = $('edNodesHelp').style.display = $('edNodesTip').style.display = on ? '' : 'none';
     $('edCanvasWrap').classList.toggle('is-nodes', on);
+    $('edGlyphView').classList.toggle('is-nodes', on);
     if (on) { nodes.redraw(); nodesButtons(); }
   }
   function nodesButtons() {

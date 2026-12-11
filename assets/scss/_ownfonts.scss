@@ -521,6 +521,59 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 4px;
 }
 
+// Todo el panel de letras con el ancho del visor, centrado como él
+.editor-viewers #edGlyphView > * {
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.editor-viewers #edGlyphView.is-nodes > * {
+  max-width: 480px;
+}
+
+// Deshacer | Rehacer | Borrar nodo: una sola fila que reparte el ancho
+.editor-btn-row {
+  display: flex;
+  gap: 6px;
+
+  flex-wrap: wrap;
+
+  .btn { flex: 1 1 auto; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+}
+
+// Deslizador con su botón al lado (Simplificar, Suavizar uniones)
+.editor-range-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+
+  flex-wrap: wrap;
+
+  // Si no caben juntos (móvil), el botón baja a su propia línea
+  .editor-range { flex: 1 1 190px; min-width: 0; }
+  .btn { flex: 0 0 auto; margin-bottom: 6px; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+}
+
+// Desplegables pequeños bajo el visor de letras
+.editor-sec.editor-sec-sm > summary {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+.editor-sec-val {
+  font-weight: 400;
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+// La recomendación de usar ratón: destacada en pantallas táctiles, dentro de la ayuda con ratón
+@media (hover: hover) and (pointer: fine) {
+  .editor-touch-only { display: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .editor-fine-only { display: none; }
+}
+
 // En modo nodos el lienzo crece para afinar mejor
 .editor-viewers .editor-canvas-wrap.is-nodes {
   max-width: 480px;
