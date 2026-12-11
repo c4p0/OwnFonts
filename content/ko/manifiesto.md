@@ -4,6 +4,10 @@ description: "OwnFonts가 자유 소프트웨어인 이유: 자유, 디지털 �
 layout: "manifiesto"
 translation_note: false
 closing: "당신의 글씨, 당신의 자유."
+video: "/video/manifiesto-ko.mp4"
+poster: "/video/manifiesto-ko.jpg"
+video_h: "/video/manifiesto-ko-h.mp4"
+poster_h: "/video/manifiesto-ko-h.jpg"
 ---
 
 **당신의 글씨는 당신의 것입니다.** 어디에 둘지, 누구와 나눌지는 당신이 정합니다. 그래서 OwnFonts는 자유 소프트웨어입니다. 누구나 사용하고, 연구하고, 개선하고, 나누고, 자신의 서버에서 운영할 수 있는 모두의 도구입니다.

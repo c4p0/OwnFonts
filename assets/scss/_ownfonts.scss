@@ -1091,6 +1091,12 @@ $fill-base: #e8731c;
     background: #41228e;
     box-shadow: 0 16px 40px rgba(42, 20, 99, 0.25);
   }
+
+  // Versión horizontal (ordenador): todo el ancho del texto
+  video.is-h {
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .manifesto-end {

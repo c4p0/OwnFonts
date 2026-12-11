@@ -4,6 +4,10 @@ description: "Γιατί το OwnFonts είναι ελεύθερο λογισμ�
 layout: "manifiesto"
 translation_note: false
 closing: "Ο γραφικός σου χαρακτήρας, η ελευθερία σου."
+video: "/video/manifiesto-el.mp4"
+poster: "/video/manifiesto-el.jpg"
+video_h: "/video/manifiesto-el-h.mp4"
+poster_h: "/video/manifiesto-el-h.jpg"
 ---
 
 **Ο γραφικός σου χαρακτήρας είναι δικός σου.** Εσύ αποφασίζεις πού ζει και με ποιον τον μοιράζεσαι. Γι’ αυτό το OwnFonts είναι ελεύθερο λογισμικό: ένα κοινό εργαλείο που ο καθένας μπορεί να χρησιμοποιεί, να μελετά, να βελτιώνει, να μοιράζεται και να εγκαθιστά στον δικό του διακομιστή.

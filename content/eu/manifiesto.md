@@ -4,6 +4,10 @@ description: "Zergatik den OwnFonts software librea: askatasuna, burujabetza dig
 layout: "manifiesto"
 translation_note: false
 closing: "Zure letra, zure askatasuna."
+video: "/video/manifiesto-eu.mp4"
+poster: "/video/manifiesto-eu.jpg"
+video_h: "/video/manifiesto-eu-h.mp4"
+poster_h: "/video/manifiesto-eu-h.jpg"
 ---
 
 **Zure letra zurea da.** Zuk erabakitzen duzu non bizi den eta norekin partekatzen duzun. Horregatik da OwnFonts software librea: edonork erabili, aztertu, hobetu, partekatu eta bere zerbitzarian instala dezakeen tresna komuna.

@@ -4,6 +4,10 @@ description: "Warum OwnFonts freie Software ist: Freiheit, digitale Souveränit�
 layout: "manifiesto"
 translation_note: false
 closing: "Deine Handschrift, deine Freiheit."
+video: "/video/manifiesto-de.mp4"
+poster: "/video/manifiesto-de.jpg"
+video_h: "/video/manifiesto-de-h.mp4"
+poster_h: "/video/manifiesto-de-h.jpg"
 ---
 
 **Deine Handschrift gehört dir.** Du entscheidest, wo sie lebt und mit wem du sie teilst. Deshalb ist OwnFonts freie Software: ein gemeinsames Werkzeug, das alle nutzen, untersuchen, verbessern, teilen und auf dem eigenen Server betreiben können.

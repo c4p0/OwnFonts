@@ -4,6 +4,10 @@ description: "Per què OwnFonts és programari lliure: llibertat, sobirania digi
 layout: "manifiesto"
 translation_note: false
 closing: "La teva lletra, la teva llibertat."
+video: "/video/manifiesto-ca.mp4"
+poster: "/video/manifiesto-ca.jpg"
+video_h: "/video/manifiesto-ca-h.mp4"
+poster_h: "/video/manifiesto-ca-h.jpg"
 ---
 
 **La teva lletra és teva.** Tu decideixes on viu i amb qui la comparteixes. Per això OwnFonts és programari lliure: una eina comuna que tothom pot fer servir, estudiar, millorar, compartir i instal·lar al seu propi servidor.

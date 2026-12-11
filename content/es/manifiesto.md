@@ -5,6 +5,8 @@ layout: "manifiesto"
 translation_note: false
 video: "/video/manifiesto.mp4"
 poster: "/video/manifiesto.jpg"
+video_h: "/video/manifiesto-h.mp4"
+poster_h: "/video/manifiesto-h.jpg"
 closing: "Tu letra, tu libertad."
 ---
 

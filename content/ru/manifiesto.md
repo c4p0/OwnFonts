@@ -4,6 +4,10 @@ description: "Почему OwnFonts — свободное программно�
 layout: "manifiesto"
 translation_note: false
 closing: "Твой почерк — твоя свобода."
+video: "/video/manifiesto-ru.mp4"
+poster: "/video/manifiesto-ru.jpg"
+video_h: "/video/manifiesto-ru-h.mp4"
+poster_h: "/video/manifiesto-ru-h.jpg"
 ---
 
 **Твой почерк принадлежит тебе.** Ты решаешь, где он хранится и с кем ты им делишься. Поэтому OwnFonts — свободное ПО: общий инструмент, который любой может использовать, изучать, улучшать, распространять и запускать на собственном сервере.

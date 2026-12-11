@@ -4,6 +4,10 @@ description: "Por que OwnFonts é software libre: liberdade, soberanía dixital,
 layout: "manifiesto"
 translation_note: false
 closing: "A túa letra, a túa liberdade."
+video: "/video/manifiesto-gl.mp4"
+poster: "/video/manifiesto-gl.jpg"
+video_h: "/video/manifiesto-gl-h.mp4"
+poster_h: "/video/manifiesto-gl-h.jpg"
 ---
 
 **A túa letra é túa.** Ti decides onde vive e con quen a compartes. Por iso OwnFonts é software libre: unha ferramenta común que calquera pode usar, estudar, mellorar, compartir e instalar no seu propio servidor.

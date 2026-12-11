@@ -4,6 +4,10 @@ description: "OwnFonts が自由ソフトウェアである理由：自由、デ
 layout: "manifiesto"
 translation_note: false
 closing: "あなたの文字、あなたの自由。"
+video: "/video/manifiesto-ja.mp4"
+poster: "/video/manifiesto-ja.jpg"
+video_h: "/video/manifiesto-ja-h.mp4"
+poster_h: "/video/manifiesto-ja-h.jpg"
 ---
 
 **あなたの文字はあなたのもの。** どこに置き、誰と共有するかはあなたが決めます。だから OwnFonts は自由ソフトウェアです。誰もが使い、学び、改良し、共有し、自分のサーバーで動かせる、みんなの道具です。

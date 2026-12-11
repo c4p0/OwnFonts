@@ -27,3 +27,7 @@ storage/
 # Caché de compilación local (CACHE_DIR=./.cache)
 .cache/
 /dist/
+
+# Videos del sitio (pesados): no se versionan ni se publican; se suben al servidor
+# aparte (static/video/ en /opt/ownfonts) y Hugo los copia al compilar
+/static/video/*.mp4

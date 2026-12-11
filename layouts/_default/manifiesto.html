@@ -7,8 +7,26 @@
         <h1 class="mb-4">{{ .Title }}</h1>
         {{ with .Params.video }}
         <div class="manifesto-video mb-4">
-          <video src="{{ . | relURL }}" {{ with $.Params.poster }}poster="{{ . | relURL }}"{{ end }} controls playsinline preload="none"></video>
+          <video id="manifestoVideo" src="{{ . | relURL }}" {{ with $.Params.poster }}poster="{{ . | relURL }}"{{ end }}
+            {{ with $.Params.video_h }}data-src-h="{{ . | relURL }}"{{ end }} {{ with $.Params.poster_h }}data-poster-h="{{ . | relURL }}"{{ end }}
+            controls playsinline preload="none"></video>
         </div>
+        {{ if $.Params.video_h }}
+        <script>
+          // Ordenador (ratón), aunque la ventana sea estrecha o alta, o pantalla táctil ancha
+          // y apaisada (tableta girada): versión horizontal. Teléfono: la vertical.
+          // preload="none": aún no se ha descargado nada del video.
+          (function () {
+            var v = document.getElementById('manifestoVideo'), mm = window.matchMedia;
+            var desktop = mm && (mm('(hover: hover) and (pointer: fine)').matches || mm('(min-width: 768px) and (orientation: landscape)').matches);
+            if (v && desktop) {
+              v.poster = v.dataset.posterH || '';
+              v.src = v.dataset.srcH;
+              v.classList.add('is-h');
+            }
+          })();
+        </script>
+        {{ end }}
         {{ end }}
         {{ .Content }}
         {{ with .Params.closing }}<p class="manifesto-end">{{ . }}</p>{{ end }}

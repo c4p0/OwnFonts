@@ -4,6 +4,10 @@ description: "为什么 OwnFonts 是自由软件：自由、数字主权、隐�
 layout: "manifiesto"
 translation_note: false
 closing: "你的笔迹，你的自由。"
+video: "/video/manifiesto-zh.mp4"
+poster: "/video/manifiesto-zh.jpg"
+video_h: "/video/manifiesto-zh-h.mp4"
+poster_h: "/video/manifiesto-zh-h.jpg"
 ---
 
 **你的笔迹属于你。** 它存放在哪里、与谁分享，由你决定。所以 OwnFonts 是自由软件：一个人人都可以使用、研究、改进、分享并部署在自己服务器上的共同工具。

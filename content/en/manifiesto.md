@@ -4,6 +4,10 @@ description: "Why OwnFonts is free software: freedom, digital sovereignty, priva
 layout: "manifiesto"
 translation_note: false
 closing: "Your handwriting, your freedom."
+video: "/video/manifiesto-en.mp4"
+poster: "/video/manifiesto-en.jpg"
+video_h: "/video/manifiesto-en-h.mp4"
+poster_h: "/video/manifiesto-en-h.jpg"
 ---
 
 **Your handwriting is yours.** You decide where it lives and who you share it with. That is why OwnFonts is free software: a shared tool that anyone can use, study, improve, share and run on their own server.
