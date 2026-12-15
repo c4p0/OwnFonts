@@ -2,14 +2,14 @@
 title: "Conditions générales"
 description: "Conditions d’utilisation, confidentialité et licences d’OwnFonts."
 layout: "legal"
-updated: "10 décembre 2026"
+updated: "15 décembre 2026"
 ---
 
 OwnFonts (https://ownfonts.org) est un service gratuit et expérimental, 100 % logiciel libre ([AGPLv3](#licencia)), pour créer des polices à partir de votre écriture. En l’utilisant, vous acceptez ces conditions. Si vous n’êtes pas d’accord, ne l’utilisez pas.
 
 ## 1. Responsable et contact {#contacto}
 
-OwnFonts est maintenu par **c4p0** (https://github.com/c4p0). Pour toute question, demande concernant vos données ou licence commerciale, ouvrez un ticket dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues).
+OwnFonts est maintenu par **c4p0** (https://github.com/c4p0). Pour toute question ou demande concernant vos données, ouvrez un ticket dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues).
 
 Les tickets GitHub sont **publics** : n'y écrivez ni votre e-mail ni d'autres données personnelles. Indiquez votre nom affiché sur OwnFonts et nous vous expliquerons comment poursuivre en privé.
 
@@ -42,9 +42,9 @@ Nous pouvons retirer du contenu et fermer les comptes qui ne respectent pas ces 
 
 Pour partager une police, vous avez besoin d’un compte. En la partageant :
 
-- Vous la publiez sous la licence **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.fr)** : tout le monde peut l’utiliser, la modifier et la redistribuer, y compris à des fins commerciales, à condition de vous citer comme auteur. Vous êtes cité par votre **nom affiché**, pas par votre e-mail.
+- Vous choisissez sa licence libre : la **[SIL Open Font License 1.1](https://openfontlicense.org)** (par défaut), qui permet de l’utiliser, de la modifier et de la redistribuer, y compris à des fins commerciales, mais pas de la vendre seule, et impose de renommer les versions modifiées ; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)**, qui la verse dans le domaine public sans conditions ; ou **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)**, qui permet tout usage à condition de vous citer comme auteur. Vous êtes cité par votre **nom affiché**, pas par votre e-mail. La licence est inscrite dans les fichiers de la police. Les polices partagées avant le 15 décembre 2026 conservent la licence CC BY 4.0.
 - Elle apparaît dans l’outil d’essai et dans la liste de la communauté, et peut être téléchargée. Elle n’expire pas.
-- Vous pouvez la **retirer** quand vous voulez depuis la liste de la communauté. Elle ne sera plus sur OwnFonts, mais la licence CC BY 4.0 **ne peut pas être révoquée** pour ceux qui l’ont déjà obtenue.
+- Vous pouvez la **retirer** quand vous voulez depuis la liste de la communauté. Elle ne sera plus sur OwnFonts, mais sa licence **ne peut pas être révoquée** pour ceux qui l’ont déjà obtenue.
 - Ne partagez que des polices faites avec votre propre écriture.
 
 ## 6. Polices libres de l’outil d’essai
@@ -55,7 +55,7 @@ Les polices d'exemple de l'outil d'essai appartiennent à leurs auteurs et sont 
 
 - Vous pouvez créer un compte avec un e-mail et un mot de passe, ou vous connecter avec Google.
 - Vous êtes responsable de la sécurité de votre mot de passe.
-- Pour supprimer votre compte, demandez-le dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues). Après la suppression, vos polices partagées peuvent rester publiées sous CC BY 4.0, sauf si vous les retirez avant.
+- Pour supprimer votre compte, demandez-le dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues). Après la suppression, vos polices partagées peuvent rester publiées sous leur licence, sauf si vous les retirez avant.
 - Pour créer un compte, vous devez avoir l'âge minimum exigé par la loi de votre pays pour accepter vous-même ces conditions ou, à défaut, l'autorisation de vos parents ou tuteurs.
 
 ## 8. Confidentialité {#privacidad}
@@ -80,7 +80,7 @@ Nous ne traitons que les données nécessaires au fonctionnement du service :
 
 ## 9. Code source et licence {#licencia}
 
-Le code d’OwnFonts est un logiciel libre sous **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Il est aussi proposé sous **licence commerciale** à qui veut l’utiliser sans les obligations de l’AGPL (par exemple, dans un produit propriétaire) ; demandez-la dans le [dépôt](https://github.com/c4p0/OwnFonts). Le thème du site (Kross, de Themefisher) est sous licence MIT.
+Le code d’OwnFonts est un logiciel libre sous **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Le thème du site (Kross, de Themefisher) est sous licence MIT.
 
 **Logiciels tiers.** OwnFonts s'appuie sur ces projets libres, chacun sous sa propre licence. Sur le serveur : Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licence ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Dans le navigateur : Bootstrap, Swiper, Shuffle, opentype.js (licence MIT).
 

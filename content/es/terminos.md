@@ -2,14 +2,14 @@
 title: "Términos y condiciones"
 description: "Condiciones de uso, privacidad y licencias de OwnFonts."
 layout: "legal"
-updated: "10 de diciembre de 2026"
+updated: "15 de diciembre de 2026"
 ---
 
 OwnFonts (https://ownfonts.org) es un servicio gratuito y experimental, 100 % software libre ([AGPLv3](#licencia)), para crear fuentes tipográficas a partir de tu letra. Al usarlo aceptas estas condiciones. Si no estás de acuerdo, no lo uses.
 
 ## 1. Responsable y contacto {#contacto}
 
-OwnFonts lo mantiene **c4p0** (https://github.com/c4p0). Para cualquier consulta, solicitud sobre tus datos o licencias comerciales, abre una incidencia en el [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues).
+OwnFonts lo mantiene **c4p0** (https://github.com/c4p0). Para cualquier consulta o solicitud sobre tus datos, abre una incidencia en el [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues).
 
 Las incidencias de GitHub son **públicas**: no escribas en ellas tu email ni otros datos personales. Indica tu nombre visible en OwnFonts y te explicaremos cómo seguir en privado.
 
@@ -42,9 +42,9 @@ Podemos retirar contenido y cerrar cuentas que incumplan estas normas.
 
 Para compartir una fuente necesitas una cuenta. Al compartirla:
 
-- La publicas bajo la licencia **[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es)**: cualquiera puede usarla, modificarla y redistribuirla, también con fines comerciales, siempre que te cite como autor. Se te cita con tu **nombre visible**, no con tu email.
+- Eliges su licencia libre: la **[SIL Open Font License 1.1](https://openfontlicense.org)** (por defecto), que permite usarla, modificarla y redistribuirla, también con fines comerciales, aunque no venderla sola, y exige cambiar el nombre de las versiones modificadas; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es)**, que la dedica al dominio público sin condiciones; o **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)**, que permite cualquier uso siempre que te citen como autor. Se te cita con tu **nombre visible**, no con tu email. La licencia queda grabada en los archivos de la fuente. Las fuentes compartidas antes del 15 de diciembre de 2026 mantienen la licencia CC BY 4.0.
 - Aparece en el probador y en la lista de la comunidad, y se puede descargar. No caduca.
-- Puedes **quitarla** cuando quieras desde la lista de la comunidad. Dejará de estar en OwnFonts, pero la licencia CC BY 4.0 **no se puede revocar** para quien ya la haya obtenido.
+- Puedes **quitarla** cuando quieras desde la lista de la comunidad. Dejará de estar en OwnFonts, pero su licencia **no se puede revocar** para quien ya la haya obtenido.
 - Solo comparte fuentes hechas con tu propia letra.
 
 ## 6. Fuentes libres del probador
@@ -55,7 +55,7 @@ Las fuentes de ejemplo del probador son de sus autores y son **libres**: se dist
 
 - Puedes crear una cuenta con email y contraseña o entrar con Google.
 - Eres responsable de mantener segura tu contraseña.
-- Para borrar tu cuenta, pídelo en el [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues). Al borrarla, tus fuentes compartidas pueden seguir publicadas bajo CC BY 4.0, salvo que las quites antes.
+- Para borrar tu cuenta, pídelo en el [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues). Al borrarla, tus fuentes compartidas pueden seguir publicadas bajo su licencia, salvo que las quites antes.
 - Para crear una cuenta debes tener la edad mínima que exija la ley de tu país para aceptar estas condiciones o, si no la tienes, el permiso de tus padres o tutores.
 
 ## 8. Privacidad {#privacidad}
@@ -80,7 +80,7 @@ Tratamos solo los datos necesarios para que el servicio funcione:
 
 ## 9. Código fuente y licencia {#licencia}
 
-El código de OwnFonts es software libre bajo la **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. También se ofrece bajo **licencia comercial** para quien quiera usarlo sin las obligaciones de la AGPL (por ejemplo, en un producto de código cerrado); pídela en el [repositorio](https://github.com/c4p0/OwnFonts). El tema del sitio (Kross, de Themefisher) tiene licencia MIT.
+El código de OwnFonts es software libre bajo la **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. El tema del sitio (Kross, de Themefisher) tiene licencia MIT.
 
 **Software de terceros.** OwnFonts se apoya en estos proyectos libres, cada uno con su propia licencia. En el servidor: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licencia ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). En el navegador: Bootstrap, Swiper, Shuffle, opentype.js (licencia MIT).
 

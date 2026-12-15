@@ -2,14 +2,14 @@
 title: "Terms and conditions"
 description: "Terms of use, privacy and licensing of OwnFonts."
 layout: "legal"
-updated: "December 10, 2026"
+updated: "December 15, 2026"
 ---
 
 OwnFonts (https://ownfonts.org) is a free and experimental service, 100% free software ([AGPLv3](#licencia)), for creating fonts from your handwriting. By using it you accept these terms. If you do not agree, do not use it.
 
 ## 1. Owner and contact {#contacto}
 
-OwnFonts is maintained by **c4p0** (https://github.com/c4p0). For any question, request about your data or commercial licensing, open an issue in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues).
+OwnFonts is maintained by **c4p0** (https://github.com/c4p0). For any question or request about your data, open an issue in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues).
 
 GitHub issues are **public**: do not write your email or other personal data in them. Give your display name on OwnFonts and we will explain how to continue privately.
 
@@ -42,9 +42,9 @@ We may remove content and close accounts that break these rules.
 
 You need an account to share a font. When you share it:
 
-- You publish it under the **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.en)** license: anyone may use, modify and redistribute it, including for commercial purposes, as long as they credit you as the author. You are credited with your **display name**, not your email.
+- You choose its free license: the **[SIL Open Font License 1.1](https://openfontlicense.org)** (default), which allows anyone to use, modify and redistribute it, including for commercial purposes, but not to sell it on its own, and requires modified versions to be renamed; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)**, which dedicates it to the public domain with no conditions; or **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)**, which allows any use as long as you are credited as the author. You are credited with your **display name**, not your email. The license is recorded in the font files. Fonts shared before December 15, 2026 keep the CC BY 4.0 license.
 - It appears in the font tester and in the community list, and it can be downloaded. It does not expire.
-- You can **remove it** at any time from the community list. It will no longer be on OwnFonts, but the CC BY 4.0 license **cannot be revoked** for anyone who has already obtained it.
+- You can **remove it** at any time from the community list. It will no longer be on OwnFonts, but its license **cannot be revoked** for anyone who has already obtained it.
 - Only share fonts made with your own handwriting.
 
 ## 6. Free fonts in the tester
@@ -55,7 +55,7 @@ The sample fonts in the tester belong to their authors and are **free**: they ar
 
 - You can create an account with an email and password or sign in with Google.
 - You are responsible for keeping your password safe.
-- To delete your account, ask in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues). Once it is deleted, your shared fonts may remain published under CC BY 4.0 unless you remove them first.
+- To delete your account, ask in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues). Once it is deleted, your shared fonts may remain published under their license unless you remove them first.
 - To create an account you must be old enough under the law of your country to accept these terms yourself or, if you are not, have the permission of your parents or guardians.
 
 ## 8. Privacy {#privacidad}
@@ -80,7 +80,7 @@ We only process the data needed for the service to work:
 
 ## 9. Source code and license {#licencia}
 
-The OwnFonts code is free software under the **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. It is also offered under a **commercial license** for anyone who wants to use it without the obligations of the AGPL (for example, in a closed-source product); request it in the [repository](https://github.com/c4p0/OwnFonts). The site theme (Kross, by Themefisher) is MIT-licensed.
+The OwnFonts code is free software under the **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. The site theme (Kross, by Themefisher) is MIT-licensed.
 
 **Third-party software.** OwnFonts relies on these free software projects, each under its own license. On the server: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick License), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). In the browser: Bootstrap, Swiper, Shuffle, opentype.js (MIT license).
 

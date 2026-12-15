@@ -163,7 +163,9 @@ const fontExists = name => [PATHS.fonts, PATHS.community, PATHS.private].some(di
 const isShared = name => !!loadCommunity()[name];
 const editor = require('./editor')({
   fonts: PATHS.fonts, community: PATHS.community, privateDir: PATHS.private, fontExists, isShared, pdfPageToPng, pdfPageCount,
-  ownfontsDir: PATHS.ownfonts, keepFont: (name, owner) => keepFont(name, owner)
+  ownfontsDir: PATHS.ownfonts, keepFont: (name, owner) => keepFont(name, owner),
+  // Al guardar una compartida, el editor regenera los archivos: se vuelve a grabar la licencia
+  onFontSaved: name => { if (isShared(name)) stampLicense(name); }
 });
 app.use('/api/editor', stats.editorActions, editor.router);
 
@@ -238,6 +240,28 @@ setTimeout(() => editor.purgeDocs(fontExists), 60 * 1000).unref();
 const COMMUNITY_FILE = path.join(auth.DATA_DIR, 'community.json');
 const loadCommunity = () => auth.readJson(COMMUNITY_FILE, {});
 const saveCommunity = data => auth.writeJson(COMMUNITY_FILE, data);
+
+// Licencias libres que elige quien comparte una fuente (por defecto, la OFL).
+// Las fuentes compartidas antes de poder elegir siguen con CC BY 4.0.
+const LICENSES = {
+  ofl: { name: 'OFL 1.1', url: 'https://openfontlicense.org' },
+  cc0: { name: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  'cc-by': { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
+};
+const pickLicense = value => (Object.hasOwn(LICENSES, value) ? value : 'ofl');
+const licenseOf = entry => entry?.license || 'cc-by';
+// Graba la licencia y el autor en los archivos de una fuente compartida
+const stampLicense = name => new Promise(resolve => {
+  const entry = loadCommunity()[name];
+  if (!entry) return resolve();
+  const author = auth.loadUsers().find(u => u.id === entry.owner)?.name || 'the author';
+  const files = ['ttf', 'otf', 'woff2'].map(ext => path.join(PATHS.community, `${name}.${ext}`)).filter(f => fs.existsSync(f));
+  if (!files.length) return resolve();
+  execFile('python3', [path.join(PATHS.ownfonts, 'license_mark.py'), licenseOf(entry), author, ...files], { timeout: 60000 }, (err, stdout, stderr) => {
+    if (err) console.error(`No se pudo grabar la licencia de ${name}:`, String(stderr).slice(-300) || err.message);
+    resolve();
+  });
+});
 
 // Fuentes guardadas en la cuenta: { nombre: { owner: userId, created } }
 const PRIVATE_FILE = path.join(auth.DATA_DIR, 'private.json');
@@ -364,7 +388,7 @@ const removeTemp = tempFiles => {
 };
 
 // Convierte las entradas a una PNG por página y genera la fuente
-const processJob = async (id, template, files, pdfPages, fontName, owner, keep, tempFiles, statsCtx) => {
+const processJob = async (id, template, files, pdfPages, fontName, owner, keep, tempFiles, statsCtx, license) => {
   const share = !!owner && !keep;
   const started = Date.now();
   const statsBase = { tpl: template.id, input: files.some(isPdf) ? 'pdf' : 'imagen', pages: template.pages };
@@ -405,8 +429,9 @@ const processJob = async (id, template, files, pdfPages, fontName, owner, keep, 
         auth.moveFile(path.join(PATHS.fonts, `${cleanFontName}.${ext}`), path.join(PATHS.community, `${cleanFontName}.${ext}`));
       }
       const community = loadCommunity();
-      community[cleanFontName] = { owner, created: new Date().toISOString() };
+      community[cleanFontName] = { owner, created: new Date().toISOString(), license };
       saveCommunity(community);
+      await stampLicense(cleanFontName);
     }
     // El proyecto de FontForge (.sfd) pasa al editor (fuera de public/): es el
     // origen de los ajustes de espaciado; quien generó la fuente recibe el token
@@ -431,6 +456,7 @@ const processJob = async (id, template, files, pdfPages, fontName, owner, keep, 
         fontUrl: `${base}/${fontFile}`,
         downloadUrl: dl(fontFile),
         shared: share,
+        license: share ? license : undefined,
         kept,                           // guardada en la cuenta (privada, sin caducidad)
         keepFailed: keep && !kept ? msg('my_quota', { max: MAX_PRIVATE }) : undefined,
         edit,                           // { id, token } para el editor
@@ -524,7 +550,7 @@ app.post('/upload', auth.sameOrigin, handleUpload, async (req, res) => {
     jobs.set(id, { status: 'processing', updated: Date.now(), fontName });
     stats.jobsGauge([...jobs.values()].filter(j => j.status === 'processing').length);
     queued = true;
-    processJob(id, template, files, pdfPages, fontName, share || keep ? req.user.id : null, keep, tempFiles, statsCtx);
+    processJob(id, template, files, pdfPages, fontName, share || keep ? req.user.id : null, keep, tempFiles, statsCtx, pickLicense(req.body.license));
 
     res.status(202).json({ success: true, status: 'processing', jobId: id, statusUrl: `/status/${id}` });
 
@@ -563,9 +589,11 @@ app.get('/community-fonts', (req, res) => {
         const name = n.replace(/\.ttf$/, '');
         const has = ext => fs.existsSync(path.join(PATHS.community, `${name}.${ext}`));
         const owner = community[name]?.owner;
+        const license = licenseOf(community[name]);
         return {
           name,
           author: users.get(owner)?.name || null,
+          license: { key: license, ...LICENSES[license] },
           canDelete: !!req.user && (admin || owner === req.user.id),
           created: fs.statSync(path.join(PATHS.community, n)).mtimeMs,
           // ?v= cambia al guardar ajustes en el editor (evita la caché)
@@ -650,8 +678,8 @@ app.delete('/api/my-fonts/:name', auth.sameOrigin, auth.requireUser, (req, res) 
   res.json({ success: true });
 });
 
-// Compartir con la comunidad una fuente guardada (pasa a CC BY 4.0)
-app.post('/api/my-fonts/:name/share', auth.sameOrigin, auth.requireUser, (req, res) => {
+// Compartir con la comunidad una fuente guardada, con la licencia libre elegida
+app.post('/api/my-fonts/:name/share', auth.sameOrigin, auth.requireUser, async (req, res) => {
   const name = req.params.name;
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(name) || !privateOf(req, name)) {
     return res.status(404).json({ success: false, error: msg('font_not_found') });
@@ -660,11 +688,12 @@ app.post('/api/my-fonts/:name/share', auth.sameOrigin, auth.requireUser, (req, r
   const shareCtx = stats.context(req);
   if (shareCtx) stats.record({ type: 'ed', ...shareCtx, action: 'compartir' });
   const community = loadCommunity();
-  community[name] = { owner: req.user.id, created: new Date().toISOString() };
+  community[name] = { owner: req.user.id, created: new Date().toISOString(), license: pickLicense(req.body?.license) };
   saveCommunity(community);
   const list = loadPrivate();
   delete list[name];
   savePrivate(list);
+  await stampLicense(name);
   res.json({ success: true });
 });
 

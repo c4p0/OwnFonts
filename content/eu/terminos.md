@@ -2,14 +2,14 @@
 title: "Baldintzak"
 description: "OwnFontsen erabilera-baldintzak, pribatutasuna eta lizentziak."
 layout: "legal"
-updated: "2026ko abenduaren 10a"
+updated: "2026ko abenduaren 15a"
 ---
 
 OwnFonts (https://ownfonts.org) zerbitzu doakoa eta esperimentala da, % 100 software librea ([AGPLv3](#licencia)), zure letratik letra-tipoak sortzeko. Erabiltzean baldintza hauek onartzen dituzu. Ados ez bazaude, ez erabili.
 
 ## 1. Arduraduna eta harremana {#contacto}
 
-OwnFonts **c4p0**-k mantentzen du (https://github.com/c4p0). Edozein kontsulta, zure datuei buruzko eskaera edo lizentzia komertzialetarako, ireki intzidentzia bat [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues).
+OwnFonts **c4p0**-k mantentzen du (https://github.com/c4p0). Edozein kontsulta edo zure datuei buruzko eskaeratarako, ireki intzidentzia bat [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues).
 
 GitHub-eko intzidentziak **publikoak** dira: ez idatzi bertan zure posta elektronikoa edo beste datu pertsonalik. Adierazi OwnFonts-en duzun izen ikusgaia, eta pribatuan nola jarraitu azalduko dizugu.
 
@@ -42,9 +42,9 @@ Arau hauek betetzen ez dituzten edukiak kendu eta kontuak itxi ditzakegu.
 
 Letra-tipo bat partekatzeko kontu bat behar duzu. Partekatzean:
 
-- **[Creative Commons Aitortu 4.0 Nazioartekoa (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.eu)** lizentziarekin argitaratzen duzu: edonork erabili, aldatu eta birbanatu dezake, baita helburu komertzialekin ere, zu egile gisa aipatzen bazaitu. Zure **erakusteko izenarekin** aipatzen zaitugu, ez zure helbide elektronikoarekin.
+- Haren lizentzia librea aukeratzen duzu: **[SIL Open Font License 1.1](https://openfontlicense.org)** (lehenetsia), erabili, aldatu eta birbanatzea ahalbidetzen duena, baita helburu komertzialekin ere, baina ez bakarrik saltzea, eta aldatutako bertsioei izena aldatzea eskatzen duena; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.eu)**, jabari publikoari baldintzarik gabe eskaintzen diona; edo **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.eu)**, edozein erabilera ahalbidetzen duena zu egile gisa aipatzen bazaituzte. Zure **erakusteko izenarekin** aipatzen zaitugu, ez zure helbide elektronikoarekin. Lizentzia letra-tipoaren fitxategietan grabatzen da. 2026ko abenduaren 15a baino lehen partekatutako letra-tipoek CC BY 4.0 lizentzia mantentzen dute.
 - Probatzailean eta komunitatearen zerrendan agertzen da, eta deskarga daiteke. Ez da iraungitzen.
-- Nahi duzunean **kendu** dezakezu komunitatearen zerrendatik. OwnFontsetik desagertuko da, baina CC BY 4.0 lizentzia **ezin da ezeztatu** dagoeneko lortu dutenentzat.
+- Nahi duzunean **kendu** dezakezu komunitatearen zerrendatik. OwnFontsetik desagertuko da, baina haren lizentzia **ezin da ezeztatu** dagoeneko lortu dutenentzat.
 - Partekatu zure letrarekin egindako letra-tipoak bakarrik.
 
 ## 6. Probatzailearen letra-tipo libreak
@@ -55,7 +55,7 @@ Probatzailearen adibide-letra-tipoak haien egileenak dira eta **libreak** dira: 
 
 - Kontu bat sor dezakezu helbide elektronikoarekin eta pasahitzarekin, edo Googlerekin sartu.
 - Zure pasahitza seguru mantentzearen arduraduna zara.
-- Zure kontua ezabatzeko, eskatu [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues). Ezabatzean, zure letra-tipo partekatuek CC BY 4.0 lizentziarekin argitaratuta jarrai dezakete, aurretik kentzen ez badituzu.
+- Zure kontua ezabatzeko, eskatu [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues). Ezabatzean, zure letra-tipo partekatuek beren lizentziarekin argitaratuta jarrai dezakete, aurretik kentzen ez badituzu.
 - Kontu bat sortzeko, zure herrialdeko legeak baldintza hauek zeuk onartzeko eskatzen duen gutxieneko adina izan behar duzu, edo, ez baduzu, gurasoen edo tutoreen baimena.
 
 ## 8. Pribatutasuna {#privacidad}
@@ -80,7 +80,7 @@ Zerbitzuak funtzionatzeko beharrezkoak diren datuak bakarrik tratatzen ditugu:
 
 ## 9. Iturburu-kodea eta lizentzia {#licencia}
 
-OwnFontsen kodea software librea da, **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** lizentziarekin. **Lizentzia komertzialarekin** ere eskaintzen da AGPLren betebeharrik gabe erabili nahi duenarentzat (adibidez, kode itxiko produktu batean); eskatu [biltegian](https://github.com/c4p0/OwnFonts). Gunearen gaiak (Kross, Themefisherrena) MIT lizentzia du.
+OwnFontsen kodea software librea da, **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** lizentziarekin. Gunearen gaiak (Kross, Themefisherrena) MIT lizentzia du.
 
 **Hirugarrenen softwarea.** OwnFonts proiektu libre hauetan oinarritzen da, bakoitza bere lizentziarekin. Zerbitzarian: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick lizentzia), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Nabigatzailean: Bootstrap, Swiper, Shuffle, opentype.js (MIT lizentzia).
 

@@ -446,7 +446,12 @@
       sample.textContent = f.name;
       const meta = document.createElement('span');
       meta.className = 'community-meta';
-      meta.textContent = `${f.author ? `${tf('community_by', { author: f.author })} · ` : ''}CC BY 4.0`;
+      meta.textContent = f.author ? `${tf('community_by', { author: f.author })} · ` : '';
+      if (f.license) {
+        meta.appendChild(Object.assign(document.createElement('a'), {
+          href: f.license.url, target: '_blank', rel: 'noopener', textContent: f.license.name
+        }));
+      }
       li.append(sample, meta);
       const actions = document.createElement('span');
       actions.className = 'community-actions';
@@ -482,6 +487,7 @@
     const share = document.getElementById('shareInput');
     share.disabled = !e.detail;
     if (!e.detail) share.checked = false;
+    document.getElementById('licenseInput').disabled = !share.checked;
     document.getElementById('shareLogin').style.display = e.detail ? 'none' : '';
     window.loadCommunityFonts();
   });
@@ -529,9 +535,16 @@
         actions.appendChild(b);
       };
       if (f.edit) button(tf('my_edit'), 'btn-outline-primary', () => window.ownfontsEditorOpen?.(f.edit));
+      // Licencia libre con la que se compartiría (por defecto, la OFL)
+      const license = Object.assign(document.createElement('select'), { className: 'form-select form-select-sm w-auto d-inline-block' });
+      license.setAttribute('aria-label', tf('share_license_label'));
+      for (const [value, key] of [['ofl', 'lic_ofl'], ['cc0', 'lic_cc0'], ['cc-by', 'lic_ccby']]) license.add(new Option(tf(key), value));
+      actions.appendChild(license);
       button(tf('my_share'), 'btn-outline-success', async () => {
-        if (!confirm(tf('my_share_confirm', { name: f.name }))) return;
-        const r = await fetch(`/api/my-fonts/${encodeURIComponent(f.name)}/share`, { method: 'POST' });
+        if (!confirm(tf('my_share_confirm', { name: f.name, license: { ofl: 'OFL 1.1', cc0: 'CC0 1.0', 'cc-by': 'CC BY 4.0' }[license.value] }))) return;
+        const r = await fetch(`/api/my-fonts/${encodeURIComponent(f.name)}/share`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ license: license.value })
+        });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) alert(d.error || tf('community_remove_fail'));
         window.loadMyFonts();
@@ -557,8 +570,11 @@
   // Compartir y guardar en la cuenta se excluyen: marcar una desmarca la otra
   const onReady = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
   onReady(() => {
-    document.getElementById('shareInput').addEventListener('change', e => { if (e.target.checked) document.getElementById('keepInput').checked = false; });
-    document.getElementById('keepInput').addEventListener('change', e => { if (e.target.checked) document.getElementById('shareInput').checked = false; });
+    document.getElementById('shareInput').addEventListener('change', e => {
+      if (e.target.checked) document.getElementById('keepInput').checked = false;
+      document.getElementById('licenseInput').disabled = !e.target.checked;
+    });
+    document.getElementById('keepInput').addEventListener('change', e => { if (e.target.checked) { document.getElementById('shareInput').checked = false; document.getElementById('licenseInput').disabled = true; } });
   });
 
   // Con sesión se puede guardar la fuente en la cuenta
@@ -631,6 +647,14 @@
               {{ replace $t.share_license "{terms}" ("/terminos/#compartidas" | relLangURL) | safeHTML }}</label>
             <div class="form-text">{{ $t.share_help }}</div>
             <div class="form-text" id="shareLogin">{{ $t.share_login | safeHTML }}</div>
+            <div class="mt-2" id="licenseGroup">
+              <label for="licenseInput" class="form-label small mb-1">{{ $t.share_license_label }}</label>
+              <select class="form-select form-select-sm" id="licenseInput" name="license" disabled>
+                <option value="ofl" selected>{{ $t.lic_ofl }}</option>
+                <option value="cc0">{{ $t.lic_cc0 }}</option>
+                <option value="cc-by">{{ $t.lic_ccby }}</option>
+              </select>
+            </div>
           </div>
           <div class="form-check mb-2">
             <input class="form-check-input" type="checkbox" id="keepInput" name="keep" value="on" disabled>

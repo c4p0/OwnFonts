@@ -2,14 +2,14 @@
 title: "Nutzungsbedingungen"
 description: "Nutzungsbedingungen, Datenschutz und Lizenzen von OwnFonts."
 layout: "legal"
-updated: "10. Dezember 2026"
+updated: "15. Dezember 2026"
 ---
 
 OwnFonts (https://ownfonts.org) ist ein kostenloser und experimenteller Dienst – 100 % freie Software ([AGPLv3](#licencia)) –, mit dem du aus deiner Handschrift Schriften erstellen kannst. Mit der Nutzung akzeptierst du diese Bedingungen. Wenn du nicht einverstanden bist, nutze den Dienst nicht.
 
 ## 1. Verantwortlicher und Kontakt {#contacto}
 
-OwnFonts wird von **c4p0** (https://github.com/c4p0) betrieben. Für Fragen, Anfragen zu deinen Daten oder kommerzielle Lizenzen eröffne ein Issue im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues).
+OwnFonts wird von **c4p0** (https://github.com/c4p0) betrieben. Für Fragen oder Anfragen zu deinen Daten eröffne ein Issue im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues).
 
 GitHub-Issues sind **öffentlich**: Schreibe dort weder deine E-Mail-Adresse noch andere personenbezogene Daten hinein. Gib deinen Anzeigenamen bei OwnFonts an, und wir erklären dir, wie es privat weitergeht.
 
@@ -42,9 +42,9 @@ Wir können Inhalte entfernen und Konten schließen, die gegen diese Regeln vers
 
 Zum Teilen einer Schrift brauchst du ein Konto. Wenn du sie teilst:
 
-- Veröffentlichst du sie unter der Lizenz **[Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de)**: Alle dürfen sie verwenden, bearbeiten und weitergeben, auch kommerziell, solange sie dich als Urheber nennen. Genannt wirst du mit deinem **angezeigten Namen**, nicht mit deiner E-Mail-Adresse.
+- Wählst du ihre freie Lizenz: die **[SIL Open Font License 1.1](https://openfontlicense.org)** (Standard), die Nutzung, Bearbeitung und Weitergabe erlaubt, auch kommerziell, aber nicht den Verkauf der Schrift allein, und verlangt, dass bearbeitete Fassungen umbenannt werden; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de)**, die sie ohne Bedingungen gemeinfrei macht; oder **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)**, die jede Nutzung erlaubt, solange du als Urheber genannt wirst. Genannt wirst du mit deinem **angezeigten Namen**, nicht mit deiner E-Mail-Adresse. Die Lizenz wird in den Schriftdateien gespeichert. Vor dem 15. Dezember 2026 geteilte Schriften behalten die Lizenz CC BY 4.0.
 - Erscheint sie im Schrifttester und in der Community-Liste und kann heruntergeladen werden. Sie läuft nicht ab.
-- Kannst du sie jederzeit über die Community-Liste **entfernen**. Sie ist dann nicht mehr auf OwnFonts, aber die Lizenz CC BY 4.0 **kann nicht widerrufen werden** für alle, die sie bereits erhalten haben.
+- Kannst du sie jederzeit über die Community-Liste **entfernen**. Sie ist dann nicht mehr auf OwnFonts, aber ihre Lizenz **kann nicht widerrufen werden** für alle, die sie bereits erhalten haben.
 - Teile nur Schriften aus deiner eigenen Handschrift.
 
 ## 6. Freie Schriften im Tester
@@ -55,7 +55,7 @@ Die Beispielschriften im Tester gehören ihren Urhebern und sind **frei**: Sie s
 
 - Du kannst ein Konto mit E-Mail-Adresse und Passwort erstellen oder dich mit Google anmelden.
 - Du bist dafür verantwortlich, dein Passwort sicher aufzubewahren.
-- Um dein Konto zu löschen, bitte im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues) darum. Nach dem Löschen können deine geteilten Schriften unter CC BY 4.0 veröffentlicht bleiben, sofern du sie nicht vorher entfernst.
+- Um dein Konto zu löschen, bitte im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues) darum. Nach dem Löschen können deine geteilten Schriften unter ihrer Lizenz veröffentlicht bleiben, sofern du sie nicht vorher entfernst.
 - Um ein Konto zu erstellen, musst du das Mindestalter haben, das das Recht deines Landes verlangt, um diese Bedingungen selbst zu akzeptieren, oder andernfalls die Erlaubnis deiner Eltern oder Erziehungsberechtigten.
 
 ## 8. Datenschutz {#privacidad}
@@ -80,7 +80,7 @@ Wir verarbeiten nur die Daten, die für den Betrieb des Dienstes nötig sind:
 
 ## 9. Quellcode und Lizenz {#licencia}
 
-Der Code von OwnFonts ist freie Software unter der **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Er wird außerdem unter einer **kommerziellen Lizenz** angeboten, für alle, die ihn ohne die Pflichten der AGPL nutzen möchten (zum Beispiel in einem Closed-Source-Produkt); frage sie im [Repository](https://github.com/c4p0/OwnFonts) an. Das Theme der Website (Kross von Themefisher) steht unter der MIT-Lizenz.
+Der Code von OwnFonts ist freie Software unter der **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Das Theme der Website (Kross von Themefisher) steht unter der MIT-Lizenz.
 
 **Software von Drittanbietern.** OwnFonts baut auf diesen freien Projekten auf, jedes mit seiner eigenen Lizenz. Auf dem Server: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick-Lizenz), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Im Browser: Bootstrap, Swiper, Shuffle, opentype.js (MIT-Lizenz).
 

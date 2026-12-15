@@ -4,6 +4,10 @@
 <!-- responsive meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
 
+<!-- opengraph y twitter card: al principio, antes de los scripts y estilos grandes,
+     para los lectores de vista previa que solo leen el comienzo de la página -->
+{{ partial "basic-seo.html" . }}
+
 <!-- theme meta -->
 <meta name="theme-name" content="kross-hugo" />
 <!-- OwnFonts - tipografías hechas a mano, de c4p0. Aviso de origen obligatorio (LICENSING.md) -->
@@ -38,10 +42,6 @@
 
 <!-- site verifications -->
 {{ partialCached "site-verifications.html" . }}
-
-
-<!-- opengraph and twitter card -->
-{{ partial "basic-seo.html" . }}
 
 
 <!-- custom script -->

@@ -48,7 +48,7 @@ empaquetadas (beta) están en las *releases* del repositorio, generadas con
 
 ## Licencia
 
-Doble licencia: [AGPL-3.0](LICENSE) o licencia comercial del autor. Con la AGPL hay que
+[AGPL-3.0-only](LICENSE), sin licencia comercial ni privativa. Hay que
 conservar los avisos de autoría (pie «Hecho con OwnFonts», marca de las fuentes
 generadas y huella de la obra): ver «Términos adicionales» en LICENSING.md. Detalles y
 componentes de terceros en [LICENSING.md](LICENSING.md).

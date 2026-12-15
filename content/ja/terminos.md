@@ -2,14 +2,14 @@
 title: "利用規約"
 description: "OwnFonts の利用条件、プライバシー、ライセンス。"
 layout: "legal"
-updated: "2026年12月10日"
+updated: "2026年12月15日"
 ---
 
 OwnFonts（https://ownfonts.org）は、手書き文字からフォントを作成できる無料の試験的なサービスで、100% フリーソフトウェア（[AGPLv3](#licencia)）です。本サービスを利用することで、本規約に同意したものとみなされます。同意できない場合は利用しないでください。
 
 ## 1. 運営者と連絡先 {#contacto}
 
-OwnFonts は **c4p0**（https://github.com/c4p0）が運営しています。ご質問、個人データに関するご依頼、商用ライセンスについては、[OwnFonts のリポジトリ](https://github.com/c4p0/OwnFonts/issues)で Issue を作成してください。
+OwnFonts は **c4p0**（https://github.com/c4p0）が運営しています。ご質問や個人データに関するご依頼は、[OwnFonts のリポジトリ](https://github.com/c4p0/OwnFonts/issues)で Issue を作成してください。
 
 GitHub の issue は**公開**されます。メールアドレスなどの個人情報は書かないでください。OwnFonts の表示名を書いていただければ、非公開でやり取りする方法をご案内します。
 
@@ -42,9 +42,9 @@ GitHub の issue は**公開**されます。メールアドレスなどの個�
 
 フォントを共有するにはアカウントが必要です。共有すると、
 
-- フォントは **[クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.ja)** ライセンスで公開されます。あなたを作者として表示すれば、商用を含め誰でも利用・改変・再配布できます。表示されるのはメールアドレスではなく**表示名**です。
+- 自由なライセンスを選べます：**[SIL Open Font License 1.1](https://openfontlicense.org)**（既定）は、商用を含む利用・改変・再配布を認めますが、フォント単体の販売は認めず、改変版には別の名前を付ける必要があります。**[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja)** は条件なしでパブリックドメインに提供します。**[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)** は、あなたを作者として表示すればどんな利用も認めます。表示されるのはメールアドレスではなく**表示名**です。ライセンスはフォントファイルに記録されます。2026年12月15日より前に共有されたフォントは CC BY 4.0 のままです。
 - フォントテスターとコミュニティの一覧に表示され、ダウンロードできるようになります。期限はありません。
-- コミュニティの一覧からいつでも**削除**できます。OwnFonts からは消えますが、すでに入手した人に対する CC BY 4.0 ライセンスは**取り消せません**。
+- コミュニティの一覧からいつでも**削除**できます。OwnFonts からは消えますが、すでに入手した人に対する ライセンスは**取り消せません**。
 - 共有するのは自分の手書き文字で作ったフォントだけにしてください。
 
 ## 6. テスターのフリーフォント
@@ -55,7 +55,7 @@ GitHub の issue は**公開**されます。メールアドレスなどの個�
 
 - メールアドレスとパスワードでアカウントを作成するか、Google でログインできます。
 - パスワードの管理はご自身の責任で行ってください。
-- アカウントを削除したい場合は、[OwnFonts のリポジトリ](https://github.com/c4p0/OwnFonts/issues)でご依頼ください。削除後も、事前に削除しなかった共有フォントは CC BY 4.0 で公開されたままになることがあります。
+- アカウントを削除したい場合は、[OwnFonts のリポジトリ](https://github.com/c4p0/OwnFonts/issues)でご依頼ください。削除後も、事前に削除しなかった共有フォントはそのライセンスで公開されたままになることがあります。
 - アカウントを作成するには、お住まいの国の法律でこの規約に自分で同意できる年齢に達しているか、そうでない場合は保護者の許可が必要です。
 
 ## 8. プライバシー {#privacidad}
@@ -80,7 +80,7 @@ GitHub の issue は**公開**されます。メールアドレスなどの個�
 
 ## 9. ソースコードとライセンス {#licencia}
 
-OwnFonts のコードは **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** のフリーソフトウェアです。AGPL の義務を負わずに利用したい場合（クローズドソースの製品に組み込む場合など）のために**商用ライセンス**も提供しています。[リポジトリ](https://github.com/c4p0/OwnFonts)でお問い合わせください。サイトのテーマ（Themefisher の Kross）は MIT ライセンスです。
+OwnFonts のコードは **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** のフリーソフトウェアです。サイトのテーマ（Themefisher の Kross）は MIT ライセンスです。
 
 **サードパーティ製ソフトウェア。** OwnFonts は次の自由ソフトウェアを利用しています（それぞれ独自のライセンス）。サーバー：Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick ライセンス), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL)。ブラウザー：Bootstrap, Swiper, Shuffle, opentype.js（MIT ライセンス）。
 

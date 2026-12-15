@@ -2,14 +2,14 @@
 title: "条款与条件"
 description: "OwnFonts 的使用条款、隐私和许可。"
 layout: "legal"
-updated: "2026年12月10日"
+updated: "2026年12月15日"
 ---
 
 OwnFonts（https://ownfonts.org）是一项免费的实验性服务，100% 自由软件（[AGPLv3](#licencia)），用于根据你的手写字体制作字体。使用本服务即表示你接受这些条款。如果你不同意，请不要使用。
 
 ## 1. 负责人与联系方式 {#contacto}
 
-OwnFonts 由 **c4p0**（https://github.com/c4p0）维护。如有任何疑问、关于你的数据的请求或商业许可需求，请在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中提交 issue。
+OwnFonts 由 **c4p0**（https://github.com/c4p0）维护。如有任何疑问或关于你的数据的请求，请在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中提交 issue。
 
 GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子邮箱或其他个人信息。请提供你在 OwnFonts 的显示名称，我们会说明如何私下继续沟通。
 
@@ -42,9 +42,9 @@ GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子�
 
 分享字体需要账户。分享时：
 
-- 你以 **[知识共享 署名 4.0 国际（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)** 许可发布它：任何人都可以使用、修改和再发布，包括用于商业目的，只要注明你是作者。署名使用你的**显示名称**，而不是你的电子邮件。
+- 你可以选择它的自由许可：**[SIL 开放字体许可 1.1](https://openfontlicense.org)**（默认），允许使用、修改和再发布，包括用于商业目的，但不得单独出售字体，修改版本须改名；**[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans)**，无条件地将其贡献到公共领域；或 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)**，只要注明你是作者即可任意使用。署名使用你的**显示名称**，而不是你的电子邮件。许可会记录在字体文件中。2026年12月15日之前分享的字体保留 CC BY 4.0 许可。
 - 字体会出现在试用区和社区列表中，并可下载。它不会过期。
-- 你可以随时在社区列表中**移除**它。它将不再出现在 OwnFonts 上，但对已经获得它的人，CC BY 4.0 许可**无法撤回**。
+- 你可以随时在社区列表中**移除**它。它将不再出现在 OwnFonts 上，但对已经获得它的人，其许可**无法撤回**。
 - 只分享用你自己的手写字迹制作的字体。
 
 ## 6. 试用区的免费字体
@@ -55,7 +55,7 @@ GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子�
 
 - 你可以用电子邮件和密码创建账户，或使用 Google 登录。
 - 你有责任保管好自己的密码。
-- 如需删除账户，请在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中提出。删除后，你分享的字体可能继续以 CC BY 4.0 发布，除非你事先移除。
+- 如需删除账户，请在 [OwnFonts 代码库](https://github.com/c4p0/OwnFonts/issues)中提出。删除后，你分享的字体可能继续以其许可发布，除非你事先移除。
 - 创建账户时，你须达到所在国家法律规定的可自行接受本条款的最低年龄；如未达到，须获得父母或监护人的许可。
 
 ## 8. 隐私 {#privacidad}
@@ -80,7 +80,7 @@ GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子�
 
 ## 9. 源代码与许可 {#licencia}
 
-OwnFonts 的代码是自由软件，采用 **[GNU Affero 通用公共许可证 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**。对于希望在不承担 AGPL 义务的情况下使用它的人（例如用于闭源产品），也提供**商业许可**；请在[代码库](https://github.com/c4p0/OwnFonts)中申请。网站主题（Themefisher 的 Kross）采用 MIT 许可证。
+OwnFonts 的代码是自由软件，采用 **[GNU Affero 通用公共许可证 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**。网站主题（Themefisher 的 Kross）采用 MIT 许可证。
 
 **第三方软件。** OwnFonts 使用以下自由软件项目，各自遵循其许可证。服务器端：Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick 许可证), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL)。浏览器端：Bootstrap, Swiper, Shuffle, opentype.js（MIT 许可证）。
 
