@@ -45,9 +45,11 @@ def mark(path, key, author, keep_copyright=False):
     line = copyright_line(key, author)
     if keep_copyright:
         original = name.getDebugName(0)
-        # Volver a guardar no repite el aviso: se parte del original
-        if original and ' (modifications). ' in original:
-            original = original.split(' (modifications). ', 1)[1]
+        # Volver a grabar el mismo archivo no repite el aviso (pero se conserva
+        # la cadena de autores si la original ya era una versión modificada)
+        prefix = f'{line} (modifications). '
+        while original and original.startswith(prefix):
+            original = original[len(prefix):]
         if original:
             line = f'{line} (modifications). {original}'
     texts = {0: line, 13: description, 14: url}

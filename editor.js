@@ -259,7 +259,7 @@ const addonError = (output, kind) => {
   return msg(`${p}_read`);
 };
 
-module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont, onFontSaved, pdfPageToPng, pdfPageCount, ownfontsDir, freeFonts = [], freeDir }) => {
+module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont, onFontSaved, pdfPageToPng, pdfPageCount, ownfontsDir, freeFonts = [], freeDir, communityFont = () => null }) => {
   const router = express.Router();
   // Licencia de una fuente libre del probador, como clave de LICENSES (server.js)
   const freeLicense = f => (/apache/i.test(f.license) ? 'apache' : 'ofl');
@@ -380,26 +380,41 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     const now = Date.now();
     const list = (freeHits.get(req.ip) || []).filter(t => t > now - 10 * 60e3);
     if (list.length >= 10) return res.status(429).json({ success: false, error: msg('too_many_previews') });
-    const f = freeFonts.find(x => x.name === String(req.body?.name || ''));
-    const file = f && (f.ttf || f.woff2);
-    if (!file || !freeDir || !fs.existsSync(path.join(freeDir, file))) {
+    // Fuente libre del probador ({ name }) o compartida por la comunidad ({ community })
+    let src = null;
+    let base = null;
+    if (req.body?.community) {
+      const c = communityFont(String(req.body.community));
+      if (c) {
+        src = c.file;
+        base = { name: c.name, author: c.author, license: c.license, source: c.source };
+      }
+    } else {
+      const f = freeFonts.find(x => x.name === String(req.body?.name || ''));
+      const file = f && (f.ttf || f.woff2);
+      if (file && freeDir) {
+        src = path.join(freeDir, file);
+        base = { name: f.name, author: f.author, license: freeLicense(f), source: f.source };
+      }
+    }
+    if (!src || !fs.existsSync(src)) {
       return res.status(404).json({ success: false, error: msg('font_not_found') });
     }
     list.push(now);
     freeHits.set(req.ip, list);
     const tmp = path.join(EDITOR_DIR, '.incoming', `free-${crypto.randomBytes(8).toString('hex')}`);
     fs.mkdirSync(path.dirname(tmp), { recursive: true });
-    fs.copyFileSync(path.join(freeDir, file), tmp);
+    fs.copyFileSync(src, tmp);
     try {
       await makeStatic(tmp);
     } catch (e) {
       fs.rmSync(tmp, { force: true });
-      console.error(`Fuente libre ${f.name}:`, e.message);
+      console.error(`Fuente libre ${base.name}:`, e.message);
       return res.status(422).json({ success: false, error: msg('internal') });
     }
-    const fontName = f.name.replace(/[^A-Za-z0-9_-]/g, '') || 'fuente';
-    const { id, token } = createDoc({ file: tmp, ext: file.split('.').pop().toLowerCase(), kind: 'free', fontName });
-    updateMeta(id, { base: { name: f.name, author: f.author, license: freeLicense(f), source: f.source } });
+    const fontName = base.name.replace(/[^A-Za-z0-9_-]/g, '') || 'fuente';
+    const { id, token } = createDoc({ file: tmp, ext: src.split('.').pop().toLowerCase(), kind: 'free', fontName });
+    updateMeta(id, { base });
     res.status(201).json({ success: true, id, token, fontName, kind: 'free' });
   });
   setInterval(() => freeHits.clear(), 30 * 60e3).unref();
@@ -865,7 +880,7 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     // Una fuente libre se guarda con otro nombre: la OFL no deja usar el
     // original (nombre reservado) en una versión modificada
     const squash = v => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (meta.base && (!slug(req.body?.name) || squash(req.body.name).includes(squash(meta.base.name)))) {
+    if (meta.base && (!slug(req.body?.name) || (meta.base.license === 'ofl' && squash(req.body.name).includes(squash(meta.base.name))))) {
       return res.status(400).json({ success: false, error: msg('saveas_rename', { name: meta.base.name }) });
     }
     let base = slug(req.body?.name) || `fuente_${Date.now()}`;

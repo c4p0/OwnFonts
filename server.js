@@ -167,6 +167,16 @@ const editor = require('./editor')({
   // Fuentes libres del probador: se pueden abrir en el editor
   freeFonts: auth.readJson(path.join(__dirname, 'data', 'fuentes_libres.json'), []),
   freeDir: path.join(__dirname, 'static', 'fuentes-libres'),
+  // Fuente de la comunidad que se abre como copia: hereda su licencia y su autor
+  communityFont: name => {
+    const entry = /^[A-Za-z0-9_-]{1,64}$/.test(name) && loadCommunity()[name];
+    if (!entry) return null;
+    return {
+      name, file: path.join(PATHS.community, `${name}.ttf`), license: licenseOf(entry),
+      author: auth.loadUsers().find(u => u.id === entry.owner)?.name || null,
+      source: `${(process.env.PUBLIC_URL || '').replace(/\/$/, '')}/#comunidad`
+    };
+  },
   // Al guardar una compartida, el editor regenera los archivos: se vuelve a grabar la licencia
   onFontSaved: name => { if (isShared(name)) stampLicense(name); }
 });

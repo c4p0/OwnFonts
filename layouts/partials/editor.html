@@ -15,6 +15,20 @@
                   <option value="">{{ $t.ed_choose }}</option>
                   <optgroup label="{{ $t.ed_recent }}" id="edRecent"></optgroup>
                   <optgroup label="{{ $t.ed_mine }}" id="edMine"></optgroup>
+                  <optgroup label="{{ $t.community_title }}" id="edCommunity" hidden></optgroup>
+                  {{/* Las mismas fuentes libres del probador: se abren como copia */}}
+                  {{ with site.Data.fuentes_libres }}
+                  {{ $fonts := . }}
+                  {{ range slice "latino" "griego" "cirilico" "japones" "coreano" "chino" }}
+                  {{ $script := . }}
+                  {{ with where $fonts "script" $script }}
+                  <optgroup label="{{ $t.tester_free }} · {{ index $t.tester_scripts $script }}">
+                    {{ range . }}<option value="f:{{ .name }}">{{ .name }}</option>
+                    {{ end }}
+                  </optgroup>
+                  {{ end }}
+                  {{ end }}
+                  {{ end }}
                   <option value="__upload">{{ $t.ed_upload_opt }}</option>
                 </select>
                 <input type="file" id="edUpload" accept=".ttf,.otf,.woff,.woff2" style="display:none">
@@ -577,6 +591,11 @@
     $('edMine').label = window.ownfontsUser?.isAdmin ? tf('ed_mine_admin') : tf('ed_mine');
     $('edMine').replaceChildren(...mine.map(d => new Option(d.mine ? d.fontName : tf('ed_other_user', { name: d.fontName }), `m:${d.id}`)));
     $('edMine').hidden = !mine.length;
+    // Fuentes de la comunidad (como en el probador): se abren como copia
+    let shared = [];
+    try { shared = (await (await fetch('/community-fonts', { cache: 'no-store' })).json()).fonts || []; } catch {}
+    $('edCommunity').replaceChildren(...shared.map(f => new Option(f.author ? `${f.name} · ${f.author}` : f.name, `c:${f.name}`)));
+    $('edCommunity').hidden = !shared.length;
     if (selectId) $('edSource').value = selectId;
   }
 
@@ -690,6 +709,11 @@
     const v = $('edSource').value;
     if (v === '__upload') { $('edSource').value = doc ? $('edSource').dataset.current || '' : ''; return $('edUpload').click(); }
     if (!v) return;
+    // Fuente libre o de la comunidad: se crea una copia temporal y se abre
+    if (/^[fc]:/.test(v)) {
+      $('edSource').value = $('edSource').dataset.current || '';
+      return openCopy(v.startsWith('f:') ? { name: v.slice(2) } : { community: v.slice(2) });
+    }
     $('edSource').dataset.current = v;
     const id = v.slice(2);
     const recent = loadRecent().find(d => d.id === id);
@@ -805,11 +829,13 @@
     const b = doc?.base;
     $('edBase').hidden = !b;
     if (!b) return;
-    const lic = { ofl: 'OFL 1.1', apache: 'Apache 2.0' }[b.license] || b.license;
+    const lic = { ofl: 'OFL 1.1', apache: 'Apache 2.0', cc0: 'CC0 1.0', 'cc-by': 'CC BY 4.0' }[b.license] || b.license;
     const link = Object.assign(document.createElement('a'), { href: b.source || '#', target: '_blank', rel: 'noopener', textContent: b.name });
-    const [before, after] = tf('ed_base', { name: '\u0000', author: b.author || '', license: lic }).split('\u0000');
+    const [before, after] = tf('ed_base', { name: '\u0000', author: b.author || '—', license: lic }).split('\u0000');
     $('edBase').replaceChildren(before, link, after,
-      ...(doc.kind === 'free' ? [' ', tf(window.ownfontsUser ? 'ed_base_rename' : 'ed_base_login')] : []));
+      ...(doc.kind !== 'free' ? []
+        : !window.ownfontsUser ? [' ', tf('ed_base_login')]
+          : b.license === 'ofl' ? [' ', tf('ed_base_rename')] : []));
   }
   $('edSaveAs').addEventListener('click', async () => {
     if (!doc) return;
@@ -1397,11 +1423,10 @@
   });
 
   // Abrir una fuente libre del probador (copia temporal en el editor)
-  window.ownfontsEditorFree = async name => {
-    $('editor').scrollIntoView({ behavior: 'smooth' });
+  async function openCopy(body) {
     status(tf('st_loading'));
     const r = await fetch('/api/editor/free', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name })
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     }).catch(() => null);
     const data = r ? await r.json().catch(() => ({})) : {};
     if (!r || !r.ok || !data.success) return status(data.error || tf('st_open_fail'), true);
@@ -1409,6 +1434,10 @@
     await refreshSources(`r:${data.id}`);
     $('edSource').dataset.current = `r:${data.id}`;
     open(data.id, data.token, data.fontName);
+  }
+  window.ownfontsEditorFree = name => {
+    $('editor').scrollIntoView({ behavior: 'smooth' });
+    return openCopy({ name });
   };
 
   // Llamado al terminar una generación: recordar y abrir en el editor
