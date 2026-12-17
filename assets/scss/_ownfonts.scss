@@ -1312,14 +1312,26 @@ $fill-base: #e8731c;
 
   &:hover { transform: none; }
 
-  .template-preview-link { flex: 0 0 38%; max-width: 300px; }
+  // La plantilla se ve entera (con sus cuatro marcadores), centrada en su columna
+  .template-preview-link {
+    flex: 0 0 38%;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #f6f5fa;
+    border-right: 1px solid $border-color;
+  }
 
   .template-preview {
-    height: 100%;
-    min-height: 320px;
-    max-height: 460px;
-    border-bottom: 0;
-    border-right: 1px solid $border-color;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   }
 
   .card-body { flex: 1 1 0; min-width: 0; padding: 20px 24px; }
@@ -1364,13 +1376,18 @@ $fill-base: #e8731c;
   .template-group-card {
     flex-direction: column;
 
-    .template-preview-link { flex: none; max-width: none; }
-
-    .template-preview {
-      height: 160px;
-      min-height: 0;
+    .template-preview-link {
+      flex: none;
+      max-width: none;
+      padding: 12px;
       border-right: 0;
       border-bottom: 1px solid $border-color;
+    }
+
+    .template-preview {
+      width: auto;
+      height: 240px;
+      max-height: none;
     }
 
     .card-body { padding: 14px 16px; }
