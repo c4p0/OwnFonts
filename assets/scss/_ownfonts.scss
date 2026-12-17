@@ -789,6 +789,48 @@ section[id] {
   color: #fff;
 }
 
+// Teléfono: la lista no cabe bajo el menú desplegado; pasa a ocupar la pantalla, desde arriba, con scroll
+.lang-menu-head { display: none; }
+
+@media (max-width: 991.98px) {
+  .navigation .lang-menu .dropdown-menu.show {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 0 calc(16px + env(safe-area-inset-bottom));
+    background: #fff;
+    text-align: left;
+
+    .lang-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+      background: $color-primary;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .dropdown-item {
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      border-bottom: 1px solid $border-color;
+    }
+  }
+
+  html.lang-open { overflow: hidden; }
+}
+
 // Griego y ruso: Caveat Brush y Playball no tienen esas letras
 html.lang-el,
 html.lang-ru {

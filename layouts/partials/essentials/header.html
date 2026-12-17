@@ -94,6 +94,11 @@
           <a class="nav-link lang-toggle" href="#" id="langToggle" role="button" data-bs-toggle="dropdown"
             aria-expanded="false" aria-haspopup="true" aria-label="{{ $t.nav_language }}" title="{{ $t.nav_language }}">{{ upper site.Language.Lang }}</a>
           <div class="dropdown-menu dropdown-menu-end" aria-labelledby="langToggle">
+            <!-- En el teléfono el menú ocupa la pantalla: cabecera con botón de cerrar -->
+            <div class="lang-menu-head d-lg-none">
+              <span>{{ $t.nav_language }}</span>
+              <button type="button" class="btn-close btn-close-white" id="langClose" aria-label="{{ $t.close }}"></button>
+            </div>
             {{ $page := . }}
             {{ range site.Languages }}
             {{ $tr := where $page.AllTranslations "Language.Lang" .Lang }}
@@ -109,6 +114,20 @@
 </header>
 <!-- /navigation -->
 <script>
+  // Menú de idiomas en el teléfono: panel a pantalla completa con su propio scroll
+  (() => {
+    const toggle = document.getElementById('langToggle');
+    const close = document.getElementById('langClose');
+    if (!toggle || !close) return;
+    close.addEventListener('click', e => { e.stopPropagation(); bootstrap.Dropdown.getOrCreateInstance(toggle).hide(); });
+    const mobile = matchMedia('(max-width: 991.98px)');
+    toggle.addEventListener('shown.bs.dropdown', () => {
+      if (!mobile.matches) return;
+      document.documentElement.classList.add('lang-open');
+      toggle.nextElementSibling.querySelector('.active')?.scrollIntoView({ block: 'center' });
+    });
+    toggle.addEventListener('hidden.bs.dropdown', () => document.documentElement.classList.remove('lang-open'));
+  })();
   // Enlaces de administración: en la portada los actualiza auth.html al iniciar o
   // cerrar sesión (evento ownfonts:auth); en las demás páginas se consulta la sesión
   (() => {
