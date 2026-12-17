@@ -17,6 +17,7 @@ OwnFonts turns your handwriting into a font you can install on your computer or 
 | Capitals | Signs and headings: capitals, numbers and signs only |
 | Basic | Everyday use: capitals, lowercase, numbers, ñ and punctuation |
 | Basic + symbols | Text with symbols: the previous one plus @ # € % & and more |
+| Basic + diacritics | Polish, Kurdish, Dutch: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Complete | Maximum coverage |
 
 The more characters you draw, the more complete your font. You do not need to draw letters with accents or diaereses: they are composed from the letter and the accent you draw. Click “Download PDF” and print every page at **100 %**, without “fit to page”.

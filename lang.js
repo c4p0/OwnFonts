@@ -9,7 +9,7 @@ for (const [lang, entries] of Object.entries(require('./messages-extra'))) {
   for (const [key, text] of Object.entries(entries)) (MESSAGES[key] ||= {})[lang] = text;
 }
 
-const LANGS = ['es', 'en', 'fr', 'it', 'ca', 'eu', 'gl', 'pt', 'de', 'el', 'ru', 'zh', 'ja', 'ko'];
+const LANGS = ['es', 'en', 'fr', 'it', 'ca', 'eu', 'gl', 'pt', 'de', 'nl', 'pl', 'el', 'ru', 'zh', 'ja', 'ko', 'ku', 'qu'];
 
 const langOf = req => {
   const c = /(?:^|;\s*)of_lang=([a-z]{2})/.exec(req.headers.cookie || '');

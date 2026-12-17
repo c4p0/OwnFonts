@@ -30,7 +30,7 @@ Lo que se comparte enriquece a todos. Las fuentes que publicas en la [comunidad]
 
 ## Diversidad {#diversidad}
 
-Cada lengua y cada escritura merecen herramientas. OwnFonts habla 14 idiomas y queremos que más alfabetos tengan su plantilla.
+Cada lengua y cada escritura merecen herramientas. OwnFonts habla 18 idiomas y queremos que más alfabetos tengan su plantilla.
 
 ## Participación {#participa}
 

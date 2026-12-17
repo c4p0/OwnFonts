@@ -30,7 +30,7 @@ Partekatzen dena guztiontzat da aberasgarri. [Komunitatean](/#comunidad) argitar
 
 ## Aniztasuna {#diversidad}
 
-Hizkuntza eta idazkera orok merezi ditu tresnak. OwnFonts-ek 14 hizkuntza hitz egiten ditu, eta alfabeto gehiagok bere txantiloia izatea nahi dugu.
+Hizkuntza eta idazkera orok merezi ditu tresnak. OwnFonts-ek 18 hizkuntza hitz egiten ditu, eta alfabeto gehiagok bere txantiloia izatea nahi dugu.
 
 ## Parte-hartzea {#participa}
 

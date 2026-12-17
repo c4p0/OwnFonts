@@ -100,7 +100,7 @@ def _hangul():
 HINTS = {'˘': '˘ (й)', '·': '· άνω τελεία',
          '゛': '゛ (が)', '゜': '゜ (ぱ)', 'ー': 'ー (長音)', '〜': '〜 (波)',
          '´': '´ tilde', '¨': '¨ diéresis', '`': '` grave', '^': '^ circunflejo', '~': '~ virgulilla',
-         '¸': '¸ cedilla', "'": "' apóstrofo", '-': '- guion', '_': '_ subrayado', '–': '– semiraya',
+         '¸': '¸ cedilla', '˛': '˛ ogonek', '˙': '˙ punto', 'ˇ': 'ˇ carón', '˚': '˚ anillo', '˝': '˝ doble agudo', "'": "' apóstrofo", '-': '- guion', '_': '_ subrayado', '–': '– semiraya',
          '—': '— raya', '·': '· punto medio', '¦': '¦ barra rota', '¬': '¬ negación'}
 
 
@@ -130,6 +130,13 @@ def pad(cells):
 
 
 BASICA = UPPER + LOWER + DIGITS + PUNCT + ACCENTS + ['/']
+# Diacríticos (segunda página de «Básica + diacríticos»): los acentos que faltan
+# en la básica para componer ą ę ż ł… (polaco), ç ê î û ş (kurdo), è ë ï
+# (neerlandés) y muchas más; las letras que no se componen, y comillas y rayas.
+DIACRITICS = (['`', '^', '~', '¸', '˛', '˙', 'ˇ', '˘', '˚', '˝'] +
+              ['Ł', 'ł', 'Ø', 'ø', 'Đ', 'đ', 'ß', 'Æ', 'æ', 'Œ', 'œ'] +
+              ['„', '“', '”', '‚', '‘', '’', '«', '»', '‹', '›', '–', '—', '…'] +
+              list('@#%&*+=_[]') + ['€'])
 KANA_PAGES = [pad(HIRAGANA + KANA_MARKS + JP_PUNCT + DIGITS), pad(KATAKANA + ['々'])]
 GREEK_PAGE = pad(GREEK_UPPER + GREEK_LOWER + ['´', '¨'] + DIGITS + GREEK_PUNCT)
 CYR_PAGE = pad(CYR_UPPER + CYR_LOWER + ['¨', '˘'] + DIGITS + CYR_PUNCT)
@@ -168,6 +175,13 @@ TEMPLATES = [
         'summary': 'Textos con símbolos',
         'description': 'La básica más una página de símbolos: @ # € % &, comillas, rayas, ©, ® y más.',
         'pages': [pad(BASICA), pad(SYMBOLS_EXTRA)],
+    },
+    {
+        'id': 'basica-diacriticos',
+        'name': 'Básica + diacríticos',
+        'summary': 'Polaco, kurdo, neerlandés…',
+        'description': 'La básica más una página de acentos y letras especiales: ą ę ż ł (polaco), ç ê î û ş (kurdo), è ë ï (neerlandés) y muchas más se crean solas.',
+        'pages': [pad(BASICA), pad(DIACRITICS)],
     },
     {
         'id': 'completa',

@@ -58,6 +58,10 @@ tpl:
     name: "Básico + símbolos"
     summary: "Textos com símbolos"
     description: "O modelo básico mais uma página de símbolos: @ # € % &, aspas, travessões, ©, ® e muito mais."
+  basica-diacriticos:
+    name: "Básico + diacríticos"
+    summary: "Polaco, curdo, neerlandês…"
+    description: "O modelo básico mais uma página de acentos e letras especiais: ą ę ż ł (polaco), ç ê î û ş (curdo), è ë ï (neerlandês) e muitas mais são criadas automaticamente."
   completa:
     name: "Completo"
     summary: "Cobertura máxima"

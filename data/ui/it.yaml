@@ -58,6 +58,10 @@ tpl:
     name: "Base + simboli"
     summary: "Testi con simboli"
     description: "Il modello base più una pagina di simboli: @ # € % &, virgolette, trattini, ©, ® e altro."
+  basica-diacriticos:
+    name: "Base + diacritici"
+    summary: "Polacco, curdo, olandese…"
+    description: "Il modello base più una pagina di accenti e lettere speciali: ą ę ż ł (polacco), ç ê î û ş (curdo), è ë ï (olandese) e molte altre si creano da sole."
   completa:
     name: "Completo"
     summary: "Massima copertura"

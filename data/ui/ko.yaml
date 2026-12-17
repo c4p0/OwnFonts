@@ -63,6 +63,10 @@ tpl:
     name: "기본 + 기호"
     summary: "기호가 있는 글"
     description: "기본 템플릿과 기호 한 쪽: @ # € % &, 따옴표, 대시, ©, ® 등."
+  basica-diacriticos:
+    name: "기본 + 발음 구별 기호"
+    summary: "폴란드어, 쿠르드어, 네덜란드어…"
+    description: "기본 템플릿에 악센트와 특수 문자 페이지를 더했습니다. ą ę ż ł(폴란드어), ç ê î û ş(쿠르드어), è ë ï(네덜란드어) 등이 자동으로 만들어집니다."
   completa:
     name: "전체"
     summary: "최대 범위"

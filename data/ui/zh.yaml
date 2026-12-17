@@ -63,6 +63,10 @@ tpl:
     name: "基础 + 符号"
     summary: "含符号的文本"
     description: "基础模板加一页符号：@ # € % &、引号、破折号、©、® 等。"
+  basica-diacriticos:
+    name: "基础 + 变音符号"
+    summary: "波兰语、库尔德语、荷兰语…"
+    description: "基础模板加一页重音符号和特殊字母：ą ę ż ł（波兰语）、ç ê î û ş（库尔德语）、è ë ï（荷兰语）等会自动生成。"
   completa:
     name: "完整"
     summary: "最大覆盖"

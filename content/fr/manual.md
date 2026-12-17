@@ -17,6 +17,7 @@ Dans « Choisissez votre modèle », il y a des modèles pour six écritures : l
 | Majuscules | Enseignes et titres : majuscules, chiffres et signes uniquement |
 | Basique | Usage quotidien : majuscules, minuscules, chiffres, ñ et ponctuation |
 | Basique + symboles | Textes avec symboles : le précédent plus @ # € % & et d'autres |
+| Basique + diacritiques | Polonais, kurde, néerlandais: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Complète | Couverture maximale |
 
 Plus vous dessinez de caractères, plus votre police sera complète. Inutile de dessiner les lettres accentuées ou avec tréma : elles sont composées à partir de la lettre et de l'accent que vous dessinez. Cliquez sur « Télécharger le PDF » et imprimez toutes les pages à **100 %**, sans « ajuster à la page ».

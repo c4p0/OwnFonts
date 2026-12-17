@@ -33,6 +33,17 @@
   "preview": "/plantillas/Plantilla-basica-simbolos.png"
  },
  {
+  "id": "basica-diacriticos",
+  "name": "Básica + diacríticos",
+  "summary": "Polaco, kurdo, neerlandés…",
+  "description": "La básica más una página de acentos y letras especiales: ą ę ż ł (polaco), ç ê î û ş (kurdo), è ë ï (neerlandés) y muchas más se crean solas.",
+  "pages": 2,
+  "group": "latino",
+  "characters": 125,
+  "pdf": "/plantillas/Plantilla-basica-diacriticos.pdf",
+  "preview": "/plantillas/Plantilla-basica-diacriticos.png"
+ },
+ {
   "id": "completa",
   "name": "Completa",
   "summary": "Máxima cobertura",

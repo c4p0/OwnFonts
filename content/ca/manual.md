@@ -17,6 +17,7 @@ A «Tria la teva plantilla» hi ha plantilles per a sis escriptures: llatina, gr
 | Majúscules | Rètols i títols: només majúscules, números i signes |
 | Bàsica | Ús diari: majúscules, minúscules, números, ñ i puntuació |
 | Bàsica + símbols | Textos amb símbols: l'anterior més @ # € % & i altres |
+| Bàsica + diacrítics | Polonès, kurd, neerlandès: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Completa | Màxima cobertura |
 
 Com més caràcters dibuixis, més completa serà la font. Les lletres amb accent o dièresi no cal dibuixar-les: es componen soles amb la lletra i l'accent que dibuixis. Prem «Baixa el PDF» i imprimeix totes les pàgines al **100 %**, sense «ajustar a la pàgina».

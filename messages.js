@@ -6,6 +6,7 @@ module.exports = {
   tpl_mayusculas: { es: 'Mayúsculas', en: 'Capitals', it: 'Maiuscole', ca: 'Majúscules', pt: 'Maiúsculas', de: 'Großbuchstaben', ja: '大文字' },
   tpl_basica: { es: 'Básica', en: 'Basic', it: 'Base', ca: 'Bàsica', pt: 'Básico', de: 'Basis', ja: 'ベーシック' },
   'tpl_basica-simbolos': { es: 'Básica + símbolos', en: 'Basic + symbols', it: 'Base + simboli', ca: 'Bàsica + símbols', pt: 'Básico + símbolos', de: 'Basis + Symbole', ja: 'ベーシック＋記号' },
+  'tpl_basica-diacriticos': { es: "Básica + diacríticos", en: "Basic + diacritics", it: "Base + diacritici", ca: "Bàsica + diacrítics", pt: "Básico + diacríticos", de: "Basis + Diakritika", ja: "ベーシック＋ダイアクリティカルマーク" },
   tpl_ligaduras: { es: 'Ligaduras', en: 'Ligatures', it: 'Legature', ca: 'Lligadures', pt: 'Ligaduras', de: 'Ligaturen', ja: '合字' },
   tpl_cursiva: { es: 'Cursiva enlazada', en: 'Joined script', it: 'Corsivo legato', ca: 'Cursiva enllaçada', pt: 'Cursiva ligada', de: 'Verbundene Schreibschrift', ja: '連結筆記体' },
   tpl_completa: { es: 'Completa', en: 'Complete', it: 'Completo', ca: 'Completa', pt: 'Completo', de: 'Vollständig', ja: 'フルセット' },

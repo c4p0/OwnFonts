@@ -30,7 +30,7 @@ poster_h: "/video/manifiesto-zh-h.jpg"
 
 ## 多样性 {#diversidad}
 
-每一种语言、每一种文字都值得拥有工具。OwnFonts 支持 14 种语言，我们希望更多文字系统拥有自己的模板。
+每一种语言、每一种文字都值得拥有工具。OwnFonts 支持 18 种语言，我们希望更多文字系统拥有自己的模板。
 
 ## 参与 {#participa}
 

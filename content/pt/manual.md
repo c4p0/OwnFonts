@@ -17,6 +17,7 @@ Em «Escolha o seu modelo» há modelos para seis escritas: latina, grega, cirí
 | Maiúsculas | Letreiros e títulos: só maiúsculas, números e sinais |
 | Básico | Uso diário: maiúsculas, minúsculas, números, ñ e pontuação |
 | Básico + símbolos | Textos com símbolos: o anterior mais @ # € % & e outros |
+| Básico + diacríticos | Polaco, curdo, neerlandês: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Completo | Cobertura máxima |
 
 Quantos mais caracteres desenhar, mais completa será a fonte. Não precisa de desenhar letras com acento ou trema: são compostas a partir da letra e do acento que desenhar. Clique em «Descarregar PDF» e imprima todas as páginas a **100 %**, sem «ajustar à página».

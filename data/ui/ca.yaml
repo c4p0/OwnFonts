@@ -58,6 +58,10 @@ tpl:
     name: "Bàsica + símbols"
     summary: "Textos amb símbols"
     description: "La bàsica més una pàgina de símbols: @ # € % &, cometes, guions, ©, ® i més."
+  basica-diacriticos:
+    name: "Bàsica + diacrítics"
+    summary: "Polonès, kurd, neerlandès…"
+    description: "La bàsica més una pàgina d’accents i lletres especials: ą ę ż ł (polonès), ç ê î û ş (kurd), è ë ï (neerlandès) i moltes més es creen soles."
   completa:
     name: "Completa"
     summary: "Màxima cobertura"

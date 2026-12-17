@@ -17,6 +17,7 @@ In «Scegli il tuo modello» ci sono modelli per sei scritture: latina, greca, c
 | Maiuscole | Insegne e titoli: solo maiuscole, numeri e segni |
 | Base | Uso quotidiano: maiuscole, minuscole, numeri, ñ e punteggiatura |
 | Base + simboli | Testi con simboli: il precedente più @ # € % & e altri |
+| Base + diacritici | Polacco, curdo, olandese: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Completo | Massima copertura |
 
 Più caratteri disegni, più completo sarà il font. Non serve disegnare le lettere accentate o con dieresi: vengono composte dalla lettera e dall'accento che disegni. Premi «Scarica il PDF» e stampa tutte le pagine al **100 %**, senza «adatta alla pagina».

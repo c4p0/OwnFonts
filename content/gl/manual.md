@@ -17,6 +17,7 @@ En «Escolle o teu modelo» hai modelos para seis escrituras: latina, grega, cir
 | Maiúsculas | Rótulos e títulos: só maiúsculas, números e signos |
 | Básico | Uso diario: maiúsculas, minúsculas, números, ñ e puntuación |
 | Básico + símbolos | Textos con símbolos: o anterior máis @ # € % & e outros |
+| Básico + diacríticos | Polaco, kurdo, neerlandés: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Completo | Máxima cobertura |
 
 Canto máis caracteres debuxes, máis completa será a fonte. As letras con til ou diérese non fai falta debuxalas: compóñense soas coa letra e o acento que debuxes. Preme «Descargar PDF» e imprime todas as páxinas ao **100 %**, sen «axustar á páxina».

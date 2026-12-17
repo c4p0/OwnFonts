@@ -229,7 +229,7 @@
     </div>
     {{/* Una tarjeta por escritura: se elige la versión y se descarga o sube esa */}}
     {{ $list := where site.Data.plantillas "group" $g }}
-    {{ $def := index (dict "latino" "basica") $g | default (index $list 0).id }}
+    {{ $def := index (dict "latino" (cond (in (slice "pl" "ku") $lang) "basica-diacriticos" "basica")) $g | default (index $list 0).id }}
     {{ $sel := index (where $list "id" $def) 0 }}
     {{ $stx := index $t.tpl $sel.id | default dict }}
     {{ $sname := $stx.name | default $sel.name }}

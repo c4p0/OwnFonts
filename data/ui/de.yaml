@@ -58,6 +58,10 @@ tpl:
     name: "Basis + Symbole"
     summary: "Texte mit Symbolen"
     description: "Die Basisvorlage plus eine Seite mit Symbolen: @ # € % &, Anführungszeichen, Striche, ©, ® und mehr."
+  basica-diacriticos:
+    name: "Basis + Diakritika"
+    summary: "Polnisch, Kurdisch, Niederländisch…"
+    description: "Die Basisvorlage plus eine Seite mit Akzenten und Sonderbuchstaben: ą ę ż ł (Polnisch), ç ê î û ş (Kurdisch), è ë ï (Niederländisch) und viele mehr entstehen automatisch."
   completa:
     name: "Vollständig"
     summary: "Maximaler Umfang"

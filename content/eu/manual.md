@@ -17,6 +17,7 @@ OwnFonts-ekin zure eskuzko idazkera ordenagailuan instalatu edo webgune batean e
 | Maiuskulak | Errotuluak eta izenburuak: letra larriak, zenbakiak eta ikurrak soilik |
 | Oinarrizkoa | Eguneroko erabilera: larriak, xeheak, zenbakiak, ñ eta puntuazioa |
 | Oinarrizkoa + ikurrak | Ikurrak dituzten testuak: aurrekoa gehi @ # € % & eta beste batzuk |
+| Oinarrizkoa + diakritikoak | Poloniera, kurduera, nederlandera: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Osoa | Estaldura handiena |
 
 Zenbat eta karaktere gehiago marraztu, orduan eta osoagoa izango da letra-tipoa. Azentudun edo dieresidun letrak ez dituzu marraztu behar: marrazten duzun letrarekin eta azentuarekin osatzen dira. Sakatu «Deskargatu PDFa» eta inprimatu orri guztiak **% 100ean**, «orrira egokitu» gabe.

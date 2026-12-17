@@ -30,7 +30,7 @@ El que es comparteix enriqueix tothom. Les fonts que publiques a la [comunitat](
 
 ## Diversitat {#diversidad}
 
-Cada llengua i cada escriptura mereixen eines. OwnFonts parla 14 idiomes i volem que més alfabets tinguin la seva plantilla.
+Cada llengua i cada escriptura mereixen eines. OwnFonts parla 18 idiomes i volem que més alfabets tinguin la seva plantilla.
 
 ## Participació {#participa}
 

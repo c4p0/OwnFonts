@@ -117,6 +117,8 @@ const COUNTRY_LANG = {
   zh: ['CN', 'TW', 'HK', 'MO', 'SG'],
   ja: ['JP'],
   ko: ['KR'],
+  nl: ['NL', 'SR', 'AW', 'CW', 'SX'],
+  pl: ['PL'],
   es: ['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'CU', 'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'PR', 'GQ']
 };
 const LANG_OF_COUNTRY = new Map(Object.entries(COUNTRY_LANG).flatMap(([lang, ccs]) => ccs.map(cc => [cc, lang])));

@@ -63,6 +63,10 @@ tpl:
     name: "Oinarrizkoa + ikurrak"
     summary: "Ikurrak dituzten testuak"
     description: "Oinarrizkoa gehi ikurren orri bat: @ # € % &, komatxoak, marrak, ©, ® eta gehiago."
+  basica-diacriticos:
+    name: "Oinarrizkoa + diakritikoak"
+    summary: "Poloniera, kurduera, nederlandera…"
+    description: "Oinarrizkoa gehi azentu eta letra berezien orri bat: ą ę ż ł (poloniera), ç ê î û ş (kurduera), è ë ï (nederlandera) eta beste asko berez sortzen dira."
   completa:
     name: "Osoa"
     summary: "Estaldura handiena"

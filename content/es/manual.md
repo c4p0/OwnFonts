@@ -17,6 +17,7 @@ En «Elige tu plantilla» hay plantillas para seis escrituras: latina, griega, c
 | Mayúsculas | Rótulos y títulos: solo mayúsculas, números y signos |
 | Básica | Uso diario: mayúsculas, minúsculas, números, ñ y puntuación |
 | Básica + símbolos | Textos con símbolos: la anterior más @ # € % & y otros |
+| Básica + diacríticos | Polaco, kurdo, neerlandés: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Completa | Máxima cobertura |
 
 Cuantos más caracteres dibujes, más completa será la fuente. Las letras con tilde, diéresis u otros acentos no hace falta dibujarlas: se componen solas con la letra y el acento que dibujes. Pulsa «Descargar PDF» e imprime todas las páginas al **100 %**, sin «ajustar a la página».

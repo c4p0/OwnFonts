@@ -42,8 +42,13 @@ ACCENTS = {
     '̈': ['¨'],          # diéresis
     '̧': ['¸'],          # cedilla (va debajo)
     '̆': ['˘'],          # breve (й)
+    '̨': ['˛'],          # ogonek (ą ę: va debajo, a la derecha)
+    '̇': ['˙'],          # punto (ż)
+    '̌': ['ˇ'],          # carón (č š ž)
+    '̊': ['˚', '°'],     # anillo (å ů)
+    '̋': ['˝'],          # doble agudo (ő ű)
 }
-BELOW = {'̧'}
+BELOW = {'̧', '̨'}
 # Japonés: ゛ ゜ (marcas combinantes U+3099/U+309A) van arriba a la derecha
 KANA_MARKS = {'\u3099': ['゛'], '\u309a': ['゜']}
 ACCENTS.update(KANA_MARKS)
@@ -310,6 +315,10 @@ def compose_one(font, code):
         # Arriba a la derecha, montando un poco sobre la esquina de la letra
         dx = bx1 - ax0 - (ax1 - ax0) * 0.45
         dy = by1 - ay1 + (ay1 - ay0) * 0.35
+    elif mark == '̨':
+        # Ogonek: pegado a la línea base, alineado a la derecha de la letra
+        dx = bx1 - ax1
+        dy = by0 - ay1 + (ay1 - ay0) * 0.15
     elif mark in BELOW:
         dy = (by0 - ACCENT_GAP / 2) - ay1
     else:

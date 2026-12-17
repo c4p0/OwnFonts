@@ -30,7 +30,7 @@ What is shared enriches everyone. The fonts you publish in the [community](/#com
 
 ## Diversity {#diversidad}
 
-Every language and every script deserves tools. OwnFonts speaks 14 languages and we want more alphabets to have their own template.
+Every language and every script deserves tools. OwnFonts speaks 18 languages and we want more alphabets to have their own template.
 
 ## Participation {#participa}
 

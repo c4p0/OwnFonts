@@ -63,6 +63,10 @@ tpl:
     name: "Basique + symboles"
     summary: "Textes avec symboles"
     description: "La basique plus une page de symboles : @ # € % &, guillemets, tirets, ©, ® et plus."
+  basica-diacriticos:
+    name: "Basique + diacritiques"
+    summary: "Polonais, kurde, néerlandais…"
+    description: "La basique plus une page d’accents et de lettres spéciales : ą ę ż ł (polonais), ç ê î û ş (kurde), è ë ï (néerlandais) et bien d’autres sont créées automatiquement."
   completa:
     name: "Complète"
     summary: "Couverture maximale"

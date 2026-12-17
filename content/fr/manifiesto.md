@@ -30,7 +30,7 @@ Ce qui se partage enrichit tout le monde. Les polices que tu publies dans la [co
 
 ## Diversité {#diversidad}
 
-Chaque langue et chaque écriture méritent des outils. OwnFonts parle 14 langues et nous voulons que davantage d'alphabets aient leur modèle.
+Chaque langue et chaque écriture méritent des outils. OwnFonts parle 18 langues et nous voulons que davantage d'alphabets aient leur modèle.
 
 ## Participation {#participa}
 

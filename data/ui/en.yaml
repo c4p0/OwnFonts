@@ -58,6 +58,10 @@ tpl:
     name: "Basic + symbols"
     summary: "Text with symbols"
     description: "The basic template plus a page of symbols: @ # € % &, quotation marks, dashes, ©, ® and more."
+  basica-diacriticos:
+    name: "Basic + diacritics"
+    summary: "Polish, Kurdish, Dutch…"
+    description: "The basic template plus a page of accents and special letters: ą ę ż ł (Polish), ç ê î û ş (Kurdish), è ë ï (Dutch) and many more are created automatically."
   completa:
     name: "Complete"
     summary: "Maximum coverage"

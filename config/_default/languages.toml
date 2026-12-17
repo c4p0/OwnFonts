@@ -53,7 +53,7 @@ description = "Mach aus deiner Handschrift eine Schrift: Vorlage herunterladen, 
 languageName = "日本語"
 languageCode = "ja"
 contentDir = "content/ja"
-weight = 13
+weight = 17
 [ja.params.metadata]
 description = "手書き文字からフォントを作成：テンプレートをダウンロードして文字を書き、アップロードするだけで、TTF・OTF・WOFF2 形式のフォントを無料で入手できます。"
 
@@ -85,7 +85,7 @@ description = "Crea a túa propia fonte tipográfica a partir da túa letra: des
 languageName = "Ελληνικά"
 languageCode = "el"
 contentDir = "content/el"
-weight = 10
+weight = 14
 [el.params.metadata]
 description = "Μετατρέψτε τον γραφικό σας χαρακτήρα σε γραμματοσειρά: κατεβάστε ένα πρότυπο, σχεδιάστε τους χαρακτήρες, ανεβάστε το και αποκτήστε δωρεάν τη γραμματοσειρά σας σε TTF, OTF και WOFF2."
 
@@ -93,7 +93,7 @@ description = "Μετατρέψτε τον γραφικό σας χαρακτή�
 languageName = "Русский"
 languageCode = "ru"
 contentDir = "content/ru"
-weight = 11
+weight = 15
 [ru.params.metadata]
 description = "Превратите свой почерк в шрифт: скачайте шаблон, нарисуйте символы, загрузите его и бесплатно получите свой шрифт в форматах TTF, OTF и WOFF2."
 
@@ -101,7 +101,7 @@ description = "Превратите свой почерк в шрифт: ска�
 languageName = "中文（简体）"
 languageCode = "zh-Hans"
 contentDir = "content/zh"
-weight = 12
+weight = 16
 [zh.params.metadata]
 description = "把你的手写字变成字体：下载模板，写下字符，上传后即可免费获得 TTF、OTF 和 WOFF2 格式的字体。"
 
@@ -109,6 +109,38 @@ description = "把你的手写字变成字体：下载模板，写下字符，�
 languageName = "한국어"
 languageCode = "ko"
 contentDir = "content/ko"
-weight = 14
+weight = 18
 [ko.params.metadata]
 description = "손글씨를 글꼴로: 템플릿을 내려받아 글자를 쓰고 올리면 TTF, OTF, WOFF2 형식의 내 글꼴을 무료로 받을 수 있습니다."
+
+[nl]
+languageName = "Nederlands"
+languageCode = "nl"
+contentDir = "content/nl"
+weight = 10
+[nl.params.metadata]
+description = "Maak een lettertype van je eigen handschrift: download een sjabloon, teken de tekens, upload het en krijg gratis je lettertype in TTF, OTF en WOFF2."
+
+[pl]
+languageName = "Polski"
+languageCode = "pl"
+contentDir = "content/pl"
+weight = 11
+[pl.params.metadata]
+description = "Zamień swoje pismo odręczne w krój pisma: pobierz szablon, narysuj znaki, prześlij go i bezpłatnie otrzymaj swój krój w formatach TTF, OTF i WOFF2."
+
+[ku]
+languageName = "Kurdî (Kurmancî)"
+languageCode = "ku"
+contentDir = "content/ku"
+weight = 12
+[ku.params.metadata]
+description = "Ji destxeta xwe fontekê çêke: şablonekê daxe, tîpan xêz bike, bar bike û fonta xwe belaş bi TTF, OTF û WOFF2 bistîne."
+
+[qu]
+languageName = "Runa Simi"
+languageCode = "qu"
+contentDir = "content/qu"
+weight = 13
+[qu.params.metadata]
+description = "Makiykiwan qillqasqaykimanta qillqa layata ruway: huk plantillata uraykachiy, sanampakunata siq'iy, apachiy, qillqa layaykitataq TTF, OTF, WOFF2 nisqapi mana qullqiyuqta chaskiy."

@@ -30,7 +30,7 @@ Was geteilt wird, bereichert alle. Schriften, die du in der [Community](/#comuni
 
 ## Vielfalt {#diversidad}
 
-Jede Sprache und jede Schrift verdient Werkzeuge. OwnFonts spricht 14 Sprachen, und wir wollen, dass mehr Alphabete eine eigene Vorlage bekommen.
+Jede Sprache und jede Schrift verdient Werkzeuge. OwnFonts spricht 18 Sprachen, und wir wollen, dass mehr Alphabete eine eigene Vorlage bekommen.
 
 ## Mitmachen {#participa}
 

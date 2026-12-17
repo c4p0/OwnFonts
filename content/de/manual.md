@@ -17,6 +17,7 @@ Unter „Wähle deine Vorlage“ gibt es Vorlagen für sechs Schriftsysteme: Lat
 | Großbuchstaben | Schilder und Überschriften: nur Großbuchstaben, Zahlen und Zeichen |
 | Basis | Für jeden Tag: Groß- und Kleinbuchstaben, Zahlen, ñ und Satzzeichen |
 | Basis + Symbole | Texte mit Symbolen: wie die vorige plus @ # € % & und mehr |
+| Basis + Diakritika | Polnisch, Kurdisch, Niederländisch: ą ę ż ł, ç ê î û ş, è ë ï… |
 | Vollständig | Maximaler Umfang |
 
 Je mehr Zeichen du zeichnest, desto vollständiger wird die Schrift. Buchstaben mit Akzenten oder Umlauten musst du nicht zeichnen: Sie werden aus dem Buchstaben und dem gezeichneten Akzent zusammengesetzt. Klicke auf „PDF herunterladen“ und drucke alle Seiten in **100 %**, ohne „an Seite anpassen“.
