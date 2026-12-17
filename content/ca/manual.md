@@ -3,7 +3,7 @@ title: "Manual d'ús"
 description: "Com crear, ajustar i instal·lar la teva font amb OwnFonts, pas a pas."
 layout: "legal"
 translation_note: false
-updated: "10 de desembre de 2026"
+updated: "17 de desembre de 2026"
 ---
 
 Amb OwnFonts converteixes la teva lletra en una font que pots instal·lar a l'ordinador o fer servir en un web. Només necessites una impressora (o una tauleta per dibuixar sobre el PDF), un retolador negre i un escàner o el mòbil. És gratuït i no cal compte per crear una font.
@@ -47,7 +47,7 @@ En acabar veuràs la teva font escrita i els botons de descàrrega:
 - «Mostra en PDF»: un full amb la teva font a diverses mides i tots els seus caràcters.
 - Si han quedat caràcters sense dibuixar, s'indica quins: es veuran amb una altra font.
 
-Sense compte, la font **s'esborra a les 72 hores**: descarrega-la abans. Si inicies sessió pots marcar «Desa al meu compte» (privada i sense caducitat, fins a 20 fonts) o «Comparteix la meva font amb la comunitat» (pública amb llicència CC BY 4.0; vegeu els [termes](../terminos/#compartidas)). Les fonts desades apareixen a «Les meves fonts».
+La teva font queda desada a OwnFonts i no caduca, però no apareix a cap llista: descarrega-la ara. En aquest navegador també la veuràs a l’editor, a «Generades en aquest navegador». Amb un compte pots marcar «Desa al meu compte» (privada, fins a 20 fonts) per trobar-la a «Les meves fonts». «Comparteix la meva font amb la comunitat» la publica amb la llicència lliure que triïs; sense iniciar la sessió es publica com a «Desconegut» i no la podràs treure tu (vegeu els [termes](../terminos/#compartidas)).
 
 ## 5. Prova-la {#probar}
 

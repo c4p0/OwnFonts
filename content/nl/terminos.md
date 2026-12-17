@@ -33,7 +33,7 @@ We kunnen inhoud verwijderen en accounts sluiten die deze regels overtreden.
 ## 4. Je lettertypen {#tus-fuentes}
 
 - **De lettertypen die je maakt, zijn van jou.** OwnFonts claimt geen rechten op je handschrift of op de gemaakte lettertypen.
-- **Niet gedeelde** lettertypen worden na **72 uur** automatisch gewist. Tot dan kan iedereen die de bestandsnaam kent ze downloaden.
+- **Niet gedeelde** lettertypen blijven op de server bewaard en verlopen niet. Ze verschijnen in geen enkele lijst, maar iedereen die de bestandsnaam kent, kan ze downloaden. Wil je er een laten verwijderen, vraag dat dan in de [OwnFonts-repository](https://github.com/c4p0/OwnFonts/issues) en vermeld de naam.
 - Met een account kun je **een lettertype in je account opslaan** (tot 20): het is privé, alleen jij kunt het zien en downloaden, en het verloopt niet. Het wordt gewist als je het verwijdert of als je account wordt verwijderd.
 - Lettertypen die je vanaf je computer naar de editor uploadt, worden alleen gebruikt om ze aan te passen en na **24 uur** gewist; ze worden nooit gepubliceerd.
 - Elk gemaakt lettertype draagt een **herkomstmerk** in de metadata: ‘Created with OwnFonts’, de link naar de broncode en het adres van de site die het maakte. Het bevat geen gegevens over jou. Omdat het lettertype van jou is, kun je die metadata met elk lettertype-editor wijzigen.

@@ -22,7 +22,7 @@ Deine Daten und deine Werkzeuge sollten unter deiner Kontrolle stehen. Du kannst
 
 ## Privatsphäre {#privacidad}
 
-Wir müssen dich nicht überwachen, um Bots abzuwehren: Eine kleine Rechenaufgabe, die dein Browser im Hintergrund löst (ALTCHA), genügt. Wir verwenden keine Werbe- oder Analyse-Cookies, und deine Schriften werden nach 72 Stunden gelöscht, es sei denn, du entscheidest dich, sie zu behalten oder zu teilen. Details in der [Datenschutzerklärung](/terminos/#privacidad).
+Wir müssen dich nicht überwachen, um Bots aufzuhalten: Eine kleine Rechnung, die dein Browser im Hintergrund löst (ALTCHA), genügt. Wir verwenden keine Werbe- oder Analyse-Cookies, und deine Schriften erscheinen in keiner Liste, außer du entscheidest dich, sie zu teilen. Details in der [Datenschutzerklärung](/de/terminos/#privacidad).
 
 ## Gemeinwohl {#bien-comun}
 

@@ -22,7 +22,7 @@ poster_h: "/video/manifiesto-zh-h.jpg"
 
 ## 隐私 {#privacidad}
 
-我们不需要监视你来阻挡机器人：浏览器在后台完成的一个小计算（ALTCHA）就够了。我们不使用广告或分析 Cookie；除非你选择保存或分享，你的字体会在 72 小时后删除。详情见[隐私政策](/terminos/#privacidad)。
+我们不需要监视你来阻止机器人：你的浏览器在后台完成的一个小计算（ALTCHA）就足够了。我们不使用广告或分析类 Cookie，除非你选择分享，你的字体不会出现在任何列表中。详情见[隐私政策](/zh/terminos/#privacidad)。
 
 ## 公共利益 {#bien-comun}
 

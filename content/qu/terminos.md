@@ -33,7 +33,7 @@ Kay kamachikuykunata p'akiq imakunata qichuyta, cuentakunata wichqaytapas atiyku
 ## 4. Qillqa layaykikuna {#tus-fuentes}
 
 - **Ruwasqayki qillqa layakunaqa qampam.** OwnFontsqa manam ima derechotapas mañakunchu qillqaykimanta nitaq ruwasqa qillqa layakunamanta.
-- **Mana rakinakusqa** qillqa layakunaqa **72 horasmanta** sapallanmanta chinkachisqa kanku. Chaykama, archivopa sutinta yachaq pipas uraykachiyta atinman.
+- **Mana rakinakusqa** qillqa layakunaqa servidorpi waqaychasqam qhipanku, manataq tukukunchu. Manam mayqin listapipas rikhurinkuchu, ichaqa archivopa sutinta yachaq pipas uraykachiyta atinman. Hukta chinkachinankupaq, [OwnFonts repositoriopi](https://github.com/c4p0/OwnFonts/issues) sutinta qillqaspa mañakuy.
 - Cuentawanqa **huk qillqa layata cuentaykipi waqaychayta** atinki (20kama): pakasqam, qamllam rikuyta uraykachiyta ima atinki, manataq tukukunchu. Chinkachiptiyki utaq cuentayki chinkachisqa kaptinmi chinkan.
 - Computadoraykimanta editorman apachisqayki qillqa layakunaqa allichanallapaqmi llamk'achikun, **24 horasmanta** chinkachisqataq kanku; manam hayk'appas uyarichikunchu.
 - Sapa ruwasqa qillqa layaqa metadatonpi **maymanta hamusqan señalta** apan: «Created with OwnFonts», código fuentepa enlacenta, ruwaq web raphipa direccionnintapas. Manam qammanta ima willakuytapas apanchu. Qillqa laya qampa kaptin, chay metadatota ima qillqa laya editorwanpas tikrayta atinki.

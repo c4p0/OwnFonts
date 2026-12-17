@@ -3,7 +3,7 @@ title: "Mode d'emploi"
 description: "Comment créer, ajuster et installer votre police avec OwnFonts, pas à pas."
 layout: "legal"
 translation_note: false
-updated: "10 décembre 2026"
+updated: "17 décembre 2026"
 ---
 
 Avec OwnFonts, votre écriture devient une police que vous pouvez installer sur votre ordinateur ou utiliser sur un site web. Il vous faut seulement une imprimante (ou une tablette pour dessiner sur le PDF), un feutre noir et un scanner ou votre téléphone. C'est gratuit, et aucun compte n'est nécessaire pour créer une police.
@@ -47,7 +47,7 @@ Une fois prête, vous verrez un texte écrit avec votre police et les boutons de
 - « Spécimen PDF » : une feuille avec votre police en plusieurs tailles et tous ses caractères.
 - Si des caractères n'ont pas été dessinés, ils sont indiqués : ils s'afficheront dans une autre police.
 
-Sans compte, la police est **supprimée au bout de 72 heures** : téléchargez-la avant. Si vous êtes connecté, vous pouvez cocher « Enregistrer dans mon compte » (privée et sans expiration, jusqu'à 20 polices) ou « Partager ma police avec la communauté » (publique sous licence CC BY 4.0 ; voir les [conditions](../terminos/#compartidas)). Vos polices enregistrées apparaissent dans « Mes polices ».
+Votre police reste enregistrée sur OwnFonts et n’expire pas, mais elle ne figure dans aucune liste : téléchargez-la maintenant. Dans ce navigateur, vous la verrez aussi dans l’éditeur, sous « Créées dans ce navigateur ». Avec un compte, vous pouvez cocher « Enregistrer dans mon compte » (privée, jusqu’à 20 polices) pour la retrouver dans « Mes polices ». « Partager ma police avec la communauté » la publie sous la licence libre de votre choix ; sans connexion, elle est publiée comme « Inconnu » et vous ne pourrez pas la retirer vous-même (voir les [conditions](../terminos/#compartidas)).
 
 ## 5. Essayez-la {#probar}
 

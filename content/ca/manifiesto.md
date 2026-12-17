@@ -22,7 +22,7 @@ Les teves dades i les teves eines haurien d'estar sota el teu control. Pots inst
 
 ## Privadesa {#privacidad}
 
-No ens cal vigilar-te per aturar els bots: n'hi ha prou amb un petit càlcul que el navegador resol en segon pla (ALTCHA). No fem servir galetes de publicitat ni d'analítica, i les teves fonts s'esborren al cap de 72 hores, tret que decideixis desar-les o compartir-les. Detalls a la [política de privadesa](/terminos/#privacidad).
+No ens cal vigilar-te per frenar els bots: n’hi ha prou amb un petit càlcul que el teu navegador resol en segon pla (ALTCHA). No fem servir galetes de publicitat ni d’analítica, i les teves fonts no apareixen a cap llista si no decideixes compartir-les. Detalls a la [política de privadesa](/ca/terminos/#privacidad).
 
 ## Bé comú {#bien-comun}
 

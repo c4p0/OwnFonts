@@ -3,7 +3,7 @@ title: "User guide"
 description: "How to create, adjust and install your font with OwnFonts, step by step."
 layout: "legal"
 translation_note: false
-updated: "December 10, 2026"
+updated: "December 17, 2026"
 ---
 
 OwnFonts turns your handwriting into a font you can install on your computer or use on a website. All you need is a printer (or a tablet to draw on the PDF), a black marker and a scanner or your phone. It is free, and you do not need an account to create a font.
@@ -47,7 +47,7 @@ When it is ready you will see your font in use and the download buttons:
 - “PDF specimen”: a sheet with your font at several sizes and all its characters.
 - If some characters were left undrawn, they are listed: they will show in another font.
 
-Without an account, the font is **deleted after 72 hours**: download it before then. If you sign in you can tick “Save to my account” (private and permanent, up to 20 fonts) or “Share my font with the community” (public under CC BY 4.0; see the [terms](../terminos/#compartidas)). Your saved fonts appear in “My fonts”.
+Your font stays on OwnFonts and does not expire, but it is not listed anywhere: download it now. In this browser you will also see it in the editor, under “Generated in this browser”. With an account you can tick “Save to my account” (private, up to 20 fonts) to find it in “My fonts”. “Share my font with the community” publishes it under the free license you choose; without signing in it is published as “Unknown” and you won't be able to remove it yourself (see the [terms](../terminos/#compartidas)).
 
 ## 5. Try it out {#probar}
 

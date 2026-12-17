@@ -2,7 +2,7 @@
 title: "Termos e condicións"
 description: "Condicións de uso, privacidade e licenzas de OwnFonts."
 layout: "legal"
-updated: "15 de decembro de 2026"
+updated: "17 de decembro de 2026"
 ---
 
 OwnFonts (https://ownfonts.org) é un servizo gratuíto e experimental, 100 % software libre ([AGPLv3](#licencia)), para crear fontes tipográficas a partir da túa letra. Ao usalo aceptas estas condicións. Se non estás de acordo, non o uses.
@@ -33,7 +33,7 @@ Podemos retirar contido e pechar contas que incumpran estas normas.
 ## 4. As túas fontes {#tus-fuentes}
 
 - **As fontes que creas son túas.** OwnFonts non reclama ningún dereito sobre a túa letra nin sobre as fontes xeradas.
-- As fontes **non compartidas** bórranse automaticamente ás **72 horas**. Ata entón, calquera que coñeza o nome do ficheiro podería descargalas.
+- As fontes **non compartidas** quedan gardadas no servidor e non caducan. Non aparecen en ningunha lista, pero calquera que coñeza o nome do ficheiro podería descargalas. Para que se borre unha, pídeo no [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicando o seu nome.
 - Con conta podes **gardar unha fonte na túa conta** (ata 20): é privada, só ti a ves e a descargas, e non caduca. Bórrase cando a quitas ou se se elimina a túa conta.
 - As fontes que subes ao editor desde o teu equipo úsanse só para axustalas e bórranse ás **24 horas**; nunca se publican.
 - Cada fonte xerada leva nos seus metadatos unha **marca de orixe**: «Created with OwnFonts», a ligazón ao código e o enderezo do sitio que a xerou. Non contén datos teus. Como a fonte é túa, podes cambiar eses metadatos con calquera editor de fontes.

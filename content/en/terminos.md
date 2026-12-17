@@ -2,7 +2,7 @@
 title: "Terms and conditions"
 description: "Terms of use, privacy and licensing of OwnFonts."
 layout: "legal"
-updated: "December 15, 2026"
+updated: "December 17, 2026"
 ---
 
 OwnFonts (https://ownfonts.org) is a free and experimental service, 100% free software ([AGPLv3](#licencia)), for creating fonts from your handwriting. By using it you accept these terms. If you do not agree, do not use it.
@@ -33,7 +33,7 @@ We may remove content and close accounts that break these rules.
 ## 4. Your fonts {#tus-fuentes}
 
 - **The fonts you create are yours.** OwnFonts claims no rights over your handwriting or the generated fonts.
-- **Unshared** fonts are deleted automatically after **72 hours**. Until then, anyone who knows the file name could download them.
+- **Unshared** fonts stay stored on the server and do not expire. They are not listed anywhere, but anyone who knows the file name could download them. To have one deleted, ask in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues) giving its name.
 - With an account you can **save a font to your account** (up to 20): it is private, only you can see and download it, and it doesn't expire. It is deleted when you remove it or if your account is deleted.
 - Fonts you upload to the editor from your computer are only used to adjust them and are deleted after **24 hours**; they are never published.
 - Every generated font carries an **origin mark** in its metadata: “Created with OwnFonts”, the link to the source code and the address of the site that generated it. It contains no data about you. Since the font is yours, you can change that metadata with any font editor.

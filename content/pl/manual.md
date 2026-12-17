@@ -47,7 +47,7 @@ Gdy będzie gotowy, zobaczysz swój krój w użyciu i przyciski pobierania:
 - „Próbnik PDF”: arkusz z twoim krojem w kilku rozmiarach i wszystkimi jego znakami.
 - Jeśli jakieś znaki nie zostały narysowane, pojawi się ich lista: wyświetlą się innym krojem.
 
-Jeśli go nie zapiszesz ani nie udostępnisz, krój zostanie **usunięty po 72 godzinach**: pobierz go wcześniej. Z kontem możesz zaznaczyć „Zapisz na moim koncie” (prywatnie i na stałe, do 20 krojów). „Udostępnij mój krój społeczności” publikuje go na wybranej wolnej licencji; bez logowania pojawi się jako „Nieznany” i nie będzie można go samodzielnie usunąć (zob. [regulamin](../terminos/#compartidas)). Zapisane kroje pojawiają się w „Moje kroje”.
+Twój krój zostaje zapisany w OwnFonts i nie wygasa, ale nie pojawia się na żadnej liście: pobierz go teraz. W tej przeglądarce zobaczysz go też w edytorze, w „Wygenerowane w tej przeglądarce”. Z kontem możesz zaznaczyć „Zapisz na moim koncie” (prywatnie, do 20 krojów), aby znaleźć go w „Moje kroje”. „Udostępnij mój krój społeczności” publikuje go na wybranej wolnej licencji; bez logowania pojawi się jako „Nieznany” i nie będzie można go samodzielnie usunąć (zob. [regulamin](../terminos/#compartidas)).
 
 ## 5. Wypróbuj go {#probar}
 

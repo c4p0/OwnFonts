@@ -22,7 +22,7 @@ Je gegevens en je gereedschap horen onder jouw controle te staan. Je kunt OwnFon
 
 ## Privacy {#privacidad}
 
-We hoeven je niet in de gaten te houden om bots tegen te houden: een kleine berekening die je browser op de achtergrond oplost (ALTCHA) is genoeg. We gebruiken geen advertentie- of analysecookies, en je lettertypen worden na 72 uur gewist, tenzij je ervoor kiest ze te bewaren of te delen. Details in het [privacybeleid](/nl/terminos/#privacidad).
+We hoeven je niet in de gaten te houden om bots tegen te houden: een kleine berekening die je browser op de achtergrond oplost (ALTCHA) is genoeg. We gebruiken geen advertentie- of analysecookies, en je lettertypen verschijnen in geen enkele lijst, tenzij je ervoor kiest ze te delen. Details in het [privacybeleid](/nl/terminos/#privacidad).
 
 ## Algemeen belang {#bien-comun}
 

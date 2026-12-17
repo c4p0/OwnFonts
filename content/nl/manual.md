@@ -47,7 +47,7 @@ Als het klaar is, zie je je lettertype in gebruik en de downloadknoppen:
 - ‘PDF-proefblad’: een vel met je lettertype in verschillende groottes en al zijn tekens.
 - Als er tekens niet getekend zijn, worden ze opgesomd: ze verschijnen in een ander lettertype.
 
-Wordt het niet bewaard of gedeeld, dan wordt het lettertype **na 72 uur gewist**: download het voor die tijd. Met een account kun je ‘Opslaan in mijn account’ aanvinken (privé en blijvend, tot 20 lettertypen). Met ‘Mijn lettertype delen met de community’ wordt het openbaar onder de vrije licentie die je kiest; zonder in te loggen wordt het als ‘Onbekend’ gepubliceerd en kun je het niet zelf verwijderen (zie de [voorwaarden](../terminos/#compartidas)). Je opgeslagen lettertypen verschijnen onder ‘Mijn lettertypen’.
+Je lettertype blijft op OwnFonts bewaard en verloopt niet, maar het verschijnt in geen enkele lijst: download het nu. In deze browser zie je het ook in de editor, onder ‘Gemaakt in deze browser’. Met een account kun je ‘Opslaan in mijn account’ aanvinken (privé, tot 20 lettertypen) om het terug te vinden onder ‘Mijn lettertypen’. ‘Mijn lettertype delen met de community’ publiceert het onder de vrije licentie die je kiest; zonder in te loggen wordt het als ‘Onbekend’ gepubliceerd en kun je het niet zelf verwijderen (zie de [voorwaarden](../terminos/#compartidas)).
 
 ## 5. Probeer het uit {#probar}
 

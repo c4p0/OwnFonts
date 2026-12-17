@@ -3,7 +3,7 @@ title: "Anleitung"
 description: "So erstellst, bearbeitest und installierst du deine Schrift mit OwnFonts – Schritt für Schritt."
 layout: "legal"
 translation_note: false
-updated: "10. Dezember 2026"
+updated: "17. Dezember 2026"
 ---
 
 Mit OwnFonts wird deine Handschrift zu einer Schrift, die du auf deinem Computer installieren oder auf einer Website verwenden kannst. Du brauchst nur einen Drucker (oder ein Tablet, um auf dem PDF zu zeichnen), einen schwarzen Filzstift und einen Scanner oder dein Handy. Es ist kostenlos, und für eine Schrift brauchst du kein Konto.
@@ -47,7 +47,7 @@ Danach siehst du einen Text in deiner Schrift und die Download-Schaltflächen:
 - „PDF-Schriftmuster“: ein Blatt mit deiner Schrift in mehreren Größen und allen Zeichen.
 - Sind Zeichen ungezeichnet geblieben, werden sie aufgelistet: Sie erscheinen in einer anderen Schrift.
 
-Ohne Konto wird die Schrift **nach 72 Stunden gelöscht**: Lade sie vorher herunter. Wenn du angemeldet bist, kannst du „In meinem Konto speichern“ wählen (privat und unbefristet, bis zu 20 Schriften) oder „Meine Schrift mit der Community teilen“ (öffentlich unter CC BY 4.0; siehe die [Bedingungen](../terminos/#compartidas)). Gespeicherte Schriften findest du unter „Meine Schriften“.
+Deine Schrift bleibt auf OwnFonts gespeichert und läuft nicht ab, erscheint aber in keiner Liste: Lade sie jetzt herunter. In diesem Browser siehst du sie auch im Editor unter „In diesem Browser erstellt“. Mit einem Konto kannst du „In meinem Konto speichern“ anhaken (privat, bis zu 20 Schriften), um sie unter „Meine Schriften“ wiederzufinden. „Meine Schrift mit der Community teilen“ veröffentlicht sie unter der freien Lizenz deiner Wahl; ohne Anmeldung wird sie als „Unbekannt“ veröffentlicht und du kannst sie nicht selbst entfernen (siehe die [Bedingungen](../terminos/#compartidas)).
 
 ## 5. Probiere sie aus {#probar}
 

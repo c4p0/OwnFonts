@@ -22,7 +22,7 @@ Twoje dane i narzędzia powinny być pod twoją kontrolą. Możesz zainstalować
 
 ## Prywatność {#privacidad}
 
-Nie musimy cię śledzić, żeby zatrzymać boty: wystarczy małe obliczenie, które twoja przeglądarka rozwiązuje w tle (ALTCHA). Nie używamy reklamowych ani analitycznych plików cookie, a twoje kroje są usuwane po 72 godzinach, chyba że zdecydujesz się je zachować lub udostępnić. Szczegóły w [polityce prywatności](/pl/terminos/#privacidad).
+Nie musimy cię śledzić, żeby zatrzymać boty: wystarczy małe obliczenie, które twoja przeglądarka rozwiązuje w tle (ALTCHA). Nie używamy reklamowych ani analitycznych plików cookie, a twoje kroje nie pojawiają się na żadnej liście, chyba że zdecydujesz się je udostępnić. Szczegóły w [polityce prywatności](/pl/terminos/#privacidad).
 
 ## Dobro wspólne {#bien-comun}
 

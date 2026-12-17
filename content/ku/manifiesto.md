@@ -22,7 +22,7 @@ Daneyên te û amûrên te divê di bin kontrola te de bin. Tu dikarî OwnFonts 
 
 ## Nihênî {#privacidad}
 
-Ne hewce ye em te bişopînin da ku botan rawestînin: hesabeke biçûk ku geroka te li paş perdeyê çareser dike (ALTCHA) bes e. Em cookieyên reklam an analîzê bi kar naynin, û fontên te piştî 72 demjimêran têne jêbirin, heya ku tu hilnebijêrî ku wan biparêzî an parve bikî. Hûrgulî di [polîtîkaya nihêniyê](/ku/terminos/#privacidad) de ne.
+Ne hewce ye em te bişopînin da ku botan rawestînin: hesabeke biçûk ku geroka te li paş perdeyê çareser dike (ALTCHA) bes e. Em cookieyên reklam an analîzê bi kar naynin, û fontên te di tu lîsteyê de xuya nabin, heya ku tu hilnebijêrî ku wan parve bikî. Hûrgulî di [polîtîkaya nihêniyê](/ku/terminos/#privacidad) de ne.
 
 ## Qenciya giştî {#bien-comun}
 

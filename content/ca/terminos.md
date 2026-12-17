@@ -2,7 +2,7 @@
 title: "Termes i condicions"
 description: "Condicions d’ús, privadesa i llicències d’OwnFonts."
 layout: "legal"
-updated: "15 de desembre de 2026"
+updated: "17 de desembre de 2026"
 ---
 
 OwnFonts (https://ownfonts.org) és un servei gratuït i experimental, 100 % programari lliure ([AGPLv3](#licencia)), per crear fonts tipogràfiques a partir de la teva lletra. Si el fas servir, acceptes aquestes condicions. Si no hi estàs d’acord, no el facis servir.
@@ -33,7 +33,7 @@ Podem retirar contingut i tancar comptes que incompleixin aquestes normes.
 ## 4. Les teves fonts {#tus-fuentes}
 
 - **Les fonts que crees són teves.** OwnFonts no reclama cap dret sobre la teva lletra ni sobre les fonts generades.
-- Les fonts **no compartides** s’esborren automàticament al cap de **72 hores**. Fins aleshores, qualsevol que conegui el nom del fitxer les podria baixar.
+- Les fonts **no compartides** queden desades al servidor i no caduquen. No apareixen a cap llista, però qualsevol que conegui el nom del fitxer les podria descarregar. Perquè se n’esborri una, demana-ho al [repositori d’OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicant-ne el nom.
 - Amb compte pots **desar una font al teu compte** (fins a 20): és privada, només tu la veus i la descarregues, i no caduca. S’esborra quan la treus o si s’elimina el teu compte.
 - Les fonts que puges a l’editor des del teu ordinador només es fan servir per ajustar-les i s’esborren al cap de **24 hores**; mai no es publiquen.
 - Cada font generada porta a les metadades una **marca d'origen**: «Created with OwnFonts», l'enllaç al codi i l'adreça del lloc que la va generar. No conté dades teves. Com que la font és teva, pots canviar aquestes metadades amb qualsevol editor de fonts.

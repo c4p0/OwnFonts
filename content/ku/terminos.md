@@ -33,7 +33,7 @@ Em dikarin naverok rakin û hesabên ku van qaîdeyan binpê dikin bigirin.
 ## 4. Fontên te {#tus-fuentes}
 
 - **Fontên ku tu çêdikî yên te ne.** OwnFonts tu mafî li ser destxeta te an fontên çêkirî daxwaz nake.
-- Fontên **neparvekirî** piştî **72 demjimêran** bixweber têne jêbirin. Heta wê demê, her kesê ku navê pelê dizane dikare wan dakêşe.
+- Fontên **neparvekirî** li ser serverê hilanî dimînin û qediya wan nayê. Ew di tu lîsteyê de xuya nabin, lê her kesê ku navê pelê dizane dikare wan dakêşe. Ji bo jêbirina yekê, di [depoya OwnFonts](https://github.com/c4p0/OwnFonts/issues) de bi navê wê daxwaz bike.
 - Bi hesabekê tu dikarî **fontekê di hesabê xwe de tomar bikî** (heta 20): taybet e, tenê tu dikarî wê bibînî û dakêşî, û qediya wê nayê. Dema tu wê jê bibî an hesabê te were jêbirin, tê jêbirin.
 - Fontên ku tu ji komputera xwe li edîtorê bar dikî tenê ji bo eyarkirina wan têne bikaranîn û piştî **24 demjimêran** têne jêbirin; qet nayên weşandin.
 - Her fonta çêkirî di metadaneyên xwe de **nîşaneke eslê** heye: “Created with OwnFonts”, girêdana koda çavkanî û navnîşana malpera ku ew çêkiriye. Tu daneyên li ser te tê de tune ne. Ji ber ku font ya te ye, tu dikarî wan metadaneyan bi her edîtoreke fontan biguherînî.

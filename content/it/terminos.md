@@ -2,7 +2,7 @@
 title: "Termini e condizioni"
 description: "Condizioni d’uso, privacy e licenze di OwnFonts."
 layout: "legal"
-updated: "15 dicembre 2026"
+updated: "17 dicembre 2026"
 ---
 
 OwnFonts (https://ownfonts.org) è un servizio gratuito e sperimentale, 100% software libero ([AGPLv3](#licencia)), per creare font a partire dalla tua scrittura. Usandolo accetti queste condizioni. Se non sei d’accordo, non usarlo.
@@ -33,7 +33,7 @@ Possiamo rimuovere contenuti e chiudere gli account che non rispettano queste re
 ## 4. I tuoi font {#tus-fuentes}
 
 - **I font che crei sono tuoi.** OwnFonts non rivendica alcun diritto sulla tua scrittura né sui font generati.
-- I font **non condivisi** vengono eliminati automaticamente dopo **72 ore**. Fino ad allora, chiunque conosca il nome del file potrebbe scaricarli.
+- I font **non condivisi** restano salvati sul server e non scadono. Non compaiono in nessun elenco, ma chiunque conosca il nome del file potrebbe scaricarli. Per farne eliminare uno, chiedilo nel [repository di OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicandone il nome.
 - Con un account puoi **salvare un font nel tuo account** (fino a 20): è privato, solo tu lo vedi e lo scarichi, e non scade. Viene eliminato quando lo rimuovi o se il tuo account viene eliminato.
 - I font che carichi nell’editor dal tuo computer servono solo per regolarli e vengono eliminati dopo **24 ore**; non vengono mai pubblicati.
 - Ogni font generato contiene nei metadati un **marchio d'origine**: «Created with OwnFonts», il link al codice e l'indirizzo del sito che l'ha generato. Non contiene dati che ti riguardano. Poiché il font è tuo, puoi modificare questi metadati con qualsiasi editor di font.

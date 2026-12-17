@@ -2,7 +2,7 @@
 title: "Baldintzak"
 description: "OwnFontsen erabilera-baldintzak, pribatutasuna eta lizentziak."
 layout: "legal"
-updated: "2026ko abenduaren 15a"
+updated: "2026ko abenduaren 17a"
 ---
 
 OwnFonts (https://ownfonts.org) zerbitzu doakoa eta esperimentala da, % 100 software librea ([AGPLv3](#licencia)), zure letratik letra-tipoak sortzeko. Erabiltzean baldintza hauek onartzen dituzu. Ados ez bazaude, ez erabili.
@@ -33,7 +33,7 @@ Arau hauek betetzen ez dituzten edukiak kendu eta kontuak itxi ditzakegu.
 ## 4. Zure letra-tipoak {#tus-fuentes}
 
 - **Sortzen dituzun letra-tipoak zureak dira.** OwnFontsek ez du inolako eskubiderik eskatzen zure letraren ezta sortutako letra-tipoen gainean ere.
-- **Partekatzen ez diren** letra-tipoak automatikoki ezabatzen dira **72 orduren** buruan. Ordura arte, fitxategiaren izena dakien edonork deskarga ditzake.
+- **Partekatu gabeko** letra-tipoak zerbitzarian gordeta geratzen dira eta ez dira iraungitzen. Ez dira inongo zerrendatan agertzen, baina fitxategiaren izena dakien edonork deskarga litzake. Bat ezabatzeko, eskatu [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues) haren izena adieraziz.
 - Kontuarekin **letra-tipo bat zure kontuan gorde** dezakezu (20 arte): pribatua da, zuk bakarrik ikusi eta deskarga dezakezu, eta ez da iraungitzen. Kentzen duzunean edo zure kontua ezabatzen bada ezabatzen da.
 - Zure ordenagailutik editorera igotzen dituzun letra-tipoak doitzeko bakarrik erabiltzen dira eta **24 orduren** buruan ezabatzen dira; ez dira inoiz argitaratzen.
 - Sortutako letra-tipo bakoitzak **jatorri-marka** bat darama metadatuetan: «Created with OwnFonts», koderako esteka eta sortu zuen gunearen helbidea. Ez dauka zure daturik. Letra-tipoa zurea denez, metadatu horiek edozein letra-tipo editorerekin alda ditzakezu.

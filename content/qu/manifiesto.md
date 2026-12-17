@@ -22,7 +22,7 @@ Willakuyniykikuna llamk'anaykikunapas qampa makiykipi kananmi. OwnFontstaqa kiki
 
 ## Pakasqa kay {#privacidad}
 
-Manam qamta qhawanaykuchu botkunata harkanaykupaq: navegadorniyki pakallapi ruwasqan huch'uy yupaylla (ALTCHA) aypanmi. Manam publicidad nitaq analítica cookiekunata llamk'achiykuchu, qillqa layaykikunataq 72 horasmanta chinkachisqa kanku, mana waqaychayta utaq rakinakuyta akllaspaykiqa. Aswan willakuykuna [pakasqa kay kamachikuypi](/qu/terminos/#privacidad).
+Manam qamta qhawanaykuchu botkunata harkanaykupaq: navegadorniyki pakallapi ruwasqan huch'uy yupaylla (ALTCHA) aypanmi. Manam publicidad nitaq analítica cookiekunata llamk'achiykuchu, qillqa layaykikunataq manam mayqin listapipas rikhurinchu, mana rakinakuyta akllaspaykiqa. Aswan willakuykuna [pakasqa kay kamachikuypi](/qu/terminos/#privacidad).
 
 ## Llapanpa allinnin {#bien-comun}
 

@@ -22,7 +22,7 @@ I tuoi dati e i tuoi strumenti dovrebbero essere sotto il tuo controllo. Puoi in
 
 ## Privacy {#privacidad}
 
-Non abbiamo bisogno di sorvegliarti per fermare i bot: basta un piccolo calcolo che il tuo browser risolve in background (ALTCHA). Non usiamo cookie pubblicitari né di analisi, e i tuoi font vengono cancellati dopo 72 ore, a meno che tu non decida di conservarli o condividerli. Dettagli nell'[informativa sulla privacy](/terminos/#privacidad).
+Non abbiamo bisogno di sorvegliarti per fermare i bot: basta un piccolo calcolo che il tuo browser risolve in background (ALTCHA). Non usiamo cookie pubblicitari né di analisi, e i tuoi font non compaiono in nessun elenco a meno che tu non decida di condividerli. Dettagli nella [informativa sulla privacy](/it/terminos/#privacidad).
 
 ## Bene comune {#bien-comun}
 

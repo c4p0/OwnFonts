@@ -3,7 +3,7 @@ title: "Guida all'uso"
 description: "Come creare, regolare e installare il tuo font con OwnFonts, passo per passo."
 layout: "legal"
 translation_note: false
-updated: "10 dicembre 2026"
+updated: "17 dicembre 2026"
 ---
 
 Con OwnFonts la tua scrittura diventa un font che puoi installare sul computer o usare in un sito web. Ti servono solo una stampante (o un tablet per disegnare sul PDF), un pennarello nero e uno scanner o il cellulare. È gratuito e non serve un account per creare un font.
@@ -47,7 +47,7 @@ Al termine vedrai un testo scritto con il tuo font e i pulsanti di download:
 - «Campione PDF»: un foglio con il tuo font in varie dimensioni e tutti i suoi caratteri.
 - Se sono rimasti caratteri non disegnati, vengono elencati: appariranno con un altro font.
 
-Senza account, il font **viene eliminato dopo 72 ore**: scaricalo prima. Se accedi puoi spuntare «Salva nel mio account» (privato e senza scadenza, fino a 20 font) o «Condividi il mio font con la community» (pubblico con licenza CC BY 4.0; vedi i [termini](../terminos/#compartidas)). I font salvati compaiono in «I miei font».
+Il tuo font resta salvato su OwnFonts e non scade, ma non compare in nessun elenco: scaricalo ora. In questo browser lo vedrai anche nell’editor, in «Generati in questo browser». Con un account puoi spuntare «Salva nel mio account» (privato, fino a 20 font) per ritrovarlo in «I miei font». «Condividi il mio font con la community» lo pubblica con la licenza libera che scegli; senza accesso viene pubblicato come «Sconosciuto» e non potrai rimuoverlo tu (vedi i [termini](../terminos/#compartidas)).
 
 ## 5. Provalo {#probar}
 

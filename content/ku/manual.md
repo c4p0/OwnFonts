@@ -47,7 +47,7 @@ Dema amade be, tu dê fonta xwe di bikaranînê de û bişkokên daxistinê bib�
 - “Nimûneya PDF”: pelek bi fonta te di çend mezinahiyan de û hemû tîpên wê.
 - Ger hin tîp nehatibin xêzkirin, ew têne rêzkirin: ew ê bi fonteke din xuya bibin.
 
-Ger tu wê tomar an parve nekî, font **piştî 72 demjimêran tê jêbirin**: berî wê daxe. Bi hesabekê tu dikarî “Di hesabê min de tomar bike” nîşan bikî (taybet û mayînde, heta 20 fontan). “Fonta min bi civakê re parve bike” wê bi lîsansa azad a ku tu hildibijêrî diweşîne; bêyî têketinê ew wekî “Nenas” tê weşandin û tu nikarî bi xwe wê rakî (li [mercan](../terminos/#compartidas) binêre). Fontên te yên tomarkirî di “Fontên min” de xuya dibin.
+Fonta te li OwnFonts tê hilanîn û qediya wê nayê, lê di tu lîsteyê de xuya nabe: niha daxe. Di vê gerokê de tu dê wê di edîtorê de jî, di “Di vê gerokê de hatine çêkirin” de bibînî. Bi hesabekê tu dikarî “Di hesabê min de tomar bike” nîşan bikî (taybet, heta 20 fontan) da ku wê di “Fontên min” de bibînî. “Fonta min bi civakê re parve bike” wê bi lîsansa azad a ku tu hildibijêrî diweşîne; bêyî têketinê ew wekî “Nenas” tê weşandin û tu nikarî bi xwe wê rakî (li [mercan](../terminos/#compartidas) binêre).
 
 ## 5. Biceribîne {#probar}
 

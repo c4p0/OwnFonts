@@ -22,7 +22,7 @@ Zure datuak eta tresnak zure kontrolpean egon beharko lukete. OwnFonts zure zerb
 
 ## Pribatutasuna {#privacidad}
 
-Ez dugu zu zelatatu beharrik botak geldiarazteko: nahikoa da zure nabigatzaileak atzeko planoan ebazten duen kalkulu txiki bat (ALTCHA). Ez dugu publizitate- edo analitika-cookierik erabiltzen, eta zure letra-tipoak 72 orduren buruan ezabatzen dira, gorde edo partekatzea erabakitzen ez baduzu. Xehetasunak [pribatutasun-politikan](/terminos/#privacidad).
+Ez dugu zu zaintzeko beharrik botak geldiarazteko: nahikoa da zure nabigatzaileak atzeko planoan ebazten duen kalkulu txiki bat (ALTCHA). Ez dugu publizitate- edo analitika-cookierik erabiltzen, eta zure letra-tipoak ez dira inongo zerrendatan agertzen, zuk partekatzea erabakitzen ez baduzu. Xehetasunak [pribatutasun-politikan](/eu/terminos/#privacidad).
 
 ## Guztion ona {#bien-comun}
 

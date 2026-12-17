@@ -2,7 +2,7 @@
 title: "Conditions générales"
 description: "Conditions d’utilisation, confidentialité et licences d’OwnFonts."
 layout: "legal"
-updated: "15 décembre 2026"
+updated: "17 décembre 2026"
 ---
 
 OwnFonts (https://ownfonts.org) est un service gratuit et expérimental, 100 % logiciel libre ([AGPLv3](#licencia)), pour créer des polices à partir de votre écriture. En l’utilisant, vous acceptez ces conditions. Si vous n’êtes pas d’accord, ne l’utilisez pas.
@@ -33,7 +33,7 @@ Nous pouvons retirer du contenu et fermer les comptes qui ne respectent pas ces 
 ## 4. Vos polices {#tus-fuentes}
 
 - **Les polices que vous créez vous appartiennent.** OwnFonts ne revendique aucun droit sur votre écriture ni sur les polices générées.
-- Les polices **non partagées** sont supprimées automatiquement au bout de **72 heures**. D’ici là, toute personne connaissant le nom du fichier pourrait les télécharger.
+- Les polices **non partagées** restent stockées sur le serveur et n’expirent pas. Elles ne figurent dans aucune liste, mais toute personne qui connaît le nom du fichier pourrait les télécharger. Pour en faire supprimer une, demandez-le dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues) en indiquant son nom.
 - Avec un compte, vous pouvez **enregistrer une police dans votre compte** (jusqu’à 20) : elle est privée, vous seul la voyez et la téléchargez, et elle n’expire pas. Elle est supprimée quand vous la retirez ou si votre compte est supprimé.
 - Les polices que vous envoyez à l’éditeur depuis votre ordinateur servent uniquement à les ajuster et sont supprimées au bout de **24 heures** ; elles ne sont jamais publiées.
 - Chaque police générée porte dans ses métadonnées une **marque d'origine** : « Created with OwnFonts », le lien vers le code source et l'adresse du site qui l'a générée. Elle ne contient aucune donnée vous concernant. Comme la police vous appartient, vous pouvez modifier ces métadonnées avec n'importe quel éditeur de polices.

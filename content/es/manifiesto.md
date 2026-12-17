@@ -22,7 +22,7 @@ Tus datos y tus herramientas deberían estar bajo tu control. Puedes instalar Ow
 
 ## Privacidad {#privacidad}
 
-No necesitamos vigilarte para frenar a los bots: un pequeño cálculo que tu navegador resuelve en segundo plano (ALTCHA) basta. No usamos cookies de publicidad ni de analítica, y tus fuentes se borran a las 72 horas salvo que tú decidas guardarlas o compartirlas. Detalles en la [política de privacidad](/terminos/#privacidad).
+No necesitamos vigilarte para frenar a los bots: un pequeño cálculo que tu navegador resuelve en segundo plano (ALTCHA) basta. No usamos cookies de publicidad ni de analítica, y tus fuentes no aparecen en ninguna lista salvo que tú decidas compartirlas. Detalles en la [política de privacidad](/terminos/#privacidad).
 
 ## Bien común {#bien-comun}
 

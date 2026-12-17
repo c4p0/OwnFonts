@@ -2,7 +2,7 @@
 title: "Nutzungsbedingungen"
 description: "Nutzungsbedingungen, Datenschutz und Lizenzen von OwnFonts."
 layout: "legal"
-updated: "15. Dezember 2026"
+updated: "17. Dezember 2026"
 ---
 
 OwnFonts (https://ownfonts.org) ist ein kostenloser und experimenteller Dienst – 100 % freie Software ([AGPLv3](#licencia)) –, mit dem du aus deiner Handschrift Schriften erstellen kannst. Mit der Nutzung akzeptierst du diese Bedingungen. Wenn du nicht einverstanden bist, nutze den Dienst nicht.
@@ -33,7 +33,7 @@ Wir können Inhalte entfernen und Konten schließen, die gegen diese Regeln vers
 ## 4. Deine Schriften {#tus-fuentes}
 
 - **Die Schriften, die du erstellst, gehören dir.** OwnFonts beansprucht keinerlei Rechte an deiner Handschrift oder an den erzeugten Schriften.
-- **Nicht geteilte** Schriften werden nach **72 Stunden** automatisch gelöscht. Bis dahin könnte sie jeder herunterladen, der den Dateinamen kennt.
+- **Nicht geteilte** Schriften bleiben auf dem Server gespeichert und laufen nicht ab. Sie erscheinen in keiner Liste, aber wer den Dateinamen kennt, könnte sie herunterladen. Um eine löschen zu lassen, bitte im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues) unter Angabe ihres Namens darum.
 - Mit einem Konto kannst du **eine Schrift in deinem Konto speichern** (bis zu 20): Sie ist privat, nur du siehst und lädst sie herunter, und sie läuft nicht ab. Sie wird gelöscht, wenn du sie entfernst oder dein Konto gelöscht wird.
 - Schriften, die du von deinem Computer in den Editor lädst, werden nur zum Anpassen verwendet und nach **24 Stunden** gelöscht; sie werden nie veröffentlicht.
 - Jede erzeugte Schrift enthält in ihren Metadaten eine **Herkunftsangabe**: „Created with OwnFonts“, den Link zum Quellcode und die Adresse der Website, die sie erzeugt hat. Sie enthält keine Daten über dich. Da die Schrift dir gehört, kannst du diese Metadaten mit jedem Schrifteditor ändern.

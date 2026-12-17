@@ -47,7 +47,7 @@ Listo kaptinqa, qillqa layaykita llamk'achisqata, uraykachina botonkunatapas rik
 - «PDF qhawarina»: qillqa layaykiwan achka sayaykunapi, llapan sanampankunawan huk raphi.
 - Wakin sanampakuna mana siq'isqa kaptinqa, listapi rikhurinku: huk qillqa layawan rikhurinqa.
 
-Mana waqaychaspa nitaq rakinakuspaqa, qillqa layaqa **72 horasmanta chinkachisqa kanqa**: ñawpaqta uraykachiy. Cuentayuq kaspaqa «Cuentaypi waqaychay» nisqata marcayta atinki (pakasqa, wiñaypaq, 20 qillqa layakama). «Qillqa layayta ayllu masiwan rakinakuy» nisqaqa akllasqayki qispi licenciawan uyarichin; mana yaykuspaqa «Mana riqsisqa» hina uyarichikun, manataq kikiyki qichuyta atinkichu ([kamachikuykunata](../terminos/#compartidas) qhaway). Waqaychasqa qillqa layaykikunaqa «Qillqa layaykuna» nisqapi rikhurinku.
+Qillqa layayki OwnFontspi waqaychasqam qhipan, manataq tukukunchu, ichaqa manam mayqin listapipas rikhurinchu: kunan uraykachiy. Kay navegadorpiqa editorpipas rikunki, «Kay navegadorpi ruwasqa» nisqapi. Cuentayuq kaspaqa «Cuentaypi waqaychay» nisqata marcayta atinki (pakasqa, 20 qillqa layakama) «Qillqa layaykuna» nisqapi tarinaykipaq. «Qillqa layayta ayllu masiwan rakinakuy» nisqaqa akllasqayki qispi licenciawan uyarichin; mana yaykuspaqa «Mana riqsisqa» hina uyarichikun, manataq kikiyki qichuyta atinkichu ([kamachikuykunata](../terminos/#compartidas) qhaway).
 
 ## 5. Malliy {#probar}
 

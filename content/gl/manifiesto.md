@@ -22,7 +22,7 @@ Os teus datos e as túas ferramentas deberían estar baixo o teu control. Podes 
 
 ## Privacidade {#privacidad}
 
-Non precisamos vixiarte para frear os bots: abonda cun pequeno cálculo que o teu navegador resolve en segundo plano (ALTCHA). Non usamos cookies de publicidade nin de analítica, e as túas fontes bórranse ás 72 horas, agás que decidas gardalas ou compartilas. Detalles na [política de privacidade](/terminos/#privacidad).
+Non necesitamos vixiarte para frear os bots: abonda cun pequeno cálculo que o teu navegador resolve en segundo plano (ALTCHA). Non usamos cookies de publicidade nin de analítica, e as túas fontes non aparecen en ningunha lista salvo que ti decidas compartilas. Detalles na [política de privacidade](/gl/terminos/#privacidad).
 
 ## Ben común {#bien-comun}
 

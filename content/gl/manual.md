@@ -3,7 +3,7 @@ title: "Manual de uso"
 description: "Como crear, axustar e instalar a túa fonte con OwnFonts, paso a paso."
 layout: "legal"
 translation_note: false
-updated: "10 de decembro de 2026"
+updated: "17 de decembro de 2026"
 ---
 
 Con OwnFonts convertes a túa letra nunha fonte que podes instalar no teu equipo ou usar nunha web. Só necesitas unha impresora (ou unha tableta para debuxar sobre o PDF), un rotulador negro e un escáner ou o móbil. É de balde e non fai falta conta para crear unha fonte.
@@ -47,7 +47,7 @@ Ao rematar verás a túa fonte escrita e os botóns de descarga:
 - «Mostra en PDF»: unha folla coa túa fonte en varios tamaños e todos os seus caracteres.
 - Se quedaron caracteres sen debuxar, indícase cales: verase con outra fonte.
 
-Sen conta, a fonte **bórrase ás 72 horas**: descárgaa antes. Se inicias sesión podes marcar «Gardar na miña conta» (privada e sen caducidade, ata 20 fontes) ou «Compartir a miña fonte coa comunidade» (pública con licenza CC BY 4.0; consulta os [termos](../terminos/#compartidas)). As túas fontes gardadas aparecen en «As miñas fontes».
+A túa fonte queda gardada en OwnFonts e non caduca, pero non aparece en ningunha lista: descárgaa agora. Neste navegador tamén a verás no editor, en «Xeradas neste navegador». Cunha conta podes marcar «Gardar na miña conta» (privada, ata 20 fontes) para atopala en «As miñas fontes». «Compartir a miña fonte coa comunidade» publícaa coa licenza libre que escollas; sen iniciar sesión publícase como «Descoñecido» e non a poderás quitar ti (ver os [termos](../terminos/#compartidas)).
 
 ## 5. Próbaa {#probar}
 

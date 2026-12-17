@@ -33,7 +33,7 @@ Możemy usuwać treści i zamykać konta naruszające te zasady.
 ## 4. Twoje kroje {#tus-fuentes}
 
 - **Kroje, które tworzysz, należą do ciebie.** OwnFonts nie rości sobie żadnych praw do twojego pisma ani do wygenerowanych krojów.
-- **Nieudostępnione** kroje są automatycznie usuwane po **72 godzinach**. Do tego czasu każdy, kto zna nazwę pliku, może je pobrać.
+- **Nieudostępnione** kroje pozostają zapisane na serwerze i nie wygasają. Nie pojawiają się na żadnej liście, ale każdy, kto zna nazwę pliku, mógłby je pobrać. Aby usunąć któryś z nich, poproś o to w [repozytorium OwnFonts](https://github.com/c4p0/OwnFonts/issues), podając jego nazwę.
 - Z kontem możesz **zapisać krój na koncie** (do 20): jest prywatny, tylko ty możesz go zobaczyć i pobrać, i nie wygasa. Zostaje usunięty, gdy go usuniesz lub gdy zostanie usunięte twoje konto.
 - Kroje przesłane do edytora z twojego komputera służą wyłącznie do ich dostosowania i są usuwane po **24 godzinach**; nigdy nie są publikowane.
 - Każdy wygenerowany krój zawiera w metadanych **znak pochodzenia**: „Created with OwnFonts”, link do kodu źródłowego i adres strony, która go wygenerowała. Nie zawiera żadnych danych o tobie. Ponieważ krój należy do ciebie, możesz zmienić te metadane w dowolnym edytorze krojów.

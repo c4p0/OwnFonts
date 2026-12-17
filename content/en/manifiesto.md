@@ -22,7 +22,7 @@ Your data and your tools should be under your control. You can install OwnFonts 
 
 ## Privacy {#privacidad}
 
-We do not need to watch you to stop bots: a small calculation your browser solves in the background (ALTCHA) is enough. We use no advertising or analytics cookies, and your fonts are deleted after 72 hours unless you choose to keep or share them. Details in the [privacy policy](/terminos/#privacidad).
+We do not need to watch you to stop bots: a small calculation your browser solves in the background (ALTCHA) is enough. We use no advertising or analytics cookies, and your fonts are not listed anywhere unless you choose to share them. Details in the [privacy policy](/en/terminos/#privacidad).
 
 ## Common good {#bien-comun}
 

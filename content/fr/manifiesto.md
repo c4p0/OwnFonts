@@ -22,7 +22,7 @@ Tes données et tes outils devraient rester sous ton contrôle. Tu peux installe
 
 ## Vie privée {#privacidad}
 
-Nous n'avons pas besoin de te surveiller pour arrêter les robots : un petit calcul que ton navigateur résout en arrière-plan (ALTCHA) suffit. Nous n'utilisons aucun cookie publicitaire ni de mesure d'audience, et tes polices sont supprimées au bout de 72 heures, sauf si tu décides de les garder ou de les partager. Détails dans la [politique de confidentialité](/terminos/#privacidad).
+Nous n’avons pas besoin de vous surveiller pour arrêter les robots : un petit calcul que votre navigateur résout en arrière-plan (ALTCHA) suffit. Nous n’utilisons aucun cookie publicitaire ni d’analyse, et vos polices ne figurent dans aucune liste, sauf si vous décidez de les partager. Détails dans la [politique de confidentialité](/fr/terminos/#privacidad).
 
 ## Bien commun {#bien-comun}
 

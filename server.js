@@ -217,8 +217,6 @@ const tplName = t => msg(`tpl_${t.id}`);
 // Formatos que genera svg_to_fongorge.py
 const FONT_FORMATS = ['ttf', 'otf', 'woff2'];
 const COMMUNITY_URL = '/fonts/comunidad';
-// Las fuentes no compartidas se borran a las 72 horas
-const FONT_TTL_HOURS = 72;
 
 // Crear directorios si no existen
 Object.values(PATHS).forEach(dir => {
@@ -242,25 +240,7 @@ const purgeUploads = () => {
 purgeUploads();
 setInterval(purgeUploads, 30 * 60 * 1000).unref();
 
-// Caducidad de las fuentes no compartidas: borra los archivos de public/fonts/
-// (no las subcarpetas como comunidad/) con más de FONT_TTL_HOURS, cada hora
-const purgeFonts = () => {
-  const limit = Date.now() - FONT_TTL_HOURS * 60 * 60 * 1000;
-  fs.readdir(PATHS.fonts, { withFileTypes: true }, (err, entries) => {
-    if (err) return;
-    for (const entry of entries) {
-      if (!entry.isFile()) continue;
-      const f = path.join(PATHS.fonts, entry.name);
-      fs.stat(f, (e, st) => {
-        if (!e && st.mtimeMs < limit) {
-          fs.rm(f, { force: true }, () => console.log(`Fuente caducada eliminada: ${entry.name}`));
-        }
-      });
-    }
-  });
-};
-purgeFonts();
-setInterval(purgeFonts, 60 * 60 * 1000).unref();
+// Las fuentes generadas no caducan (desde 2026-12-17): ya no hay purga de public/fonts/
 // Documentos del editor cuya fuente ya no existe, y subidas de más de 24 h
 setInterval(() => editor.purgeDocs(fontExists), 60 * 60 * 1000).unref();
 setTimeout(() => editor.purgeDocs(fontExists), 60 * 1000).unref();
@@ -511,7 +491,7 @@ const processJob = async (id, template, files, pdfPages, fontName, owner, keep, 
         kept,                           // guardada en la cuenta (privada, sin caducidad)
         keepFailed: keep && !kept ? msg('my_quota', { max: MAX_PRIVATE }) : undefined,
         edit,                           // { id, token } para el editor
-        expiresInHours: share || kept ? null : FONT_TTL_HOURS,
+        expiresInHours: null,
         missing: report?.missing || [],  // caracteres de la plantilla sin dibujar
         downloads: formats.map(ext => ({
           format: ext.toUpperCase(), file: `${cleanFontName}.${ext}`, url: dl(`${cleanFontName}.${ext}`)

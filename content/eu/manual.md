@@ -3,7 +3,7 @@ title: "Erabiltzailearen gida"
 description: "Nola sortu, doitu eta instalatu zure letra-tipoa OwnFonts-ekin, urratsez urrats."
 layout: "legal"
 translation_note: false
-updated: "2026ko abenduaren 10a"
+updated: "2026ko abenduaren 17a"
 ---
 
 OwnFonts-ekin zure eskuzko idazkera ordenagailuan instalatu edo webgune batean erabil dezakezun letra-tipo bihurtzen duzu. Inprimagailu bat (edo PDFaren gainean marrazteko tableta bat), errotulagailu beltz bat eta eskaner bat edo mugikorra baino ez dituzu behar. Doakoa da, eta ez duzu konturik behar letra-tipo bat sortzeko.
@@ -47,7 +47,7 @@ Amaitzean zure letra-tipoarekin idatzitako testua eta deskarga-botoiak ikusiko d
 - «PDF lagina»: zure letra-tipoa hainbat tamainatan eta karaktere guztiekin dituen orria.
 - Karaktereren bat marraztu gabe geratu bada, zein diren adierazten da: beste letra-tipo batekin ikusiko dira.
 
-Konturik gabe, letra-tipoa **72 orduren buruan ezabatzen da**: deskargatu lehenago. Saioa hasten baduzu, «Gorde nire kontuan» markatu dezakezu (pribatua eta iraungitzerik gabe, 20 letra-tiporaino) edo «Partekatu nire letra-tipoa komunitatearekin» (publikoa, CC BY 4.0 lizentziarekin; ikusi [baldintzak](../terminos/#compartidas)). Gordetako letra-tipoak «Nire letra-tipoak» atalean agertzen dira.
+Zure letra-tipoa OwnFontsen gordeta geratzen da eta ez da iraungitzen, baina ez da inongo zerrendatan agertzen: deskargatu orain. Nabigatzaile honetan editorean ere ikusiko duzu, «Nabigatzaile honetan sortuak» atalean. Kontu batekin «Gorde nire kontuan» marka dezakezu (pribatua, 20 letra-tipo arte) «Nire letra-tipoak» atalean aurkitzeko. «Partekatu nire letra-tipoa komunitatearekin» aukerak zuk aukeratutako lizentzia librearekin argitaratzen du; saiorik hasi gabe «Ezezaguna» gisa argitaratzen da eta ezin izango duzu zuk kendu (ikus [baldintzak](../terminos/#compartidas)).
 
 ## 5. Proba ezazu {#probar}
 

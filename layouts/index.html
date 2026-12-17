@@ -984,7 +984,7 @@ document.getElementById('uploadForm').addEventListener('submit', function(e) {
           const expiry = document.getElementById('fontExpiry');
           expiry.textContent = result.shared
             ? tf('shared_done')
-            : result.kept ? tf('kept_done') : tf('expiry', { hours: result.expiresInHours || 72 });
+            : result.kept ? tf('kept_done') : tf('expiry');
           if (result.keepFailed) expiry.textContent += ` ${result.keepFailed}`;
           if (result.shared && window.loadCommunityFonts) window.loadCommunityFonts();
           if (result.kept) window.loadMyFonts?.();
