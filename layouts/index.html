@@ -279,6 +279,8 @@
       tab.tabIndex = on ? 0 : -1;
       document.getElementById(`plantillas-${tab.dataset.group}`).classList.toggle('active', on);
       if (on && focus) tab.focus();
+      // La guía «Cómo rellenar la plantilla» muestra la misma escritura
+      if (on) document.dispatchEvent(new CustomEvent('of:script', { detail: g }));
       // Que la pestaña activa quede entera a la vista en la fila deslizable
       if (on) {
         const bar = tab.parentElement;

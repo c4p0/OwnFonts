@@ -1133,6 +1133,7 @@ html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
 $fill-cap: #2f6fde;
 $fill-x: #1a9e5c;
 $fill-base: #e8731c;
+$fill-sq: #8e3bc4;
 
 .fill-cells {
   width: 100%;
@@ -1169,6 +1170,17 @@ $fill-base: #e8731c;
     &.on { opacity: 1; }
   }
 
+  // Cuadro de chino, japonés y coreano
+  .fill-sq {
+    fill: rgba($fill-sq, 0.08);
+    stroke: $fill-sq;
+    stroke-width: 2.5;
+    stroke-dasharray: 10 6;
+  }
+
+  &.is-cjk .fill-guide { opacity: 0.35; }
+  &.is-cjk .fill-ink path { stroke-width: 11; }
+
   .fill-ink path {
     fill: none;
     stroke: #111;
@@ -1197,6 +1209,7 @@ $fill-base: #e8731c;
   &.fill-swatch-cap { border-color: $fill-cap; }
   &.fill-swatch-x { border-color: $fill-x; }
   &.fill-swatch-base { border-color: $fill-base; }
+  &.fill-swatch-sq { flex-basis: 22px; height: 22px; margin-right: 12px; border: 3px dashed $fill-sq; }
 }
 
 .fill-steps {

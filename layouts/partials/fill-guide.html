@@ -1,16 +1,24 @@
 <!-- Cómo rellenar la plantilla: celdas animadas con las guías reales de la plantilla.
      Medidas de una celda de pagina1.png (287 × 390 px): cabecera hasta 58, guías a
-     125 (mayúsculas), 189 (minúsculas) y 292 (línea base); debajo, los descendentes. -->
+     125 (mayúsculas), 189 (minúsculas) y 292 (línea base); debajo, los descendentes.
+     Chino, japonés y coreano: el carácter llena un cuadro de ~80 a ~318 (svg_to_fongorge
+     lo escala ×1,15 y lo baja 100 unidades: queda entre −80 y 790, como HANGUL_CELL).
+     La escritura cambia con las pestañas de «Elige tu plantilla» (evento of:script). -->
 {{ $t := partial "t.html" . }}
+{{ $script := index (dict "ja" "japones" "ko" "coreano" "zh" "chino" "el" "griego" "ru" "ruso") site.Language.Lang | default "latino" }}
+{{ $keys := slice "fill_intro" "fill_intro_cjk" "fill_lower_g" "fill_asc_g" "fill_desc_g" "fill_sq_d" "fill_zh1_t" "fill_zh2_t" "fill_zh2_d" "fill_hira_t" "fill_kata_t" "fill_kanji_t" "fill_ko_c_t" "fill_ko_v_t" "fill_ko_jamo_d" "fill_ko_s_t" "fill_ko_s_d" }}
+{{ range slice "upper" "lower" "asc" "desc" "num" "sym" }}{{ $keys = $keys | append (printf "fill_%s_t" .) (printf "fill_%s_d" .) }}{{ end }}
+{{ $texts := dict }}
+{{ range $keys }}{{ $texts = merge $texts (dict . (index $t .)) }}{{ end }}
 <section class="section fill-guide-section" id="como-rellenar">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-10 text-center">
         <h2 class="section-title mb-3">{{ $t.fill_title }}</h2>
-        <p class="templates-intro mx-auto">{{ $t.fill_intro }}</p>
+        <p class="templates-intro mx-auto" id="fillIntro">{{ $t.fill_intro }}</p>
       </div>
     </div>
-    <div class="row g-4 align-items-center mt-1" id="fillGuide">
+    <div class="row g-4 align-items-center mt-1" id="fillGuide" data-script="{{ $script }}">
       <div class="col-lg-7">
         <svg class="fill-cells" viewBox="0 0 861 390" role="img" aria-labelledby="fillCaptionTitle">
           <defs>
@@ -23,6 +31,10 @@
             <rect class="fill-zone" data-zone="x" x="0" y="189" width="861" height="103"/>
             <rect class="fill-zone" data-zone="desc" x="0" y="292" width="861" height="98"/>
           </g>
+          <!-- cuadro de chino, japonés y coreano -->
+          <rect class="fill-zone fill-sq" data-zone="sq" x="22" y="78" width="243" height="242"/>
+          <rect class="fill-zone fill-sq" data-zone="sq" x="309" y="78" width="243" height="242"/>
+          <rect class="fill-zone fill-sq" data-zone="sq" x="596" y="78" width="243" height="242"/>
           <!-- guías de la plantilla -->
           <line class="fill-guide fill-guide-cap" x1="0" y1="125" x2="861" y2="125"/>
           <line class="fill-guide fill-guide-x" x1="0" y1="189" x2="861" y2="189"/>
@@ -52,11 +64,12 @@
       </div>
       <div class="col-lg-5">
         <ul class="fill-legend list-unstyled mb-3">
-          <li><span class="fill-swatch fill-swatch-cap"></span>{{ $t.fill_cap }}</li>
-          <li><span class="fill-swatch fill-swatch-x"></span>{{ $t.fill_x }}</li>
-          <li><span class="fill-swatch fill-swatch-base"></span>{{ $t.fill_base }}</li>
+          <li class="fill-legend-line"><span class="fill-swatch fill-swatch-cap"></span>{{ $t.fill_cap }}</li>
+          <li class="fill-legend-line"><span class="fill-swatch fill-swatch-x"></span>{{ $t.fill_x }}</li>
+          <li class="fill-legend-line"><span class="fill-swatch fill-swatch-base"></span>{{ $t.fill_base }}</li>
+          <li class="fill-legend-sq" hidden><span class="fill-swatch fill-swatch-sq"></span>{{ $t.fill_square }}</li>
         </ul>
-        <div class="fill-steps mb-3" role="group" aria-label="{{ $t.fill_title }}">
+        <div class="fill-steps mb-3" role="group" aria-label="{{ $t.fill_title }}" id="fillSteps">
           {{ range $i, $k := slice "upper" "lower" "asc" "desc" "num" "sym" }}
           <button type="button" class="btn btn-sm fill-step" data-step="{{ $i }}"
                   data-title="{{ index $t (printf "fill_%s_t" $k) }}" data-text="{{ index $t (printf "fill_%s_d" $k) }}">{{ index $t (printf "fill_%s_t" $k) }}</button>
@@ -73,6 +86,7 @@
   </div>
 </section>
 
+<script type="application/json" id="fillTexts">{{ $texts | jsonify | safeJS }}</script>
 <script>
 (() => {
   // Trazos a mano alzada en coordenadas de una celda (287 × 390)
@@ -96,37 +110,128 @@
     '?': ['M105 162 C105 113 185 113 183 160 C182 196 142 200 142 242', 'M142 285 L142 289'],
     ',': ['M150 278 C153 300 146 322 130 338']
   };
-  // Cada paso: caracteres y zonas resaltadas
-  const STEPS = [
-    { chars: 'HAE', zones: ['asc', 'x'] },
-    { chars: 'axn', zones: ['x'] },
-    { chars: 'bdl', zones: ['asc', 'x'] },
-    { chars: 'gpy', zones: ['x', 'desc'] },
-    { chars: '147', zones: ['asc', 'x'] },
-    { chars: '!?,', zones: ['asc', 'x', 'desc'] }
-  ];
+  // Griego, cirílico y CJK (cuadro de x 22–265, y 78–320)
+  Object.assign(P, {
+    'Δ': ['M142 127 L84 291 L201 290 L142 127'],
+    'Σ': ['M190 128 L98 128 L150 208 L96 290 L194 290'],
+    'Ω': ['M92 290 L124 290 L124 272 C78 245 84 130 143 128 C202 130 208 245 162 272 L162 290 L195 290'],
+    'α': ['M184 196 C172 300 106 300 104 242 C102 190 166 186 178 240 C185 270 192 290 202 289'],
+    'ε': ['M176 202 C160 186 112 189 113 214 C114 236 140 239 152 239 C120 240 104 254 106 270 C108 296 162 298 182 278'],
+    'ν': ['M100 194 C120 232 134 270 145 291 C160 250 178 215 190 190'],
+    'β': ['M112 360 L110 172 C110 112 186 114 181 165 C178 196 146 200 134 203 C192 205 196 291 142 291 C126 291 116 283 111 271'],
+    'δ': ['M178 136 C158 120 110 122 112 146 C115 172 186 180 186 240 C186 286 146 294 126 291 C94 286 94 230 120 210 C134 199 148 195 160 190'],
+    'λ': ['M100 128 C132 128 142 162 192 291', 'M148 206 L96 291'],
+    'γ': ['M98 195 C126 186 136 222 150 290', 'M192 192 C170 240 152 290 143 332 C139 352 152 364 158 346 C162 330 154 302 150 290'],
+    'η': ['M100 193 C110 200 112 215 112 292', 'M112 226 C126 186 184 186 183 230 L183 360'],
+    'ρ': ['M114 360 L113 244 C113 202 134 190 150 190 C186 190 190 240 185 262 C178 296 130 298 114 266'],
+    'Б': ['M190 128 L102 128 L101 290 L150 290 C202 290 202 207 150 207 L101 207'],
+    'Ж': ['M143 127 L143 291', 'M86 128 L143 208 L200 128', 'M84 291 L126 205', 'M202 291 L160 205'],
+    'Я': ['M182 291 L182 128 L140 128 C94 128 94 208 140 208 L182 208', 'M150 208 L98 291'],
+    'г': ['M108 291 L108 192 L180 192'],
+    'ж': ['M143 191 L143 292', 'M98 191 L143 243 L188 191', 'M96 292 L130 238', 'M190 292 L156 238'],
+    'я': ['M180 291 L180 192 L140 192 C106 192 106 241 140 241 L180 241', 'M148 241 L104 291'],
+    'б': ['M182 128 C150 132 116 142 110 210 C105 262 116 292 145 292 C180 292 186 262 184 240 C181 205 130 196 110 232'],
+    'ф': ['M143 128 L143 360', 'M143 192 C84 190 84 292 143 290 C202 292 202 190 143 192'],
+    'р': ['M110 192 L110 360', 'M110 230 C125 188 185 190 183 240 C181 292 125 295 110 262'],
+    'у': ['M105 190 L145 290', 'M185 190 L140 322 C130 352 115 362 100 360'],
+    'д': ['M120 192 C122 240 114 270 98 291 L190 291 L182 192 L120 192', 'M98 291 L96 322', 'M190 291 L192 322'],
+    '人': ['M150 92 C150 182 120 262 48 312', 'M146 172 C176 242 212 286 248 306'],
+    '大': ['M52 166 L236 160', 'M145 88 C148 192 116 272 44 316', 'M152 192 C176 252 206 286 248 310'],
+    '中': ['M62 140 L66 250', 'M62 142 L224 138 L220 250', 'M66 246 L220 246', 'M143 84 L145 318'],
+    '我': ['M120 96 C100 108 80 112 56 112', 'M48 160 L138 156', 'M92 104 L92 300 L76 290', 'M44 250 L138 210', 'M150 150 L250 146', 'M172 84 C172 200 200 280 248 312 L252 270', 'M232 196 C210 250 180 290 140 316', 'M210 92 L232 112'],
+    '和': ['M118 90 L52 112', 'M44 152 L136 148', 'M92 104 L94 316', 'M92 166 L46 262', 'M98 182 L134 222', 'M166 148 L170 282', 'M166 150 L240 146 L234 282', 'M170 276 L234 276'],
+    '是': ['M80 92 L84 186', 'M80 94 L206 92 L202 186', 'M84 138 L202 138', 'M84 184 L202 184', 'M44 220 L242 216', 'M145 222 L145 300', 'M146 256 L212 254', 'M96 232 C92 270 74 300 46 316', 'M102 284 C150 316 200 314 250 310'],
+    'あ': ['M70 134 L204 124', 'M128 88 C124 160 130 242 162 292', 'M176 174 C120 282 58 272 68 230 C78 180 202 160 232 222 C252 272 202 302 168 302'],
+    'い': ['M74 118 C68 200 84 282 110 266', 'M190 140 C216 170 232 222 226 252'],
+    'う': ['M104 94 C130 104 160 108 176 100', 'M74 176 C130 150 212 150 212 212 C212 262 160 296 104 312'],
+    'ア': ['M58 110 L228 104 C216 150 190 176 160 192', 'M146 150 C150 232 120 282 68 312'],
+    'イ': ['M212 94 C170 160 110 206 48 232', 'M150 164 L150 316'],
+    'ウ': ['M145 84 L145 124', 'M64 130 L64 176', 'M64 130 L226 128 C220 232 170 292 100 316'],
+    '日': ['M80 94 L84 306', 'M80 96 L206 94 L200 306', 'M83 200 L203 198', 'M84 300 L200 300'],
+    '本': ['M48 140 L242 134', 'M145 84 L145 316', 'M140 146 C120 212 90 252 44 282', 'M150 146 C176 212 206 252 246 282', 'M94 252 L196 250'],
+    'ㄱ': ['M68 100 L216 100 C210 202 180 262 118 312'],
+    'ㄴ': ['M80 94 L80 290 L232 290'],
+    'ㅎ': ['M124 88 L166 104', 'M64 140 L226 138', 'M145 180 C94 180 90 292 145 292 C200 292 196 180 145 180'],
+    'ㅏ': ['M118 84 L118 316', 'M118 200 L202 200'],
+    'ㅗ': ['M145 140 L145 270', 'M48 270 L242 270'],
+    'ㅣ': ['M145 84 L145 316'],
+    '한': ['M80 86 L106 98', 'M52 116 L142 114', 'M98 134 C68 134 68 192 98 192 C128 192 128 134 98 134', 'M172 82 L172 216', 'M172 150 L218 150', 'M80 232 L80 306 L228 306'],
+    '국': ['M64 88 L218 88 L216 140', 'M44 176 L244 174', 'M145 176 L145 214', 'M70 236 L218 236 L214 314'],
+    '어': ['M100 120 C50 120 50 260 100 260 C150 260 150 120 100 120', 'M200 82 L200 318', 'M150 190 L200 190']
+  });
+  // Pasos de cada escritura: caracteres, zonas resaltadas y textos (t título, d explicación)
+  const L = { t: 'fill_lower_t', d: 'fill_lower_g' }, A = { t: 'fill_asc_t', d: 'fill_asc_g' }, Dd = { t: 'fill_desc_t', d: 'fill_desc_g' };
+  const LAT = [
+    { chars: 'HAE', zones: ['asc', 'x'], k: 'upper' },
+    { chars: 'axn', zones: ['x'], k: 'lower' },
+    { chars: 'bdl', zones: ['asc', 'x'], k: 'asc' },
+    { chars: 'gpy', zones: ['x', 'desc'], k: 'desc' },
+    { chars: '147', zones: ['asc', 'x'], k: 'num' },
+    { chars: '!?,', zones: ['asc', 'x', 'desc'], k: 'sym' }
+  ].map(s => ({ ...s, t: `fill_${s.k}_t`, d: `fill_${s.k}_d` }));
+  const sq = ['sq'];
+  const SCRIPTS = {
+    latino: LAT,
+    griego: [{ ...LAT[0], chars: 'ΔΣΩ' }, { ...LAT[1], ...L, chars: 'αεν' }, { ...LAT[2], ...A, chars: 'βδλ' }, { ...LAT[3], ...Dd, chars: 'γηρ' }, LAT[4], LAT[5]],
+    ruso: [{ ...LAT[0], chars: 'БЖЯ' }, { ...LAT[1], ...L, chars: 'гжя' }, { ...LAT[2], ...A, chars: 'бф' }, { ...LAT[3], ...Dd, chars: 'руд' }, LAT[4], LAT[5]],
+    chino: [{ chars: '人大中', zones: sq, t: 'fill_zh1_t', d: 'fill_sq_d' }, { chars: '我和是', zones: sq, t: 'fill_zh2_t', d: 'fill_zh2_d' }],
+    japones: [{ chars: 'あいう', zones: sq, t: 'fill_hira_t', d: 'fill_sq_d' }, { chars: 'アイウ', zones: sq, t: 'fill_kata_t', d: 'fill_sq_d' }, { chars: '日本人', zones: sq, t: 'fill_kanji_t', d: 'fill_zh2_d' }],
+    coreano: [{ chars: 'ㄱㄴㅎ', zones: sq, t: 'fill_ko_c_t', d: 'fill_ko_jamo_d' }, { chars: 'ㅏㅗㅣ', zones: sq, t: 'fill_ko_v_t', d: 'fill_ko_jamo_d' }, { chars: '한국어', zones: sq, t: 'fill_ko_s_t', d: 'fill_ko_s_d' }]
+  };
+  const T = JSON.parse(document.getElementById('fillTexts').textContent);
   const root = document.getElementById('fillGuide');
   if (!root) return;
   const NS = 'http://www.w3.org/2000/svg';
   const cells = root.querySelectorAll('.fill-ink > g');
   const labels = root.querySelectorAll('.fill-labels text');
-  const buttons = root.querySelectorAll('.fill-step');
+  const stepsBox = document.getElementById('fillSteps');
   const playBtn = document.getElementById('fillPlay');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let step = 0, timer = null, playing = !reduce, visible = false, run = 0;
+  let step = 0, timer = null, playing = !reduce, visible = false, run = 0, drawn = false;
+  let script = SCRIPTS[root.dataset.script] ? root.dataset.script : 'latino', STEPS = SCRIPTS[script], buttons = [];
+
+  // Botones de los pasos de la escritura elegida (sustituyen a los de latino del HTML)
+  function build() {
+    stepsBox.querySelectorAll('.fill-step').forEach(b => b.remove());
+    buttons = STEPS.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-sm fill-step';
+      b.textContent = T[s.t];
+      b.addEventListener('click', () => { show(i); setPlaying(false); });
+      stepsBox.insertBefore(b, playBtn);
+      return b;
+    });
+    const cjk = STEPS[0].zones.includes('sq');
+    root.querySelector('.fill-cells').classList.toggle('is-cjk', cjk);
+    root.querySelectorAll('.fill-legend-line').forEach(li => { li.hidden = cjk; });
+    root.querySelector('.fill-legend-sq').hidden = !cjk;
+    document.getElementById('fillIntro').textContent = T[cjk ? 'fill_intro_cjk' : 'fill_intro'];
+  }
+  function setScript(g) {
+    if (!SCRIPTS[g] || g === script) return;
+    script = g;
+    STEPS = SCRIPTS[g];
+    build();
+    show(0);
+    schedule();
+  }
 
   async function show(i) {
     const id = ++run;
     step = i;
+    drawn = false;
     const s = STEPS[i];
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    document.getElementById('fillCaptionTitle').textContent = buttons[i].dataset.title;
-    document.getElementById('fillCaptionText').textContent = buttons[i].dataset.text;
+    document.getElementById('fillCaptionTitle').textContent = T[s.t];
+    document.getElementById('fillCaptionText').textContent = T[s.d];
     root.querySelectorAll('.fill-zone').forEach(z => z.classList.toggle('on', s.zones.includes(z.dataset.zone)));
     const strokes = [];
-    [...s.chars].forEach((c, k) => {
-      labels[k].textContent = c;
-      cells[k].replaceChildren(...P[c].map(d => {
+    const chars = [...s.chars];
+    [0, 1, 2].forEach(k => {
+      const c = chars[k];
+      labels[k].textContent = c || '';
+      cells[k].replaceChildren(...(c ? P[c] : []).map(d => {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         strokes.push(p);
@@ -140,17 +245,21 @@
       p.style.strokeDasharray = len;
       p.style.strokeDashoffset = len;
     }
+    // Con muchos trazos (CJK) cada uno va algo más rápido
+    const speed = strokes.length > 9 ? 1.4 : 2.2;
     for (const p of strokes) {
       if (id !== run) return;
       const len = p.getTotalLength();
-      const ms = Math.max(120, len * 2.2);
+      const ms = Math.max(120, len * speed);
       p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
       await new Promise(r => setTimeout(r, ms + 60));
     }
+    if (id === run) { drawn = true; schedule(); }
   }
+  // El paso siguiente llega cuando el dibujo está terminado y se ha visto un momento
   function schedule() {
     clearTimeout(timer);
-    if (playing && visible) timer = setTimeout(() => { show((step + 1) % STEPS.length); schedule(); }, 4200);
+    if (playing && visible && (drawn || reduce)) timer = setTimeout(() => show((step + 1) % STEPS.length), 1800);
   }
   function setPlaying(on) {
     playing = on;
@@ -158,7 +267,9 @@
     playBtn.setAttribute('aria-pressed', !on);
     schedule();
   }
-  buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); setPlaying(false); }));
+  build();
+  // Pestañas de «Elige tu plantilla»
+  document.addEventListener('of:script', e => setScript(e.detail));
   playBtn.addEventListener('click', () => setPlaying(!playing));
   if (reduce) playBtn.style.display = 'none';
   // Solo se anima mientras se ve
