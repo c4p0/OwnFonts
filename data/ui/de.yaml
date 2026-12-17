@@ -436,3 +436,11 @@ ed_more: "Mehr Optionen"
 ed_less: "Weniger Optionen"
 tester_fallback: "{font} hat einige dieser Zeichen nicht; sie werden in {fallback} angezeigt."
 tpl_choose: "Version wählen"
+# Efecto pluma
+fx_pen: "Federeffekt"
+fx_pen_help: "Macht den Strich an den Enden oder je nach Richtung dünner, als wäre der Buchstabe mit Pinsel oder Tintenfeder geschrieben. Punkte (wie beim i) bleiben gleich."
+fx_pen_style: "Stil"
+fx_pen_amount: "Stärke"
+fx_pen_angle: "Federwinkel (Grad)"
+fx_pen_styles: {"pincel": "Pinsel", "ancha": "Breitfeder", "fina": "Spitzfeder", "gota": "Tintentropfen", "pincel_ancha": "Pinsel + Breitfeder"}
+fx_pen_descs: {"pincel": "Jeder Strich endet spitz wie ein Pinselstrich.", "ancha": "Die Stärke folgt der Richtung: dünn entlang der Federkante, dick quer dazu.", "fina": "Dünne Waagerechte, kräftige Senkrechte und spitze Enden (Copperplate-Stil).", "gota": "Am Ende jedes Strichs sammelt sich Tinte zu einem Tropfen.", "pincel_ancha": "Spitze Enden und Breitfeder-Kontrast zugleich."}

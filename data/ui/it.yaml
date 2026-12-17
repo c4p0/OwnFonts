@@ -436,3 +436,11 @@ ed_more: "Altre opzioni"
 ed_less: "Meno opzioni"
 tester_fallback: "{font} non ha alcune di queste lettere; vengono mostrate con {fallback}."
 tpl_choose: "Scegli la versione"
+# Efecto pluma
+fx_pen: "Effetto pennino"
+fx_pen_help: "Assottiglia il tratto alle estremità o secondo la sua direzione, come se la lettera fosse scritta con un pennello o un pennino a inchiostro. I punti (come quello della i) non cambiano."
+fx_pen_style: "Stile"
+fx_pen_amount: "Intensità"
+fx_pen_angle: "Angolo del pennino (gradi)"
+fx_pen_styles: {"pincel": "Pennello", "ancha": "Pennino a punta larga", "fina": "Pennino a punta fine", "gota": "Goccia d’inchiostro", "pincel_ancha": "Pennello + punta larga"}
+fx_pen_descs: {"pincel": "Ogni tratto finisce a punta, come una pennellata.", "ancha": "Lo spessore cambia con la direzione: sottile quando il tratto è parallelo al taglio del pennino, spesso in perpendicolare.", "fina": "Orizzontali sottili e verticali spesse, con estremità a punta (stile corsivo inglese).", "gota": "L’inchiostro si accumula alla fine di ogni tratto e forma una goccia.", "pincel_ancha": "Punte affilate e contrasto da punta larga insieme."}

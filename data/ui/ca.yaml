@@ -436,3 +436,11 @@ ed_more: "Més opcions"
 ed_less: "Menys opcions"
 tester_fallback: "{font} no té algunes d’aquestes lletres; es mostren amb {fallback}."
 tpl_choose: "Tria la versió"
+# Efecto pluma
+fx_pen: "Efecte ploma"
+fx_pen_help: "Aprima el traç als extrems o segons la seva direcció, com si la lletra s’hagués escrit amb pinzell o amb ploma de tinta. Els punts (com el de la i) no canvien."
+fx_pen_style: "Estil"
+fx_pen_amount: "Intensitat"
+fx_pen_angle: "Angle de la ploma (graus)"
+fx_pen_styles: {"pincel": "Pinzell", "ancha": "Ploma de punta ampla", "fina": "Ploma de punta fina", "gota": "Gota de tinta", "pincel_ancha": "Pinzell + punta ampla"}
+fx_pen_descs: {"pincel": "Els extrems de cada traç acaben en punta, com una pinzellada.", "ancha": "El gruix canvia amb la direcció: fi quan el traç va paral·lel al tall de la ploma, gruixut en perpendicular.", "fina": "Horitzontals fines i verticals gruixudes, amb els extrems en punta (estil cal·ligrafia anglesa).", "gota": "La tinta s’acumula al final de cada traç i forma una gota.", "pincel_ancha": "Puntes afilades i contrast de ploma ampla alhora."}

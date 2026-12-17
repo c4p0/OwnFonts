@@ -246,6 +246,25 @@
                     <button type="button" class="btn btn-sm btn-link px-0" id="edFxReset">{{ $t.fx_reset }}</button>
                   </div>
                 </div>
+                <!-- Pluma: afina el trazo en los extremos o según su dirección (ownfonts/pen_effect.py) -->
+                <div class="editor-pen" id="edPenBox">
+                  <p class="editor-h mb-1">{{ $t.fx_pen }}</p>
+                  <p class="form-text mt-0">{{ $t.fx_pen_help }}</p>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="edPenStyle" class="form-label">{{ $t.fx_pen_style }}</label>
+                      <select id="edPenStyle" class="form-select">
+                        {{ range slice "pincel" "ancha" "fina" "gota" "pincel_ancha" }}<option value="{{ . }}">{{ index $t.fx_pen_styles . }}</option>
+                        {{ end }}
+                      </select>
+                      <p class="form-text mb-0" id="edPenDesc" aria-live="polite"></p>
+                    </div>
+                    <div class="col-12">
+                      <div class="editor-range" data-key="fxPen" data-label="{{ $t.fx_pen_amount }}" data-min="0" data-max="100" data-step="5" data-value="0"></div>
+                      <div id="edPenAngleBox"><div class="editor-range" data-key="fxPenAngle" data-label="{{ $t.fx_pen_angle }}" data-min="0" data-max="90" data-step="5" data-value="35"></div></div>
+                    </div>
+                  </div>
+                </div>
                 <p class="form-text mb-0">{{ $t.fx_note }}</p>
                   </div>
                 </div>
@@ -381,7 +400,7 @@
   }
   const GROUPS = { upper: tf('g_upper'), lower: tf('g_lower'), digits: tf('g_digits'), punct: tf('g_punct') };
   // Efectos de estilo: clave en los ajustes (edit_font.py) -> control
-  const FX = { weight: 'fxWeight', width: 'fxWidth', slant: 'fxSlant', smooth: 'fxSmooth', jitter: 'fxJitter', outline: 'fxOutline', grid: 'fxGrid' };
+  const FX = { weight: 'fxWeight', width: 'fxWidth', slant: 'fxSlant', smooth: 'fxSmooth', jitter: 'fxJitter', outline: 'fxOutline', grid: 'fxGrid', pen: 'fxPen', penAngle: 'fxPenAngle' };
   let doc = null;           // { id, token, fontName, kind, canSave }
   let glyphAdj = {};        // { glifo: { dy, scale } } (corrección de letras)
   let seq = 0;              // para ignorar vistas previas antiguas
@@ -508,7 +527,7 @@
     cursive: { enabled: $('edCurOn').checked, overlap: +ranges.overlap.input.value },
     variants: { enabled: $('edVarOn').checked },
     glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.scale !== 100)),
-    effects: Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value]))
+    effects: { ...Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value])), penStyle: $('edPenStyle').value }
   });
   // Sin ajustes guardados: espaciado automático solo en las fuentes de OwnFonts
   // (todas sus letras miden lo mismo); una fuente subida ya trae su espaciado
@@ -535,6 +554,7 @@
     setRange('overlap', s.cursive?.overlap);
     $('edVarOn').checked = s.variants?.enabled !== false;
     for (const [k, key] of Object.entries(FX)) setRange(key, s.effects?.[k]);
+    setPenStyle(s.effects?.penStyle);
     glyphAdj = {};
     for (const [k, v] of Object.entries(s.glyphs || {})) glyphAdj[k] = { dy: +v.dy || 0, scale: +v.scale || 100 };
     showGlyphAdj();
@@ -548,8 +568,23 @@
   $('edPreview').addEventListener('input', () => { if (fxActive()) schedule(); });
   $('edFxReset').addEventListener('click', () => {
     for (const key of Object.values(FX)) setRange(key, ranges[key].input.dataset.default);
+    setPenStyle();
     schedule();
   });
+  // Pluma: el ángulo solo cuenta con punta ancha; cada estilo dice qué hace
+  function setPenStyle(style) {
+    const sel = $('edPenStyle');
+    sel.value = [...sel.options].some(o => o.value === style) ? style : 'pincel';
+    $('edPenAngleBox').hidden = !['ancha', 'pincel_ancha'].includes(sel.value);
+    $('edPenDesc').textContent = (window.OF_T.fx_pen_descs || {})[sel.value] || '';
+  }
+  $('edPenStyle').addEventListener('change', () => {
+    setPenStyle($('edPenStyle').value);
+    // Elegir un estilo con la intensidad en 0 no haría nada: se pone una media
+    if (ranges.fxPen.input.value === '0') setRange('fxPen', 60);
+    schedule();
+  });
+  setPenStyle();
   $('edSize').addEventListener('input', () => { $('edPreview').style.fontSize = `${$('edSize').value}px`; });
   $('edPreview').style.fontSize = `${$('edSize').value}px`;
 

@@ -25,13 +25,16 @@ Ajustes (todos opcionales; unidades de la fuente, em = 1000 en OwnFonts):
   "variants": {"enabled": true},                         # con variantes.sfd
   "glyphs": {"g": {"dy": -20, "scale": 105}},            # por glifo: subir/bajar y tamaño (%)
   "effects": {"weight": 0, "width": 100, "slant": 0,     # efectos de estilo sobre toda la fuente
-              "smooth": 0, "jitter": 0, "outline": 0, "grid": 0},
+              "smooth": 0, "jitter": 0, "outline": 0, "grid": 0,
+              "pen": 0, "penStyle": "pincel", "penAngle": 35},
   "previewChars": ["H", "o"]                             # solo vista previa: efectos en esas letras
 }
 Efectos de estilo (apply_effects), en este orden: grosor (unidades que engorda o
 adelgaza cada trazo), ancho (%), suavizado (tolerancia), temblor (desplazamiento
 máximo de cada punto, siempre igual para la misma letra), inclinación (grados),
-contorno (letras huecas: grosor de la línea) y rejilla (tamaño de la cuadrícula a
+contorno (letras huecas: grosor de la línea), pluma (0-100: afina el trazo en los
+extremos o según su dirección, como un pincel o una pluma caligráfica; estilo y
+ángulo de la pluma en penStyle y penAngle, ver pen_effect.py; va tras el ancho) y rejilla (tamaño de la cuadrícula a
 la que se ajustan los puntos, como el «snapping» de opentype.js.org). Van antes
 del espaciado, así que los anchos y el kerning se calculan sobre la forma nueva.
 Corrección de letras: drawn=<carpeta> con <glifo>.svg (lo dibujado en el lienzo
@@ -614,7 +617,31 @@ def apply_glyph_adjust(font, cfg):
 EFFECTS = {  # clave: (mínimo, máximo, neutro)
     'weight': (-20, 80, 0), 'width': (60, 150, 100), 'slant': (-25, 25, 0),
     'smooth': (0, 40, 0), 'jitter': (0, 40, 0), 'outline': (0, 40, 0), 'grid': (0, 40, 0),
+    'pen': (0, 100, 0), 'penAngle': (0, 90, 35),
 }
+PEN_STYLES = ('pincel', 'ancha', 'fina', 'gota', 'pincel_ancha')
+
+
+def _pen(g, style, amount, angle, upm):
+    """Efecto pluma (ownfonts/pen_effect.py); si no sale, la letra queda igual."""
+    import pen_effect
+    layer = g.foreground
+    contours = []
+    work = layer.dup()
+    work.is_quadratic = False
+    for c in work:
+        if c.closed:
+            pts = contour_points(c)
+            if len([p for p in pts if p[2]]) >= 2:
+                contours.append(pts)
+    try:
+        new = pen_effect.pen_layer(contours, upm, style, amount, angle, layer.is_quadratic)
+    except Exception as e:
+        sys.stderr.write(f'Pluma en {g.glyphname}: {e}\n')
+        return
+    if new is None or len(new) == 0:
+        return
+    g.foreground = new
 
 
 def _move_points(g, fn):
@@ -767,8 +794,9 @@ def apply_effects(font, cfg, only=None):
             return d
         return max(lo, min(hi, x)) if math.isfinite(x) else d
     v = {k: num(k, lo, hi, d) for k, (lo, hi, d) in EFFECTS.items()}
-    if all(v[k] == d for k, (_, _, d) in EFFECTS.items()):
+    if all(v[k] == d for k, (_, _, d) in EFFECTS.items() if k != 'penAngle'):
         return
+    pen_style = cfg.get('penStyle') if cfg.get('penStyle') in PEN_STYLES else 'pincel'
     keep = preview_glyphs(font, only) if only else None
     glyphs = [g for g in font.glyphs() if g.isWorthOutputting() and (keep is None or g.glyphname in keep)]
     own = [g for g in glyphs if own_outline(g)]
@@ -787,6 +815,8 @@ def apply_effects(font, cfg, only=None):
             _bolden(g, v['weight'])
         if sx != 1:
             g.transform(psMat.scale(sx, 1))
+        if v['pen'] and heavy_ok:
+            _pen(g, pen_style, v['pen'], v['penAngle'], font.em)
         if v['smooth'] and heavy_ok:
             g.simplify(v['smooth'], ('smoothcurves', 'mergelines', 'forcelines'))
         if v['jitter']:
@@ -803,11 +833,15 @@ def apply_effects(font, cfg, only=None):
             _snap_polygon(g, n)
             g.removeOverlap()
         g.correctDirection()
+        # Las instrucciones TrueType (hinting) de la fuente original apuntan a los
+        # puntos de antes: con el contorno cambiado deforman la letra al mostrarla
+        if g.ttinstrs:
+            g.ttinstrs = b''
         # Red de seguridad: sin contornos degenerados y sin puntos disparados
         # (si no, el navegador rechaza la fuente entera); si no, forma original
         _clean_contours(g)
         layer0, bb0 = original[g.glyphname]
-        reach = 2 * abs(v['weight']) + v['outline'] + 2 * v['jitter'] + v['grid'] + 60
+        reach = 2 * abs(v['weight']) + v['outline'] + 2 * v['jitter'] + v['grid'] + 60 + (v['pen'] if pen_style == 'gota' else 0)
         lean = abs(math.tan(math.radians(v['slant']))) * max(abs(bb0[1]), abs(bb0[3])) if v['slant'] else 0
         x0, y0, x1, y1 = bb0
         bb = (x0 * min(sx, 1) - lean, y0, x1 * max(sx, 1) + lean, y1)

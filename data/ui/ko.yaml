@@ -446,3 +446,11 @@ ed_more: "옵션 더 보기"
 ed_less: "옵션 접기"
 tester_fallback: "{font}에는 일부 글자가 없어 {fallback}(으)로 표시합니다."
 tpl_choose: "버전을 고르세요"
+# Efecto pluma
+fx_pen: "펜 효과"
+fx_pen_help: "획의 끝이나 방향에 따라 선을 가늘게 해, 붓이나 잉크 펜으로 쓴 것처럼 보이게 합니다. 점(i의 점 등)은 바뀌지 않습니다."
+fx_pen_style: "스타일"
+fx_pen_amount: "강도"
+fx_pen_angle: "펜 각도(도)"
+fx_pen_styles: {"pincel": "붓", "ancha": "넓은 펜촉", "fina": "뾰족한 펜촉", "gota": "잉크 방울", "pincel_ancha": "붓 + 넓은 펜촉"}
+fx_pen_descs: {"pincel": "획마다 붓질처럼 끝이 뾰족해집니다.", "ancha": "방향에 따라 굵기가 바뀝니다: 펜촉 날과 나란하면 가늘고, 수직이면 굵습니다.", "fina": "가로는 가늘고 세로는 굵으며 끝이 뾰족합니다(카퍼플레이트 스타일).", "gota": "획 끝에 잉크가 모여 방울이 됩니다.", "pincel_ancha": "뾰족한 끝과 넓은 펜촉의 대비를 함께 줍니다."}

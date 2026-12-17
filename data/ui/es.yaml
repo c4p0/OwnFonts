@@ -448,3 +448,11 @@ ed_more: "Más opciones"
 ed_less: "Menos opciones"
 tester_fallback: "{font} no tiene algunas de estas letras; se muestran con {fallback}."
 tpl_choose: "Elige la versión"
+# Efecto pluma
+fx_pen: "Efecto pluma"
+fx_pen_help: "Afina el trazo en los extremos o según su dirección, como si la letra se hubiera escrito con pincel o con pluma de tinta. Los puntos (como el de la i) no cambian."
+fx_pen_style: "Estilo"
+fx_pen_amount: "Intensidad"
+fx_pen_angle: "Ángulo de la pluma (grados)"
+fx_pen_styles: {"pincel": "Pincel", "ancha": "Pluma de punta ancha", "fina": "Pluma de punta fina", "gota": "Gota de tinta", "pincel_ancha": "Pincel + punta ancha"}
+fx_pen_descs: {"pincel": "Los extremos de cada trazo terminan en punta, como una pincelada.", "ancha": "El grosor cambia con la dirección: fino cuando el trazo va paralelo al filo de la pluma, grueso en perpendicular.", "fina": "Horizontales finas y verticales gruesas, con los extremos en punta (estilo caligrafía inglesa).", "gota": "La tinta se acumula al final de cada trazo y forma una gota.", "pincel_ancha": "Puntas afiladas y contraste de pluma ancha a la vez."}

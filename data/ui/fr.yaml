@@ -446,3 +446,11 @@ ed_more: "Plus d’options"
 ed_less: "Moins d’options"
 tester_fallback: "{font} n’a pas certaines de ces lettres ; elles s’affichent en {fallback}."
 tpl_choose: "Choisissez la version"
+# Efecto pluma
+fx_pen: "Effet plume"
+fx_pen_help: "Affine le trait à ses extrémités ou selon sa direction, comme si la lettre avait été écrite au pinceau ou à la plume. Les points (comme celui du i) ne changent pas."
+fx_pen_style: "Style"
+fx_pen_amount: "Intensité"
+fx_pen_angle: "Angle de la plume (degrés)"
+fx_pen_styles: {"pincel": "Pinceau", "ancha": "Plume à bec large", "fina": "Plume pointue", "gota": "Goutte d’encre", "pincel_ancha": "Pinceau + bec large"}
+fx_pen_descs: {"pincel": "Chaque trait se termine en pointe, comme un coup de pinceau.", "ancha": "L’épaisseur suit la direction : fine le long du bec de la plume, épaisse en travers.", "fina": "Horizontales fines et verticales épaisses, extrémités en pointe (style anglaise).", "gota": "L’encre s’accumule au bout de chaque trait et forme une goutte.", "pincel_ancha": "Pointes effilées et contraste de bec large à la fois."}

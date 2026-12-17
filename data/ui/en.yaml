@@ -436,3 +436,11 @@ ed_more: "More options"
 ed_less: "Fewer options"
 tester_fallback: "{font} doesn’t have some of these letters; they’re shown in {fallback}."
 tpl_choose: "Choose a version"
+# Efecto pluma
+fx_pen: "Pen effect"
+fx_pen_help: "Thins the stroke at its ends or by its direction, as if the letter had been written with a brush or an ink pen. Dots (like the one on the i) don’t change."
+fx_pen_style: "Style"
+fx_pen_amount: "Strength"
+fx_pen_angle: "Pen angle (degrees)"
+fx_pen_styles: {"pincel": "Brush", "ancha": "Broad-nib pen", "fina": "Pointed pen", "gota": "Ink drop", "pincel_ancha": "Brush + broad nib"}
+fx_pen_descs: {"pincel": "Each stroke ends in a point, like a brushstroke.", "ancha": "Thickness follows direction: thin where the stroke runs along the nib’s edge, thick across it.", "fina": "Thin horizontals and thick verticals with pointed ends (copperplate style).", "gota": "Ink pools at the end of each stroke and forms a drop.", "pincel_ancha": "Pointed ends and broad-nib contrast together."}

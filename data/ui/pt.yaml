@@ -436,3 +436,11 @@ ed_more: "Mais opções"
 ed_less: "Menos opções"
 tester_fallback: "{font} não tem algumas destas letras; são mostradas com {fallback}."
 tpl_choose: "Escolha a versão"
+# Efecto pluma
+fx_pen: "Efeito pena"
+fx_pen_help: "Afina o traço nas pontas ou segundo a sua direção, como se a letra tivesse sido escrita com pincel ou caneta de aparo. Os pontos (como o do i) não mudam."
+fx_pen_style: "Estilo"
+fx_pen_amount: "Intensidade"
+fx_pen_angle: "Ângulo do aparo (graus)"
+fx_pen_styles: {"pincel": "Pincel", "ancha": "Aparo largo", "fina": "Aparo fino", "gota": "Gota de tinta", "pincel_ancha": "Pincel + aparo largo"}
+fx_pen_descs: {"pincel": "As pontas de cada traço terminam afiadas, como uma pincelada.", "ancha": "A espessura muda com a direção: fina quando o traço segue o corte do aparo, grossa na perpendicular.", "fina": "Horizontais finas e verticais grossas, com pontas afiadas (estilo caligrafia inglesa).", "gota": "A tinta acumula-se no fim de cada traço e forma uma gota.", "pincel_ancha": "Pontas afiadas e contraste de aparo largo ao mesmo tempo."}

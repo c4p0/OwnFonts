@@ -446,3 +446,11 @@ ed_more: "更多选项"
 ed_less: "收起选项"
 tester_fallback: "{font} 缺少其中部分字符，以 {fallback} 显示。"
 tpl_choose: "选择版本"
+# Efecto pluma
+fx_pen: "笔锋效果"
+fx_pen_help: "让笔画在末端或随方向变细，就像用毛笔或蘸水笔写的一样。点（如 i 上的点）不变。"
+fx_pen_style: "样式"
+fx_pen_amount: "强度"
+fx_pen_angle: "笔尖角度（度）"
+fx_pen_styles: {"pincel": "毛笔", "ancha": "宽头笔", "fina": "尖头笔", "gota": "墨滴", "pincel_ancha": "毛笔 + 宽头"}
+fx_pen_descs: {"pincel": "每一笔都以笔尖收尾，像毛笔的一划。", "ancha": "粗细随方向变化：顺着笔尖边缘时细，垂直时粗。", "fina": "横细竖粗，末端尖细（英文铜版体风格）。", "gota": "墨水在笔画末端积聚成一滴。", "pincel_ancha": "同时有尖细的收笔和宽头笔的粗细对比。"}
