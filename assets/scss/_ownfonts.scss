@@ -998,10 +998,110 @@ html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
   }
 }
 
+// Vista previa fija (siempre visible) + herramientas en pestañas por tarea
+.editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.editor-stage {
+  position: sticky;
+  top: var(--ed-top, 90px);
+  z-index: 5;
+  align-self: start;
+  background: #fff;
+  padding: 6px 0 10px;
+  max-height: calc(100vh - var(--ed-top, 90px) - 8px);
+  overflow-y: auto;
+}
+
+.editor-stage-glyph {
+  margin-top: 12px;
+}
+
 @media (min-width: 992px) {
-  .editor-viewers .editor-preview {
-    min-height: 300px;
+  .editor-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
   }
+
+  .editor-viewers .editor-preview {
+    min-height: 220px;
+  }
+}
+
+// Teléfono y tableta: la vista queda arriba, compacta, con una sombra que la separa
+@media (max-width: 991.98px) {
+  .editor-stage {
+    border-bottom: 1px solid $border-color;
+    box-shadow: 0 10px 12px -12px rgba(0, 0, 0, 0.35);
+  }
+
+  .editor-stage .editor-preview {
+    height: 17vh;
+    min-height: 90px;
+  }
+
+  // En «Letras» manda el visor de la letra
+  .editor-workspace.is-glyph .editor-text {
+    display: none;
+  }
+
+  .editor-stage-glyph {
+    margin-top: 0;
+
+    .editor-canvas-wrap,
+    .editor-canvas-wrap.is-nodes {
+      max-width: unquote("min(100%, 36vh)");
+    }
+  }
+}
+
+.editor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.editor-tab {
+  border: 1px solid $border-color;
+  background: #fff;
+  color: $text-color;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  &:hover { border-color: $color-primary; color: $color-primary; }
+  &:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; }
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: #fff;
+  }
+
+  // Avanzadas: solo con «Más opciones»; «Letras», solo si la fuente lo permite
+  &.is-more { display: none; }
+  &.is-off { display: none !important; }
+}
+
+.show-more .editor-tab.is-more {
+  display: inline-block;
+}
+
+.editor-more-btn {
+  border: 0;
+  background: none;
+  color: $color-primary;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 4px;
+  margin-left: auto;
 }
 
 #edRefresh {

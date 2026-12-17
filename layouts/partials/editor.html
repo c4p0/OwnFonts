@@ -42,17 +42,113 @@
             <p class="form-text editor-base mb-3" id="edBase" hidden></p>
 
             <fieldset id="edPanel" disabled>
-              <!-- 1. Visores: frase de prueba y letra, juntos -->
-              <div class="row g-3 editor-viewers">
-                <div class="col-lg-7" id="edTextCol">
+              <!-- Vista previa fija (siempre visible) + herramientas en pestañas por tarea.
+                   Básicas: Espaciado y Guardar; «Más opciones»: Letras, Efectos y Añadir -->
+              <div class="editor-workspace editor-viewers" id="edWork">
+                <div class="editor-stage" id="edStage">
+                  <div class="editor-text" id="edTextCol">
                   <textarea id="edPreview" class="form-control editor-preview mb-2" rows="4" aria-label="{{ $t.tester_text_label }}">{{ $t.ed_sample }}</textarea>
                   <div class="d-flex align-items-center gap-2">
                     <label for="edSize" class="form-text m-0">{{ $t.ed_size }}</label>
                     <input type="range" id="edSize" min="24" max="120" value="56" class="form-range editor-size">
                     <button type="button" class="btn btn-sm btn-outline-primary ms-auto" id="edRefresh">{{ $t.ed_refresh }}</button>
                   </div>
+                  </div>
+                  <!-- Visor de la letra: solo en la pestaña «Letras» -->
+                  <div class="editor-stage-glyph" id="edStageGlyph" hidden>
+                  <div class="editor-canvas-wrap" id="edCanvasWrap">
+                    <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
+                    <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
+                    <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
+                  </div>
+                  </div>
                 </div>
-                <div class="col-lg-5" id="edGlyphView" style="display:none">
+                <div class="editor-tools">
+                <div class="editor-tabs" role="tablist" aria-label="{{ $t.ed_title }}">
+                  <button type="button" class="editor-tab" role="tab" id="edTab-spacing" data-pane="spacing" aria-controls="edPane-spacing" aria-selected="false">{{ $t.tab_spacing }}</button>
+                  <button type="button" class="editor-tab" role="tab" id="edTab-save" data-pane="save" aria-controls="edPane-save" aria-selected="false">{{ $t.tab_save }}</button>
+                  <button type="button" class="editor-tab is-more" role="tab" id="edTab-glyphs" data-pane="glyphs" aria-controls="edPane-glyphs" aria-selected="false">{{ $t.tab_glyphs }}</button>
+                  <button type="button" class="editor-tab is-more" role="tab" id="edTab-fx" data-pane="fx" aria-controls="edPane-fx" aria-selected="false">{{ $t.tab_fx }}</button>
+                  <button type="button" class="editor-tab is-more" role="tab" id="edTab-add" data-pane="add" aria-controls="edPane-add" aria-selected="false">{{ $t.tab_add }}</button>
+                  <button type="button" class="editor-more-btn" id="edMore" aria-expanded="false">{{ $t.ed_more }}</button>
+                </div>
+                <div class="editor-pane" id="edPane-spacing" role="tabpanel" aria-labelledby="edTab-spacing">
+                <div class="editor-secs">
+                <details class="editor-sec" data-sec="spacing" open>
+                  <summary>{{ $t.ed_spacing }}</summary>
+                  <div class="editor-sec-body">
+<div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edAuto" checked>
+                    <label class="form-check-label" for="edAuto">{{ $t.ed_auto }}</label>
+                  </div>
+                  <div class="editor-range" data-key="autoSep" data-label="{{ $t.r_autosep }}" data-min="20" data-max="250" data-value="90"></div>
+                  <div class="editor-range" data-key="tracking" data-label="{{ $t.r_tracking }}" data-min="-100" data-max="150" data-value="0"></div>
+                  <div class="editor-range" data-key="upper" data-label="{{ $t.g_upper }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="lower" data-label="{{ $t.g_lower }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="digits" data-label="{{ $t.g_digits }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="punct" data-label="{{ $t.g_punct }}" data-min="-100" data-max="100" data-value="0"></div>
+                  <div class="editor-range" data-key="space" data-label="{{ $t.r_space }}" data-min="100" data-max="800" data-value="300"></div>
+                  </div>
+                </details>
+                <details class="editor-sec" data-sec="kerning">
+                  <summary>{{ $t.ed_kerning }}</summary>
+                  <div class="editor-sec-body">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="edAutoKern">
+                    <label class="form-check-label" for="edAutoKern">{{ $t.ed_autokern }}</label>
+                  </div>
+                  <div class="editor-range" data-key="kernSep" data-label="{{ $t.r_kernsep }}" data-min="20" data-max="250" data-value="90"></div>
+
+                  <p class="form-text mb-1 mt-3">{{ $t.ed_between_types }}</p>
+                  <div id="edGroupRows"></div>
+                  <button type="button" class="btn btn-sm btn-outline-primary mb-3" id="edAddGroup">{{ $t.ed_add_type }}</button>
+
+                  <p class="form-text mb-1">{{ $t.ed_between_pairs }}</p>
+                  <div id="edPairRows"></div>
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="edAddPair">{{ $t.ed_add_pair }}</button>
+                  </div>
+                </details>
+                </div>
+                </div>
+                <div class="editor-pane" id="edPane-save" role="tabpanel" aria-labelledby="edTab-save">
+              <div class="editor-actions-bar">
+                <div class="editor-actions">
+                  <button type="button" class="btn btn-primary" id="edSave" style="display:none">{{ $t.ed_save }}</button>
+                  <button type="button" class="btn btn-outline-success" id="edKeep" style="display:none">{{ $t.dl_keep }}</button>
+                  <span class="editor-dl">
+                    <span class="form-text m-0">{{ $t.dl_label }}</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="ttf">TTF</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="otf">OTF</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="woff2">WOFF2</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="pdf">PDF</button>
+                  </span>
+                  <button type="button" class="btn btn-link" id="edReset">{{ $t.ed_reset }}</button>
+                </div>
+                <div class="editor-saveas mt-2" id="edSaveAsBox" style="display:none">
+                  <input type="text" id="edSaveAsName" class="form-control form-control-sm w-auto" maxlength="48" placeholder="{{ $t.saveas_ph }}" aria-label="{{ $t.saveas_ph }}">
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="edSaveAs">{{ $t.saveas_btn }}</button>
+                </div>
+                <p class="editor-status fw-semibold mt-2 mb-0" id="edSaveMsg" role="status"></p>
+                <p class="form-text mt-1 mb-0" id="edSaveHelp"></p>
+              </div>
+                <div class="editor-secs mt-3">
+                <details class="editor-sec" data-sec="versions" id="edVerBox">
+                  <summary>{{ $t.ver_title }}</summary>
+                  <div class="editor-sec-body">
+                <p class="form-text mt-0">{{ $t.ver_intro }}</p>
+                <p class="form-text mt-0">{{ $t.ver_more }}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <input type="text" id="edVerName" class="form-control form-control-sm w-auto" maxlength="40" placeholder="{{ $t.ver_name_ph }}" aria-label="{{ $t.ver_name_ph }}">
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="edVerSave">{{ $t.ver_save }}</button>
+                  <span class="editor-status" id="edVerStatus" role="status"></span>
+                </div>
+                <ul class="list-unstyled mb-0" id="edVerList"></ul>
+                  </div>
+                </details>
+                </div>
+                </div>
+                <div class="editor-pane" id="edPane-glyphs" role="tabpanel" aria-labelledby="edTab-glyphs">
+                  <div id="edGlyphView" style="display:none">
                   <p class="form-text mt-0 mb-2" id="edGlyphIntro">{{ $t.gl_intro }}</p>
                   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                     <label for="edGlyph" class="form-label m-0">{{ $t.gl_char }}</label>
@@ -86,11 +182,6 @@
                         <label class="btn btn-outline-primary" for="edToolNodes">{{ $t.gl_nodes }}</label>
                       </div>
                     </div>
-                  </div>
-                  <div class="editor-canvas-wrap" id="edCanvasWrap">
-                    <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
-                    <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
-                    <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
                   </div>
                   <div id="edGlyphBox2" class="editor-glyph-panel editor-glyph-tools mt-2" style="display:none">
                     <div class="editor-range editor-glyph-range" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
@@ -135,69 +226,10 @@
                       </div>
                     </details>
                   </div>
+                  </div>
                 </div>
-              </div>
-
-              <!-- 2. Guardar y descargar -->
-              <div class="editor-actions-bar mt-3">
-                <div class="editor-actions">
-                  <button type="button" class="btn btn-primary" id="edSave" style="display:none">{{ $t.ed_save }}</button>
-                  <button type="button" class="btn btn-outline-success" id="edKeep" style="display:none">{{ $t.dl_keep }}</button>
-                  <span class="editor-dl">
-                    <span class="form-text m-0">{{ $t.dl_label }}</span>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="ttf">TTF</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="otf">OTF</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="woff2">WOFF2</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-format="pdf">PDF</button>
-                  </span>
-                  <button type="button" class="btn btn-link" id="edReset">{{ $t.ed_reset }}</button>
-                </div>
-                <div class="editor-saveas mt-2" id="edSaveAsBox" style="display:none">
-                  <input type="text" id="edSaveAsName" class="form-control form-control-sm w-auto" maxlength="48" placeholder="{{ $t.saveas_ph }}" aria-label="{{ $t.saveas_ph }}">
-                  <button type="button" class="btn btn-sm btn-outline-primary" id="edSaveAs">{{ $t.saveas_btn }}</button>
-                </div>
-                <p class="editor-status fw-semibold mt-2 mb-0" id="edSaveMsg" role="status"></p>
-                <p class="form-text mt-1 mb-0" id="edSaveHelp"></p>
-              </div>
-
-              <!-- 3. Opciones en secciones desplegables (se recuerda cuáles quedan abiertas) -->
-              <div class="editor-secs mt-3">
-                <details class="editor-sec" data-sec="spacing" open>
-                  <summary>{{ $t.ed_spacing }}</summary>
-                  <div class="editor-sec-body">
-<div class="form-check mb-2">
-                    <input class="form-check-input" type="checkbox" id="edAuto" checked>
-                    <label class="form-check-label" for="edAuto">{{ $t.ed_auto }}</label>
-                  </div>
-                  <div class="editor-range" data-key="autoSep" data-label="{{ $t.r_autosep }}" data-min="20" data-max="250" data-value="90"></div>
-                  <div class="editor-range" data-key="tracking" data-label="{{ $t.r_tracking }}" data-min="-100" data-max="150" data-value="0"></div>
-                  <div class="editor-range" data-key="upper" data-label="{{ $t.g_upper }}" data-min="-100" data-max="100" data-value="0"></div>
-                  <div class="editor-range" data-key="lower" data-label="{{ $t.g_lower }}" data-min="-100" data-max="100" data-value="0"></div>
-                  <div class="editor-range" data-key="digits" data-label="{{ $t.g_digits }}" data-min="-100" data-max="100" data-value="0"></div>
-                  <div class="editor-range" data-key="punct" data-label="{{ $t.g_punct }}" data-min="-100" data-max="100" data-value="0"></div>
-                  <div class="editor-range" data-key="space" data-label="{{ $t.r_space }}" data-min="100" data-max="800" data-value="300"></div>
-                  </div>
-                </details>
-                <details class="editor-sec" data-sec="kerning">
-                  <summary>{{ $t.ed_kerning }}</summary>
-                  <div class="editor-sec-body">
-                  <div class="form-check mb-2">
-                    <input class="form-check-input" type="checkbox" id="edAutoKern">
-                    <label class="form-check-label" for="edAutoKern">{{ $t.ed_autokern }}</label>
-                  </div>
-                  <div class="editor-range" data-key="kernSep" data-label="{{ $t.r_kernsep }}" data-min="20" data-max="250" data-value="90"></div>
-
-                  <p class="form-text mb-1 mt-3">{{ $t.ed_between_types }}</p>
-                  <div id="edGroupRows"></div>
-                  <button type="button" class="btn btn-sm btn-outline-primary mb-3" id="edAddGroup">{{ $t.ed_add_type }}</button>
-
-                  <p class="form-text mb-1">{{ $t.ed_between_pairs }}</p>
-                  <div id="edPairRows"></div>
-                  <button type="button" class="btn btn-sm btn-outline-primary" id="edAddPair">{{ $t.ed_add_pair }}</button>
-                  </div>
-                </details>
-                <details class="editor-sec" data-sec="effects" id="edFxBox">
-                  <summary>{{ $t.fx_title }}</summary>
+                <div class="editor-pane" id="edPane-fx" role="tabpanel" aria-labelledby="edTab-fx">
+                <div class="editor-flat" id="edFxBox">
                   <div class="editor-sec-body">
                 <p class="form-text mt-0">{{ $t.fx_intro }}</p>
                 <div class="row g-4">
@@ -216,7 +248,10 @@
                 </div>
                 <p class="form-text mb-0">{{ $t.fx_note }}</p>
                   </div>
-                </details>
+                </div>
+                </div>
+                <div class="editor-pane" id="edPane-add" role="tabpanel" aria-labelledby="edTab-add">
+                <div class="editor-secs">
                 <details class="editor-sec" data-sec="retemplate" id="edRtBox" style="display:none">
                   <summary>{{ $t.rt_title }}</summary>
                   <div class="editor-sec-body">
@@ -318,19 +353,9 @@
                 </div>
                   </div>
                 </details>
-                <details class="editor-sec" data-sec="versions" id="edVerBox">
-                  <summary>{{ $t.ver_title }}</summary>
-                  <div class="editor-sec-body">
-                <p class="form-text mt-0">{{ $t.ver_intro }}</p>
-                <p class="form-text mt-0">{{ $t.ver_more }}</p>
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                  <input type="text" id="edVerName" class="form-control form-control-sm w-auto" maxlength="40" placeholder="{{ $t.ver_name_ph }}" aria-label="{{ $t.ver_name_ph }}">
-                  <button type="button" class="btn btn-sm btn-outline-primary" id="edVerSave">{{ $t.ver_save }}</button>
-                  <span class="editor-status" id="edVerStatus" role="status"></span>
                 </div>
-                <ul class="list-unstyled mb-0" id="edVerList"></ul>
-                  </div>
-                </details>
+                </div>
+                </div>
               </div>
             </fieldset>
           </div>
@@ -932,8 +957,71 @@
   // Visor y herramientas de letras: solo fuentes de OwnFonts; sin ellos la frase ocupa todo el ancho
   function showGlyphUI(on) {
     $('edGlyphBox').style.display = $('edGlyphBox2').style.display = $('edGlyphView').style.display = on ? '' : 'none';
-    $('edTextCol').className = on ? 'col-lg-7' : 'col-12';
+    glyphUI = on;
+    $('edTab-glyphs').classList.toggle('is-off', !on);
+    // «Letras» se recuerda aunque la fuente tarde en cargar sus letras
+    showPane(ui.pane);
   }
+
+  // ---------- pestañas por tarea y vista previa fija ----------
+  const UI_KEY = 'ownfonts-editor-ui';
+  let glyphUI = false;
+  const ui = (() => { try { return { pane: 'spacing', more: false, ...JSON.parse(localStorage.getItem(UI_KEY)) }; } catch { return { pane: 'spacing', more: false }; } })();
+  const MORE = ['glyphs', 'fx', 'add'];
+  const tabs = [...document.querySelectorAll('#editor .editor-tab')];
+  // El visor de la letra solo se ve en «Letras»
+  let active = 'spacing';
+  function updateStage() {
+    const glyph = glyphUI && active === 'glyphs';
+    $('edStageGlyph').hidden = !glyph;
+    $('edWork').classList.toggle('is-glyph', glyph);
+  }
+  function showPane(pane, focus) {
+    if (MORE.includes(pane) && !ui.more) setMore(true);
+    ui.pane = pane;                                   // la elegida (se recuerda)
+    if (pane === 'glyphs' && !glyphUI) pane = 'spacing';
+    active = pane;                                    // la que se ve
+    for (const tab of tabs) {
+      const on = tab.dataset.pane === pane;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on);
+      tab.tabIndex = on ? 0 : -1;
+      $(`edPane-${tab.dataset.pane}`).hidden = !on;
+      if (on && focus) tab.focus();
+    }
+    localStorage.setItem(UI_KEY, JSON.stringify(ui));
+    updateStage();
+  }
+  function setMore(on) {
+    ui.more = on;
+    $('edWork').classList.toggle('show-more', on);
+    $('edMore').setAttribute('aria-expanded', on);
+    $('edMore').textContent = tf(on ? 'ed_less' : 'ed_more');
+    if (!on && MORE.includes(active)) showPane('spacing');
+    localStorage.setItem(UI_KEY, JSON.stringify(ui));
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => showPane(tab.dataset.pane));
+    tab.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const list = tabs.filter(t => t.offsetParent);
+      const i = list.indexOf(tab);
+      showPane(list[(i + d + list.length) % list.length].dataset.pane, true);
+    });
+  });
+  $('edTab-glyphs').classList.add('is-off');           // hasta saber si la fuente lo permite
+  $('edMore').addEventListener('click', () => setMore(!ui.more));
+  setMore(ui.more);
+  showPane(ui.pane);
+  // La vista fija queda justo debajo de la cabecera (que cambia de alto al bajar)
+  const nav = document.querySelector('.navigation');
+  const placeStage = () => document.documentElement.style.setProperty('--ed-top', `${Math.round(nav?.getBoundingClientRect().bottom || 0)}px`);
+  let placing = false;
+  addEventListener('scroll', () => { if (!placing) { placing = true; requestAnimationFrame(() => { placeStage(); placing = false; }); } }, { passive: true });
+  addEventListener('resize', placeStage);
+  placeStage();
   const glyphOption = (g, changed) => {
     const o = new Option(changed ? `${g.char} ✎` : g.char, g.name);
     o.dataset.char = g.char;
@@ -1260,6 +1348,7 @@
 
   // La letra nueva también se puede dibujar en la plantilla y subirla
   $('edFromTpl').addEventListener('click', () => {
+    showPane('add');
     const sec = $('edRtBox');
     sec.open = true;
     $('edRtModeOne').checked = true;
