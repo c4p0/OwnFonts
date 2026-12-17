@@ -227,26 +227,41 @@
         {{ with $gt.intro }}<p class="templates-intro mx-auto">{{ . }}</p>{{ end }}
       </div>
     </div>
-    <div class="row justify-content-center g-4">
-      {{ range where site.Data.plantillas "group" $g }}
-      {{ $tx := index $t.tpl .id | default dict }}
-      {{ $name := $tx.name | default .name }}
-      <div class="col-sm-6 col-lg-3">
-        <div class="card template-card h-100">
-          <a href="{{ .preview }}" target="_blank" rel="noopener" class="template-preview-link"><img src="{{ .preview }}" class="template-preview" alt="{{ replace $t.tpl_preview_alt "{name}" $name }}" loading="lazy" width="360" height="579"></a>
+    {{/* Una tarjeta por escritura: se elige la versión y se descarga o sube esa */}}
+    {{ $list := where site.Data.plantillas "group" $g }}
+    {{ $def := index (dict "latino" "basica") $g | default (index $list 0).id }}
+    {{ $sel := index (where $list "id" $def) 0 }}
+    {{ $stx := index $t.tpl $sel.id | default dict }}
+    {{ $sname := $stx.name | default $sel.name }}
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-9">
+        <div class="card template-card template-group-card" data-group="{{ $g }}">
+          <a href="{{ $sel.preview }}" target="_blank" rel="noopener" class="template-preview-link"><img src="{{ $sel.preview }}" class="template-preview" alt="{{ replace $t.tpl_preview_alt "{name}" $sname }}" loading="lazy" width="360" height="579"></a>
           <div class="card-body d-flex flex-column">
-            <span class="template-summary">{{ $tx.summary | default .summary }}</span>
-            <h3 class="h5 mb-2">{{ $name }}</h3>
-            <p class="template-meta mb-2">{{ .pages }} {{ cond (eq (int .pages) 1) $t.page_one $t.page_many }} · {{ .characters }} {{ $t.characters }}</p>
-            <p class="template-desc">{{ $tx.description | default .description }}</p>
-            <div class="mt-auto d-grid gap-2">
-              <a href="{{ .pdf }}" download class="btn btn-primary">{{ $t.tpl_download }}</a>
-              <a href="#" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#uploadModal" data-template="{{ .id }}">{{ $t.tpl_upload }}</a>
+            <fieldset class="template-options">
+              <legend class="template-summary">{{ $t.tpl_choose }}</legend>
+              {{ range $list }}
+              {{ $tx := index $t.tpl .id | default dict }}
+              {{ $name := $tx.name | default .name }}
+              <label class="template-option">
+                <input type="radio" name="tpl-{{ $g }}" value="{{ .id }}"{{ if eq .id $def }} checked{{ end }}
+                  data-pdf="{{ .pdf }}" data-preview="{{ .preview }}" data-name="{{ $name }}"
+                  data-desc="{{ $tx.description | default .description }}">
+                <span class="template-option-text">
+                  <span class="template-option-name">{{ $name }}</span>
+                  <span class="template-option-meta">{{ $tx.summary | default .summary }} · {{ .pages }} {{ cond (eq (int .pages) 1) $t.page_one $t.page_many }} · {{ .characters }} {{ $t.characters }}</span>
+                </span>
+              </label>
+              {{ end }}
+            </fieldset>
+            <p class="template-desc">{{ $stx.description | default $sel.description }}</p>
+            <div class="mt-auto d-grid gap-2 template-actions">
+              <a href="{{ $sel.pdf }}" download class="btn btn-primary template-download">{{ $t.tpl_download }}</a>
+              <a href="#" class="btn btn-outline-primary template-upload" data-bs-toggle="modal" data-bs-target="#uploadModal" data-template="{{ $sel.id }}">{{ $t.tpl_upload }}</a>
             </div>
           </div>
         </div>
       </div>
-      {{ end }}
     </div>
     </div>
     {{ end }}
@@ -285,6 +300,22 @@
     fromHash();
     window.addEventListener('hashchange', fromHash);
     section.classList.add('tabs-ready');
+    // Tarjeta por escritura: la versión elegida decide imagen, texto, descarga y subida
+    section.querySelectorAll('.template-group-card').forEach(card => {
+      const pick = input => {
+        const d = input.dataset;
+        const img = card.querySelector('.template-preview');
+        img.src = d.preview;
+        img.alt = tf('tpl_preview_alt', { name: d.name });
+        card.querySelector('.template-preview-link').href = d.preview;
+        card.querySelector('.template-desc').textContent = d.desc;
+        card.querySelector('.template-download').href = d.pdf;
+        card.querySelector('.template-upload').dataset.template = input.value;
+      };
+      card.addEventListener('change', e => { if (e.target.matches('input[type=radio]')) pick(e.target); });
+      const checked = card.querySelector('input:checked');
+      if (checked) pick(checked);  // por si el navegador recordó otra opción al volver atrás
+    });
   })();
 </script>
 <!-- /plantillas -->
@@ -324,6 +355,7 @@
               <div class="col-12">
                 <textarea id="font-text" class="form-control tester-text" rows="3" style="font-family: 'Libre-Playball', sans-serif;" aria-label="{{ $t.tester_text_label }}">{{ $t.tester_sample }}</textarea>
               </div>
+              <div class="col-12 form-text tester-fallback" id="fontFallback" aria-live="polite" hidden></div>
               <div class="col-12 form-text tester-credit" id="fontCredit" aria-live="polite"></div>
             </div>
           </div>
@@ -340,9 +372,35 @@
 <style>
   {{ range . }}@font-face { font-family: '{{ .family }}'; src: url('/fuentes-libres/{{ .woff2 }}') format('woff2'); font-display: swap; }
   {{ end }}
+  {{- /* Respaldo manuscrito por escritura: las letras que la fuente elegida no tiene se ven
+         con una fuente libre de su escritura (no con la de sistema). Se descarga solo si hace falta. */}}
+  {{- $fb := dict "griego" "Mynerve" "cirilico" "Pangolin" "coreano" "Nanum Pen Script" "japones" "Yomogi" "chino" "Long Cang" }}
+  {{- $ranges := dict
+      "griego" "U+0370-03FF, U+1F00-1FFF"
+      "cirilico" "U+0400-052F, U+2DE0-2DFF, U+A640-A69F"
+      "coreano" "U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF"
+      "japones" "U+3000-30FF, U+31F0-31FF, U+FF66-FF9F"
+      "chino" "U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FF65" }}
+  {{- $all := . }}
+  {{- range $script, $name := $fb }}{{ with index (where $all "name" $name) 0 }}
+  {{ printf "@font-face { font-family: 'OwnFonts-Script'; src: url('/fuentes-libres/%s') format('woff2'); unicode-range: %s; font-display: swap; }" .woff2 (index $ranges $script) | safeCSS }}
+  {{- end }}{{ end }}
+  {{- with index (where $all "name" "Yomogi") 0 }}
+  {{ printf "@font-face { font-family: 'OwnFonts-ScriptJa'; src: url('/fuentes-libres/%s') format('woff2'); unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FF9F; font-display: swap; }" .woff2 | safeCSS }}
+  {{- end }}
 </style>
 <script>
   window.ownfontsFreeFonts = {{ . | jsonify | safeJS }};
+  window.ownfontsFallbackNames = {{ $fb | jsonify | safeJS }};
+  // Escrituras presentes en un texto
+  window.ownfontsScripts = text => {
+    const re = { latino: /[A-Za-z\u00C0-\u024F]/, griego: /[\u0370-\u03FF\u1F00-\u1FFF]/, cirilico: /[\u0400-\u052F]/,
+      coreano: /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/, japones: /[\u3040-\u30FF]/, chino: /[\u3400-\u4DBF\u4E00-\u9FFF]/ };
+    return Object.keys(re).filter(k => re[k].test(text));
+  };
+  // Pila de fuentes con el respaldo manuscrito (con kana, los kanji van con la japonesa)
+  window.ownfontsStack = (family, text = '') =>
+    `${family}, ${/[\u3040-\u30FF]/.test(text) ? "'OwnFonts-ScriptJa', " : ''}'OwnFonts-Script', sans-serif`;
 </script>
 {{ end }}
 
@@ -440,6 +498,23 @@
       const f = (window.ownfontsFreeFonts || []).find(x => select.value === `'${x.family}', sans-serif`);
       if (f && samples[f.script] && isSample()) text.value = samples[f.script];
     });
+    // Letras que la fuente no tiene: se ven con una fuente libre manuscrita de su escritura
+    const note = document.getElementById('fontFallback');
+    const applyFont = () => {
+      const system = /^'(Arial|Times New Roman)'/.test(select.value);
+      const family = select.value.replace(/,\s*(sans-serif|serif)\s*$/, '');
+      text.style.fontFamily = system ? select.value : window.ownfontsStack(family, text.value);
+      const f = (window.ownfontsFreeFonts || []).find(x => select.value === `'${x.family}', sans-serif`);
+      const missing = f ? window.ownfontsScripts(text.value).filter(k => k !== 'latino' && !(f.covers || [f.script]).includes(k)) : [];
+      note.hidden = !missing.length;
+      if (missing.length) {
+        const names = [...new Set(missing.map(k => (k === 'chino' && missing.includes('japones')) ? 'Yomogi' : window.ownfontsFallbackNames[k]))];
+        note.textContent = tf('tester_fallback', { font: f.name, fallback: names.join(', ') });
+      }
+    };
+    select.addEventListener('change', applyFont);
+    text.addEventListener('input', applyFont);
+    applyFont();
     select.addEventListener('change', show);
     show();
   })();
@@ -649,11 +724,7 @@
     window.loadMyFonts();
   }));
 
-  // Actualizar el texto con la fuente seleccionada
-  document.getElementById('font-family').addEventListener('change', function(e) {
-    const selectedFont = e.target.value;
-    document.getElementById('font-text').style.fontFamily = selectedFont;
-  });
+  // La fuente elegida se aplica al texto en el bloque del crédito (applyFont), con su respaldo
 
   function getFontFormat(filename) {
     const ext = filename.split('.').pop().toLowerCase();

@@ -382,7 +382,26 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .editor-size {
+  flex: 1 1 auto;
+  min-width: 90px;
   max-width: 220px;
+}
+
+// El botón no debe tapar el control de tamaño en pantallas angostas
+#edRefresh {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  #edRefresh {
+    flex: 0 1 auto;
+    max-width: 50%;
+    white-space: normal;
+    line-height: 1.15;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
 }
 
 .editor-h {
@@ -1104,10 +1123,6 @@ html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
   margin-left: auto;
 }
 
-#edRefresh {
-  white-space: nowrap;
-}
-
 .editor-dl .btn,
 .editor-saveas .btn {
   padding: 6px 14px;
@@ -1289,4 +1304,79 @@ $fill-base: #e8731c;
   gap: 12px;
   justify-content: center;
   margin-bottom: 1rem;
+}
+
+// Plantillas: una tarjeta por escritura con la versión a elegir
+.template-group-card {
+  flex-direction: row;
+
+  &:hover { transform: none; }
+
+  .template-preview-link { flex: 0 0 38%; max-width: 300px; }
+
+  .template-preview {
+    height: 100%;
+    min-height: 320px;
+    max-height: 460px;
+    border-bottom: 0;
+    border-right: 1px solid $border-color;
+  }
+
+  .card-body { flex: 1 1 0; min-width: 0; padding: 20px 24px; }
+
+  .template-actions { grid-template-columns: 1fr 1fr; }
+}
+
+.template-options {
+  margin-bottom: 12px;
+
+  legend { float: none; width: auto; font-size: 0.8rem; margin-bottom: 8px; }
+}
+
+.template-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  input { margin-top: 4px; accent-color: $color-primary; flex: 0 0 auto; }
+
+  &:hover { border-color: $color-primary; }
+
+  &:has(input:checked) {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.06);
+  }
+
+  &:has(input:focus-visible) { outline: 2px solid $color-primary; outline-offset: 2px; }
+}
+
+.template-option-text { display: flex; flex-direction: column; min-width: 0; }
+.template-option-name { font-weight: 600; color: $text-dark; line-height: 1.3; }
+.template-option-meta { font-size: 0.85rem; color: $text-color; }
+
+@media (max-width: 575.98px) {
+  .template-group-card {
+    flex-direction: column;
+
+    .template-preview-link { flex: none; max-width: none; }
+
+    .template-preview {
+      height: 160px;
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 1px solid $border-color;
+    }
+
+    .card-body { padding: 14px 16px; }
+
+    .template-desc { -webkit-line-clamp: 4; }
+  }
+
+  .template-option { padding: 6px 10px; }
 }

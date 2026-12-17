@@ -370,6 +370,15 @@
 (function () {
   const $ = id => document.getElementById(id);
   const RECENT_KEY = 'ownfonts-edit-docs';
+  {{- $ui := site.Data.ui }}
+  {{- $lat := cond (in (slice "el" "ru" "ja" "ko" "zh") site.Language.Lang) $ui.en.ed_sample $t.ed_sample }}
+  // Frase de muestra en la escritura de la fuente abierta (si no la has cambiado)
+  const SAMPLES = {{ dict "latino" $lat "griego" $ui.el.ed_sample "cirilico" $ui.ru.ed_sample "japones" $ui.ja.ed_sample "coreano" $ui.ko.ed_sample "chino" $ui.zh.ed_sample | jsonify | safeJS }};
+  function sampleFor(script) {
+    const box = $('edPreview');
+    const untouched = box.value === box.defaultValue || Object.values(SAMPLES).includes(box.value);
+    if (untouched) box.value = SAMPLES[script] || SAMPLES.latino;
+  }
   const GROUPS = { upper: tf('g_upper'), lower: tf('g_lower'), digits: tf('g_digits'), punct: tf('g_punct') };
   // Efectos de estilo: clave en los ajustes (edit_font.py) -> control
   const FX = { weight: 'fxWeight', width: 'fxWidth', slant: 'fxSlant', smooth: 'fxSmooth', jitter: 'fxJitter', outline: 'fxOutline', grid: 'fxGrid' };
@@ -593,7 +602,8 @@
       const face = await new FontFace(family, bytes.buffer).load();
       if (mine !== seq) return;
       document.fonts.add(face);
-      $('edPreview').style.fontFamily = `'${family}', sans-serif`;
+      // Con el respaldo manuscrito por escritura (definido en la portada) para lo que falte
+      $('edPreview').style.fontFamily = window.ownfontsStack?.(`'${family}'`, $('edPreview').value) || `'${family}', sans-serif`;
       status(tf('st_preview_ok'));
     } catch (err) {
       console.error('OwnFonts: vista previa', err);
@@ -640,6 +650,7 @@
     doc = { id, token, fontName: data.fontName, kind: data.kind, canSave: data.canSave, base: data.base };
     $('edPanel').disabled = false;
     showBase();
+    sampleFor(data.script);
     $('edSave').style.display = data.canSave ? '' : 'none';
     $('edSaveHelp').textContent = data.canSave
       ? tf('save_help_can')

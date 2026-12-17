@@ -184,6 +184,13 @@ const makeStatic = file => new Promise((resolve, reject) => {
     (err, stdout, stderr) => (err ? reject(new Error(String(stderr).slice(-300) || err.message)) : resolve(String(stdout).trim())));
 });
 
+// Escritura principal de la fuente (para el texto de muestra del editor)
+const detectScript = file => new Promise(resolve => {
+  if (!file) return resolve('latino');
+  execFile('python3', [path.join(__dirname, 'ownfonts', 'font_script.py'), file], { timeout: 30000 },
+    (err, stdout) => resolve(err ? 'latino' : (String(stdout).trim() || 'latino')));
+});
+
 const extraArgs = id => {
   const args = [];
   for (const kind of Object.keys(ADDONS)) {
@@ -419,13 +426,24 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
   });
   setInterval(() => freeHits.clear(), 30 * 60e3).unref();
 
-  router.get('/:id', access, (req, res) => {
+  // Se calcula una vez y se guarda; las fuentes libres ya la traen en su ficha
+  const scriptOf = async (id, meta) => {
+    if (meta.script) return meta.script;
+    const free = meta.base && freeFonts.find(f => f.name === meta.base.name);
+    const script = free?.script || await detectScript(sourceOf(id));
+    updateMeta(id, { script });
+    return script;
+  };
+
+  router.get('/:id', access, async (req, res) => {
     const { meta } = req.doc;
+    const script = await scriptOf(req.doc.id, meta);
     res.set('Cache-Control', 'no-store').json({
       success: true, id: req.doc.id, fontName: meta.fontName, kind: meta.kind,
       canSave: meta.kind === 'generated' && fontExists(meta.fontName), settings: meta.settings,
       versions: meta.versions || [],
       base: meta.base || null,
+      script,
       // Temporal (caduca a las 72 h): con sesión se puede guardar en la cuenta
       canKeep: meta.kind === 'generated' && fs.existsSync(path.join(fonts, `${meta.fontName}.ttf`)),
       missing: meta.missing || [],
