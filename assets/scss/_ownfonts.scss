@@ -191,10 +191,47 @@ h1, h2, h3, h4, h5, h6,
   margin-bottom: 40px;
 }
 
-// Segundo grupo (plantillas japonesas)
-.templates-group {
-  margin-top: 72px;
+// Pestañas por escritura: una fila de botones que se desliza en el teléfono
+.templates-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 32px;
+  padding: 4px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar { display: none; }
 }
+
+.templates-tab {
+  flex: 0 0 auto;
+  border: 1px solid $border-color;
+  background: $white;
+  color: $text-color;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover { border-color: $color-primary; color: $color-primary; }
+  &:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; }
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $white;
+  }
+}
+
+// Sin JS se ven todos los grupos; con JS, solo el activo
+.templates-pane + .templates-pane { margin-top: 56px; }
+.tabs-ready .templates-pane { margin-top: 0; }
+.tabs-ready .templates-pane:not(.active) { display: none; }
+
+.templates-group .templates-intro { margin-bottom: 28px; }
 
 .templates-group-title {
   font-weight: 700;
@@ -793,6 +830,45 @@ html.lang-ja {
 
   .section-title {
     font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  }
+}
+
+// Teléfono: tarjetas compactas, miniatura a la izquierda y texto a la derecha
+@media (max-width: 575.98px) {
+  .templates-tabs { justify-content: flex-start; margin-bottom: 20px; }
+
+  .template-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    &:hover { transform: none; }
+
+    .template-preview-link { flex: 0 0 104px; }
+
+    .template-preview {
+      height: 150px;
+      border-bottom: 0;
+      border-right: 1px solid $border-color;
+    }
+
+    .card-body {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 12px 14px;
+    }
+
+    .template-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .d-grid { grid-template-columns: 1fr 1fr; }
+
+    .btn { padding: 8px 10px; font-size: 0.85rem; }
   }
 }
 

@@ -24,6 +24,9 @@
               </div>
             </div>
 
+            <!-- Versión de una fuente libre: crédito y licencia de la original -->
+            <p class="form-text editor-base mb-3" id="edBase" hidden></p>
+
             <fieldset id="edPanel" disabled>
               <!-- 1. Visores: frase de prueba y letra, juntos -->
               <div class="row g-3 editor-viewers">
@@ -579,6 +582,7 @@
 
   async function open(id, token, fontName) {
     doc = { id, token };
+    $('edBase').hidden = true;
     status(tf('st_loading'));
     const r = await call(`/${id}`, { cache: 'no-store' });
     const data = await r.json().catch(() => ({}));
@@ -589,8 +593,9 @@
       if (r.status === 404) { saveRecent(loadRecent().filter(d => d.id !== id)); refreshSources(); }
       return status(data.error || tf('st_open_fail'), true);
     }
-    doc = { id, token, fontName: data.fontName, kind: data.kind, canSave: data.canSave };
+    doc = { id, token, fontName: data.fontName, kind: data.kind, canSave: data.canSave, base: data.base };
     $('edPanel').disabled = false;
+    showBase();
     $('edSave').style.display = data.canSave ? '' : 'none';
     $('edSaveHelp').textContent = data.canSave
       ? tf('save_help_can')
@@ -793,7 +798,18 @@
   }
   // Guardar como fuente nueva (en la cuenta): fuentes de OwnFonts y con sesión
   function showSaveAs() {
-    $('edSaveAsBox').style.display = doc?.kind === 'generated' && window.ownfontsUser ? '' : 'none';
+    $('edSaveAsBox').style.display = ['generated', 'free'].includes(doc?.kind) && window.ownfontsUser ? '' : 'none';
+  }
+  // Fuente libre del probador (o versión guardada de una): crédito y licencia
+  function showBase() {
+    const b = doc?.base;
+    $('edBase').hidden = !b;
+    if (!b) return;
+    const lic = { ofl: 'OFL 1.1', apache: 'Apache 2.0' }[b.license] || b.license;
+    const link = Object.assign(document.createElement('a'), { href: b.source || '#', target: '_blank', rel: 'noopener', textContent: b.name });
+    const [before, after] = tf('ed_base', { name: '\u0000', author: b.author || '', license: lic }).split('\u0000');
+    $('edBase').replaceChildren(before, link, after,
+      ...(doc.kind === 'free' ? [' ', tf(window.ownfontsUser ? 'ed_base_rename' : 'ed_base_login')] : []));
   }
   $('edSaveAs').addEventListener('click', async () => {
     if (!doc) return;
@@ -904,7 +920,7 @@
     return o;
   };
   async function loadGlyphs() {
-    if (!doc || doc.kind !== 'generated') { showGlyphUI(false); return; }
+    if (!doc || !['generated', 'free'].includes(doc.kind)) { showGlyphUI(false); return; }
     const r = await call(`/${doc.id}/glyphs`, { cache: 'no-store' });
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.success) return;
@@ -1380,6 +1396,21 @@
     $('editor').scrollIntoView({ behavior: 'smooth' });
   });
 
+  // Abrir una fuente libre del probador (copia temporal en el editor)
+  window.ownfontsEditorFree = async name => {
+    $('editor').scrollIntoView({ behavior: 'smooth' });
+    status(tf('st_loading'));
+    const r = await fetch('/api/editor/free', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name })
+    }).catch(() => null);
+    const data = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok || !data.success) return status(data.error || tf('st_open_fail'), true);
+    saveRecent([{ id: data.id, token: data.token, fontName: data.fontName }, ...loadRecent()]);
+    await refreshSources(`r:${data.id}`);
+    $('edSource').dataset.current = `r:${data.id}`;
+    open(data.id, data.token, data.fontName);
+  };
+
   // Llamado al terminar una generación: recordar y abrir en el editor
   window.ownfontsEditorAdd = (edit, fontName, openNow) => {
     if (!edit?.id) return;
@@ -1393,7 +1424,7 @@
     });
   };
 
-  document.addEventListener('ownfonts:auth', () => { showKeep(); showSaveAs(); refreshSources($('edSource').dataset.current); });
+  document.addEventListener('ownfonts:auth', () => { showKeep(); showSaveAs(); showBase(); refreshSources($('edSource').dataset.current); });
 
   // Secciones desplegables: recordar cuáles quedan abiertas
   const SEC_KEY = 'ownfonts-editor-open';

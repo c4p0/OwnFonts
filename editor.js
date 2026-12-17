@@ -9,7 +9,7 @@
 //   glyphs/<glifo>.json contornos retocados con el editor de nodos (Bézier, opcional)
 //   glyphs/_added.json  letras añadidas que la fuente no tenía: { glifo: { code, width } }
 //   replaced.sfd        letras reemplazadas subiendo otra vez páginas de la plantilla (opcional)
-//   meta.json           { kind: 'generated'|'upload', fontName, tokenHash, owner, settings, created,
+//   meta.json           { kind: 'generated'|'upload'|'free', fontName, base?, tokenHash, owner, settings, created,
 //                         ligatures|cursive: { status: 'processing'|'ready'|'error', error?, available?, updated },
 //                         template (plantilla con que se generó), replaced: [{ name, code }],
 //                         retemplate: { status, error?, done?, empty?, updated } }
@@ -17,6 +17,9 @@
 // (cabecera X-Edit-Token), o con sesión si es su dueño (fuentes compartidas) o admin.
 // - generated: se guarda sobre los archivos publicados de la fuente.
 // - upload: cualquier .ttf/.otf/.woff/.woff2; solo se descarga, no se publica.
+// - free: una fuente libre del probador (static/fuentes-libres). Se edita, se
+//   descarga y, con sesión, se guarda como fuente nueva con otro nombre (OFL).
+//   base = { name, author, license, source } de la original, para el crédito.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -150,7 +153,7 @@ const purgeDocs = fontExists => {
     const meta = readMeta(id);
     if (!meta) { removeDoc(id); continue; }
     const age = Date.now() - Date.parse(meta.created);
-    if ((meta.kind === 'upload' && age > UPLOAD_TTL_MS) || (meta.kind === 'generated' && !fontExists(meta.fontName))) {
+    if ((['upload', 'free'].includes(meta.kind) && age > UPLOAD_TTL_MS) || (meta.kind === 'generated' && !fontExists(meta.fontName))) {
       removeDoc(id);
     }
   }
@@ -175,6 +178,12 @@ const withSlot = limiter(2);       // ediciones (rápidas)
 const withAddonSlot = limiter(1);  // vectorizar una plantilla complementaria (lento)
 
 // Argumentos de complementos y letras redibujadas para edit_font.py
+// Fuente variable → su instancia estática por defecto (FontForge no las abre bien)
+const makeStatic = file => new Promise((resolve, reject) => {
+  execFile('python3', [path.join(__dirname, 'ownfonts', 'static_instance.py'), file], { timeout: 120000 },
+    (err, stdout, stderr) => (err ? reject(new Error(String(stderr).slice(-300) || err.message)) : resolve(String(stdout).trim())));
+});
+
 const extraArgs = id => {
   const args = [];
   for (const kind of Object.keys(ADDONS)) {
@@ -250,8 +259,10 @@ const addonError = (output, kind) => {
   return msg(`${p}_read`);
 };
 
-module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont, onFontSaved, pdfPageToPng, pdfPageCount, ownfontsDir }) => {
+module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont, onFontSaved, pdfPageToPng, pdfPageCount, ownfontsDir, freeFonts = [], freeDir }) => {
   const router = express.Router();
+  // Licencia de una fuente libre del probador, como clave de LICENSES (server.js)
+  const freeLicense = f => (/apache/i.test(f.license) ? 'apache' : 'ofl');
 
   // Plantillas de fuente (no complementos) y en qué página está cada carácter
   // (si se repite, vale la primera aparición, como en svg_to_fongorge.py)
@@ -345,16 +356,53 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     limits: { fileSize: 10 * 1024 * 1024 },
     fileFilter: (req, file, cb) => cb(null, /\.(ttf|otf|woff2?)$/i.test(file.originalname))
   }).single('font');
-  router.post('/upload', limit, (req, res) => upload(req, res, err => {
+  router.post('/upload', limit, (req, res) => upload(req, res, async err => {
     if (err || !req.file) {
       if (req.file) fs.rmSync(req.file.path, { force: true });
       return res.status(400).json({ success: false, error: msg(err?.code === 'LIMIT_FILE_SIZE' ? 'font_size' : 'font_type') });
     }
     const ext = req.file.originalname.split('.').pop().toLowerCase();
     const fontName = req.file.originalname.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 64) || 'fuente';
+    try {
+      await makeStatic(req.file.path);
+    } catch (e) {
+      fs.rmSync(req.file.path, { force: true });
+      return res.status(400).json({ success: false, error: msg('font_type') });
+    }
     const { id, token } = createDoc({ file: req.file.path, ext, kind: 'upload', fontName });
     res.status(201).json({ success: true, id, token, fontName, kind: 'upload' });
   }));
+
+  // Abrir en el editor una fuente libre del probador: se copia como documento
+  // temporal. Límite propio por IP: no hay archivo que subir, pero se copia uno
+  const freeHits = new Map();
+  router.post('/free', async (req, res) => {
+    const now = Date.now();
+    const list = (freeHits.get(req.ip) || []).filter(t => t > now - 10 * 60e3);
+    if (list.length >= 10) return res.status(429).json({ success: false, error: msg('too_many_previews') });
+    const f = freeFonts.find(x => x.name === String(req.body?.name || ''));
+    const file = f && (f.ttf || f.woff2);
+    if (!file || !freeDir || !fs.existsSync(path.join(freeDir, file))) {
+      return res.status(404).json({ success: false, error: msg('font_not_found') });
+    }
+    list.push(now);
+    freeHits.set(req.ip, list);
+    const tmp = path.join(EDITOR_DIR, '.incoming', `free-${crypto.randomBytes(8).toString('hex')}`);
+    fs.mkdirSync(path.dirname(tmp), { recursive: true });
+    fs.copyFileSync(path.join(freeDir, file), tmp);
+    try {
+      await makeStatic(tmp);
+    } catch (e) {
+      fs.rmSync(tmp, { force: true });
+      console.error(`Fuente libre ${f.name}:`, e.message);
+      return res.status(422).json({ success: false, error: msg('internal') });
+    }
+    const fontName = f.name.replace(/[^A-Za-z0-9_-]/g, '') || 'fuente';
+    const { id, token } = createDoc({ file: tmp, ext: file.split('.').pop().toLowerCase(), kind: 'free', fontName });
+    updateMeta(id, { base: { name: f.name, author: f.author, license: freeLicense(f), source: f.source } });
+    res.status(201).json({ success: true, id, token, fontName, kind: 'free' });
+  });
+  setInterval(() => freeHits.clear(), 30 * 60e3).unref();
 
   router.get('/:id', access, (req, res) => {
     const { meta } = req.doc;
@@ -362,6 +410,7 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
       success: true, id: req.doc.id, fontName: meta.fontName, kind: meta.kind,
       canSave: meta.kind === 'generated' && fontExists(meta.fontName), settings: meta.settings,
       versions: meta.versions || [],
+      base: meta.base || null,
       // Temporal (caduca a las 72 h): con sesión se puede guardar en la cuenta
       canKeep: meta.kind === 'generated' && fs.existsSync(path.join(fonts, `${meta.fontName}.ttf`)),
       missing: meta.missing || [],
@@ -812,7 +861,13 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     .replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48);
   router.post('/:id/save-as', limit, access, auth.requireUser, async (req, res) => {
     const { id, meta } = req.doc;
-    if (meta.kind !== 'generated') return res.status(400).json({ success: false, error: msg('cannot_save') });
+    if (!['generated', 'free'].includes(meta.kind)) return res.status(400).json({ success: false, error: msg('cannot_save') });
+    // Una fuente libre se guarda con otro nombre: la OFL no deja usar el
+    // original (nombre reservado) en una versión modificada
+    const squash = v => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (meta.base && (!slug(req.body?.name) || squash(req.body.name).includes(squash(meta.base.name)))) {
+      return res.status(400).json({ success: false, error: msg('saveas_rename', { name: meta.base.name }) });
+    }
     let base = slug(req.body?.name) || `fuente_${Date.now()}`;
     let name = base;
     for (let n = 2; fontExists(name); n++) name = `${base}_${n}`;
@@ -822,12 +877,12 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
       files = await runEdit(id, settings, FORMATS, [`family=${name}`]);
       for (const f of FORMATS) auth.moveFile(files[f], path.join(fonts, `${name}.${f}`));
       files = null;
-      keepFont(name, req.user.id);          // a privadas + registro + límite por cuenta
+      keepFont(name, req.user.id, meta.base ? { base: meta.base } : undefined);   // a privadas + registro + límite por cuenta
       // Documento propio: copia de la carpeta del original, sin versiones
       const newId = crypto.randomUUID();
       fs.cpSync(docDir(id), docDir(newId), { recursive: true, filter: src => !/^(out|q)-/.test(path.basename(src)) });
       const token = crypto.randomBytes(24).toString('base64url');
-      writeMeta(newId, { ...readMeta(id), fontName: name, owner: req.user.id, tokenHash: sha(token), settings,
+      writeMeta(newId, { ...readMeta(id), kind: 'generated', fontName: name, owner: req.user.id, tokenHash: sha(token), settings,
         versions: [], created: new Date().toISOString() });
       onFontSaved?.(name);
       res.json({ success: true, fontName: name, id: newId, token });

@@ -166,7 +166,7 @@ module.exports = ({ dataDir, isAdmin, langs }) => {
 
   // Acciones del editor (/api/editor): se registran las que terminan bien
   const EDITOR_ACTIONS = [
-    [/^POST \/upload$/, 'abrir'], [/^POST \/[^/]+\/save$/, 'guardar'], [/^POST \/[^/]+\/keep$/, 'guardar_cuenta'],
+    [/^POST \/upload$/, 'abrir'], [/^POST \/free$/, 'abrir_libre'], [/^POST \/[^/]+\/save$/, 'guardar'], [/^POST \/[^/]+\/keep$/, 'guardar_cuenta'],
     [/^POST \/[^/]+\/glyph\/[^/]+$/, 'corregir_letra'], [/^POST \/[^/]+\/glyph-outline\/[^/]+$/, 'corregir_letra'], [/^POST \/[^/]+\/glyph-compose$/, 'componer_letra'], [/^POST \/[^/]+\/retemplate$/, 'reemplazar_plantilla'], [/^DELETE \/[^/]+\/glyph\/[^/]+$/, 'revertir_letra'],
     [/^POST \/[^/]+\/export\/pdf$/, 'muestra_pdf'], [/^POST \/[^/]+\/export\/(\w+)$/, 'exportar'],
     [/^POST \/[^/]+\/(\w+)$/, 'complemento']    // ligaduras, cursiva, variantes

@@ -429,3 +429,10 @@ tester_scripts:
   japones: "일본어"
   coreano: "한국어"
   chino: "중국어"
+# Fuentes libres en el editor
+tester_edit: "이 글꼴 편집"
+ed_base: "{name}의 수정본, 원작자 {author} ({license})."
+ed_base_rename: "계정에 저장하려면 새 이름을 지어 주세요. 라이선스상 수정본에는 원래 이름을 쓸 수 없습니다."
+ed_base_login: "내려받을 수 있습니다. 계정에 저장하려면 로그인하세요."
+community_based: "{author}의 {name} 기반"
+my_share_base: "{name}의 수정본: 원본의 라이선스로 공유됩니다"

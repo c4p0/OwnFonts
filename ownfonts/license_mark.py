@@ -1,6 +1,10 @@
 """Graba en una fuente compartida la licencia libre que eligió su autor.
 
-Uso: license_mark.py <ofl|cc0|cc-by> <autor> <archivo.ttf|otf|woff2>...
+Uso: license_mark.py [--keep-copyright] <ofl|cc0|cc-by|apache> <autor> <archivo.ttf|otf|woff2>...
+
+--keep-copyright: versión modificada de una fuente libre. Se antepone el aviso
+de quien la modificó y se conserva el copyright de la original, como exigen la
+OFL y la licencia Apache.
 
 Escribe en la tabla «name» el aviso de copyright (ID 0), la descripción de la
 licencia (ID 13) y su URL (ID 14), en los registros de Windows y de Mac. Así la
@@ -21,6 +25,9 @@ LICENSES = {
     'cc-by': ('This font is licensed under the Creative Commons Attribution 4.0 International '
               'License (CC BY 4.0).',
               'https://creativecommons.org/licenses/by/4.0/'),
+    'apache': ('Licensed under the Apache License, Version 2.0. '
+               'You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0',
+               'https://www.apache.org/licenses/LICENSE-2.0'),
 }
 
 
@@ -31,11 +38,19 @@ def copyright_line(key, author):
     return f'Copyright (c) {year} {author}'
 
 
-def mark(path, key, author):
+def mark(path, key, author, keep_copyright=False):
     description, url = LICENSES[key]
     font = TTFont(path)
     name = font['name']
-    texts = {0: copyright_line(key, author), 13: description, 14: url}
+    line = copyright_line(key, author)
+    if keep_copyright:
+        original = name.getDebugName(0)
+        # Volver a guardar no repite el aviso: se parte del original
+        if original and ' (modifications). ' in original:
+            original = original.split(' (modifications). ', 1)[1]
+        if original:
+            line = f'{line} (modifications). {original}'
+    texts = {0: line, 13: description, 14: url}
     for name_id, text in texts.items():
         name.setName(text, name_id, 3, 1, 0x409)
         name.setName(text, name_id, 1, 0, 0)
@@ -43,11 +58,15 @@ def mark(path, key, author):
 
 
 def main():
-    if len(sys.argv) < 4 or sys.argv[1] not in LICENSES:
+    args = sys.argv[1:]
+    keep = bool(args) and args[0] == '--keep-copyright'
+    if keep:
+        args = args[1:]
+    if len(args) < 3 or args[0] not in LICENSES:
         sys.exit(__doc__)
-    key, author = sys.argv[1], sys.argv[2].strip()[:100] or 'the author'
-    for path in sys.argv[3:]:
-        mark(path, key, author)
+    key, author = args[0], args[1].strip()[:100] or 'the author'
+    for path in args[2:]:
+        mark(path, key, author, keep)
 
 
 if __name__ == '__main__':

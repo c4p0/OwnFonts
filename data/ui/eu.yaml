@@ -429,3 +429,10 @@ tester_scripts:
   japones: "Japoniera"
   coreano: "Koreera"
   chino: "Txinera"
+# Fuentes libres en el editor
+tester_edit: "Editatu letra-tipo hau"
+ed_base: "{name} letra-tipoaren bertsioa, {author} egilearena ({license})."
+ed_base_rename: "Zure kontuan gordetzeko, eman izen berri bat: lizentziak ez du uzten jatorrizko izena bertsio aldatu batean erabiltzen."
+ed_base_login: "Deskarga dezakezu; zure kontuan gordetzeko, hasi saioa."
+community_based: "{name} oinarri hartuta, {author} egilearena"
+my_share_base: "{name} letra-tipoaren bertsioa: jatorrizkoaren lizentziarekin partekatzen da"

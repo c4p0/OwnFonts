@@ -419,3 +419,10 @@ tester_scripts:
   japones: "日本語"
   coreano: "韓国語"
   chino: "中国語"
+# Fuentes libres en el editor
+tester_edit: "このフォントを編集"
+ed_base: "{name}（作者: {author}、{license}）の改変版です。"
+ed_base_rename: "アカウントに保存するには新しい名前を付けてください。ライセンス上、改変版に元の名前は使えません。"
+ed_base_login: "ダウンロードできます。アカウントに保存するにはログインしてください。"
+community_based: "{author} の {name} を元にしたフォント"
+my_share_base: "{name} の改変版：元のフォントのライセンスで共有されます"

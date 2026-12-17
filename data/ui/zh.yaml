@@ -429,3 +429,10 @@ tester_scripts:
   japones: "日文"
   coreano: "韩文"
   chino: "中文"
+# Fuentes libres en el editor
+tester_edit: "编辑此字体"
+ed_base: "{name} 的修改版，原作者 {author}（{license}）。"
+ed_base_rename: "要保存到你的账户，请起一个新名称：许可证不允许在修改版中使用原名称。"
+ed_base_login: "你可以下载它；要保存到账户，请登录。"
+community_based: "基于 {author} 的 {name}"
+my_share_base: "{name} 的修改版：以原字体的许可证共享"

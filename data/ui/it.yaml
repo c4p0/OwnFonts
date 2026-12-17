@@ -419,3 +419,10 @@ tester_scripts:
   japones: "Giapponese"
   coreano: "Coreano"
   chino: "Cinese"
+# Fuentes libres en el editor
+tester_edit: "Modifica questo font"
+ed_base: "Versione di {name}, di {author} ({license})."
+ed_base_rename: "Per salvarlo nel tuo account, dagli un nome nuovo: la licenza non consente il nome originale in una versione modificata."
+ed_base_login: "Puoi scaricarlo; per salvarlo nel tuo account, accedi."
+community_based: "basato su {name}, di {author}"
+my_share_base: "Versione di {name}: si condivide con la licenza dell’originale"

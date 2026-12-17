@@ -209,23 +209,31 @@
         <p class="templates-intro mx-auto">{{ $t.tpl_intro }}</p>
       </div>
     </div>
+    {{/* Pestañas por escritura: se ve un grupo a la vez (sin JS, todos) */}}
+    {{ $lang := site.Language.Lang }}
+    {{ $active := index (dict "ja" "japones" "ko" "coreano" "zh" "chino" "el" "griego" "ru" "ruso") $lang | default "latino" }}
+    {{ $tabKey := dict "ruso" "cirilico" }}
+    <div class="templates-tabs" role="tablist" aria-label="{{ $t.tpl_title }}">
+      {{ range $g := site.Data.grupos_plantillas }}
+      <button type="button" class="templates-tab{{ if eq $g $active }} active{{ end }}" role="tab" id="tab-plantillas-{{ $g }}" aria-controls="plantillas-{{ $g }}" aria-selected="{{ if eq $g $active }}true{{ else }}false{{ end }}" data-group="{{ $g }}">{{ index $t.tester_scripts (index $tabKey $g | default $g) }}</button>
+      {{ end }}
+    </div>
     {{ range $g := site.Data.grupos_plantillas }}
-    {{ if ne $g "latino" }}
     {{ $gt := index $t.tpl_groups $g | default dict }}
+    <div class="templates-pane{{ if eq $g $active }} active{{ end }}" id="plantillas-{{ $g }}" role="tabpanel" aria-labelledby="tab-plantillas-{{ $g }}">
     <div class="row">
-      <div class="col-12 text-center templates-group" id="plantillas-{{ $g }}">
+      <div class="col-12 text-center templates-group">
         <h3 class="templates-group-title">{{ $gt.title }}</h3>
-        <p class="templates-intro mx-auto">{{ $gt.intro }}</p>
+        {{ with $gt.intro }}<p class="templates-intro mx-auto">{{ . }}</p>{{ end }}
       </div>
     </div>
-    {{ end }}
     <div class="row justify-content-center g-4">
       {{ range where site.Data.plantillas "group" $g }}
       {{ $tx := index $t.tpl .id | default dict }}
       {{ $name := $tx.name | default .name }}
       <div class="col-sm-6 col-lg-3">
         <div class="card template-card h-100">
-          <img src="{{ .preview }}" class="template-preview" alt="{{ replace $t.tpl_preview_alt "{name}" $name }}" loading="lazy" width="360" height="579">
+          <a href="{{ .preview }}" target="_blank" rel="noopener" class="template-preview-link"><img src="{{ .preview }}" class="template-preview" alt="{{ replace $t.tpl_preview_alt "{name}" $name }}" loading="lazy" width="360" height="579"></a>
           <div class="card-body d-flex flex-column">
             <span class="template-summary">{{ $tx.summary | default .summary }}</span>
             <h3 class="h5 mb-2">{{ $name }}</h3>
@@ -240,9 +248,45 @@
       </div>
       {{ end }}
     </div>
+    </div>
     {{ end }}
   </div>
 </section>
+<script>
+  // Pestañas de plantillas: con JS se muestra solo el grupo elegido
+  (() => {
+    const section = document.getElementById('plantillas');
+    const tabs = [...section.querySelectorAll('.templates-tab')];
+    const show = (g, focus) => tabs.forEach(tab => {
+      const on = tab.dataset.group === g;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on);
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(`plantillas-${tab.dataset.group}`).classList.toggle('active', on);
+      if (on && focus) tab.focus();
+      // Que la pestaña activa quede entera a la vista en la fila deslizable
+      if (on) {
+        const bar = tab.parentElement;
+        const left = tab.offsetLeft - bar.offsetLeft, right = left + tab.offsetWidth;
+        if (left < bar.scrollLeft) bar.scrollLeft = left - 8;
+        else if (right > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = right - bar.clientWidth + 8;
+      }
+    });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(tab.dataset.group));
+      tab.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.group, true); }
+      });
+    });
+    // Enlace directo a un grupo (#plantillas-chino)
+    const fromHash = () => { const m = location.hash.match(/^#plantillas-(\w+)$/); if (m && tabs.some(t => t.dataset.group === m[1])) show(m[1]); };
+    show(tabs.find(t => t.classList.contains('active'))?.dataset.group || tabs[0].dataset.group);
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    section.classList.add('tabs-ready');
+  })();
+</script>
 <!-- /plantillas -->
 
 <!-- probador de fuentes -->
@@ -376,6 +420,10 @@
       credit.append(`${f.name}${f.author ? ` ${tf('credit_by', { author: f.author })}` : ''} · ${license} · `, link(f.source, tf('credit_source')));
       if (f.ttf) credit.append(' · ', Object.assign(link(`/fuentes-libres/${f.ttf}`, tf('credit_ttf')), { download: '' }));
       if (f.licenseFile) credit.append(' · ', link(`/fuentes-libres/${f.licenseFile}`, tf('credit_license')));
+      // Abrirla en el editor (copia temporal; se guarda con otro nombre)
+      const edit = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-sm btn-outline-primary ms-1 tester-edit', textContent: tf('tester_edit') });
+      edit.addEventListener('click', () => window.ownfontsEditorFree?.(f.name));
+      credit.append(' ', edit);
     };
     // Texto de ejemplo en la escritura de la fuente elegida (solo si no lo has cambiado)
     const text = document.getElementById('font-text');
@@ -451,6 +499,13 @@
         meta.appendChild(Object.assign(document.createElement('a'), {
           href: f.license.url, target: '_blank', rel: 'noopener', textContent: f.license.name
         }));
+      }
+      // Versión de una fuente libre: crédito de la original
+      if (f.base) {
+        const [before, after] = tf('community_based', { name: '\u0000', author: f.base.author || '' }).split('\u0000');
+        meta.append(' · ', before, Object.assign(document.createElement('a'), {
+          href: f.base.source || '#', target: '_blank', rel: 'noopener', textContent: f.base.name
+        }), after);
       }
       li.append(sample, meta);
       const actions = document.createElement('span');
@@ -538,10 +593,18 @@
       // Licencia libre con la que se compartiría (por defecto, la OFL)
       const license = Object.assign(document.createElement('select'), { className: 'form-select form-select-sm w-auto d-inline-block' });
       license.setAttribute('aria-label', tf('share_license_label'));
-      for (const [value, key] of [['ofl', 'lic_ofl'], ['cc0', 'lic_cc0'], ['cc-by', 'lic_ccby']]) license.add(new Option(tf(key), value));
+      // Versión de una fuente libre: solo la licencia de la original
+      if (f.base) {
+        license.add(new Option(f.base.licenseName || f.base.license, f.base.license));
+        license.disabled = true;
+        license.title = tf('my_share_base', { name: f.base.name });
+      } else {
+        for (const [value, key] of [['ofl', 'lic_ofl'], ['cc0', 'lic_cc0'], ['cc-by', 'lic_ccby']]) license.add(new Option(tf(key), value));
+      }
       actions.appendChild(license);
       button(tf('my_share'), 'btn-outline-success', async () => {
-        if (!confirm(tf('my_share_confirm', { name: f.name, license: { ofl: 'OFL 1.1', cc0: 'CC0 1.0', 'cc-by': 'CC BY 4.0' }[license.value] }))) return;
+        const licName = f.base ? (f.base.licenseName || f.base.license) : { ofl: 'OFL 1.1', cc0: 'CC0 1.0', 'cc-by': 'CC BY 4.0' }[license.value];
+        if (!confirm(tf('my_share_confirm', { name: f.name, license: licName }))) return;
         const r = await fetch(`/api/my-fonts/${encodeURIComponent(f.name)}/share`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ license: license.value })
         });

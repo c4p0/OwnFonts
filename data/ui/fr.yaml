@@ -429,3 +429,10 @@ tester_scripts:
   japones: "Japonais"
   coreano: "Coréen"
   chino: "Chinois"
+# Fuentes libres en el editor
+tester_edit: "Modifier cette police"
+ed_base: "Version de {name}, par {author} ({license})."
+ed_base_rename: "Pour l’enregistrer dans votre compte, donnez-lui un nouveau nom : la licence n’autorise pas le nom d’origine sur une version modifiée."
+ed_base_login: "Vous pouvez la télécharger ; pour l’enregistrer dans votre compte, connectez-vous."
+community_based: "basée sur {name}, par {author}"
+my_share_base: "Version de {name} : elle est partagée sous la licence de l’originale"

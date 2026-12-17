@@ -163,7 +163,10 @@ const fontExists = name => [PATHS.fonts, PATHS.community, PATHS.private].some(di
 const isShared = name => !!loadCommunity()[name];
 const editor = require('./editor')({
   fonts: PATHS.fonts, community: PATHS.community, privateDir: PATHS.private, fontExists, isShared, pdfPageToPng, pdfPageCount,
-  ownfontsDir: PATHS.ownfonts, keepFont: (name, owner) => keepFont(name, owner),
+  ownfontsDir: PATHS.ownfonts, keepFont: (name, owner, extra) => keepFont(name, owner, extra),
+  // Fuentes libres del probador: se pueden abrir en el editor
+  freeFonts: auth.readJson(path.join(__dirname, 'data', 'fuentes_libres.json'), []),
+  freeDir: path.join(__dirname, 'static', 'fuentes-libres'),
   // Al guardar una compartida, el editor regenera los archivos: se vuelve a grabar la licencia
   onFontSaved: name => { if (isShared(name)) stampLicense(name); }
 });
@@ -246,9 +249,12 @@ const saveCommunity = data => auth.writeJson(COMMUNITY_FILE, data);
 const LICENSES = {
   ofl: { name: 'OFL 1.1', url: 'https://openfontlicense.org' },
   cc0: { name: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
-  'cc-by': { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
+  'cc-by': { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+  // Solo para versiones de fuentes libres con esa licencia (no se elige)
+  apache: { name: 'Apache 2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0' }
 };
-const pickLicense = value => (Object.hasOwn(LICENSES, value) ? value : 'ofl');
+const CHOOSABLE = ['ofl', 'cc0', 'cc-by'];
+const pickLicense = value => (CHOOSABLE.includes(value) ? value : 'ofl');
 const licenseOf = entry => entry?.license || 'cc-by';
 // Graba la licencia y el autor en los archivos de una fuente compartida
 const stampLicense = name => new Promise(resolve => {
@@ -257,7 +263,9 @@ const stampLicense = name => new Promise(resolve => {
   const author = auth.loadUsers().find(u => u.id === entry.owner)?.name || 'the author';
   const files = ['ttf', 'otf', 'woff2'].map(ext => path.join(PATHS.community, `${name}.${ext}`)).filter(f => fs.existsSync(f));
   if (!files.length) return resolve();
-  execFile('python3', [path.join(PATHS.ownfonts, 'license_mark.py'), licenseOf(entry), author, ...files], { timeout: 60000 }, (err, stdout, stderr) => {
+  // Versión de una fuente libre: se conserva el copyright de la original
+  const keep = entry.base ? ['--keep-copyright'] : [];
+  execFile('python3', [path.join(PATHS.ownfonts, 'license_mark.py'), ...keep, licenseOf(entry), author, ...files], { timeout: 60000 }, (err, stdout, stderr) => {
     if (err) console.error(`No se pudo grabar la licencia de ${name}:`, String(stderr).slice(-300) || err.message);
     resolve();
   });
@@ -274,14 +282,14 @@ const moveFont = (name, from, to) => {
   }
 };
 // Pasa una fuente recién generada (public/fonts, caduca) a la cuenta de owner
-const keepFont = (name, owner) => {
+const keepFont = (name, owner, extra) => {
   const list = loadPrivate();
   if (Object.values(list).filter(f => f.owner === owner).length >= MAX_PRIVATE) {
     throw new UserError('my_quota', { max: MAX_PRIVATE });
   }
   if (!fs.existsSync(path.join(PATHS.fonts, `${name}.ttf`))) throw new UserError('font_gone');
   moveFont(name, PATHS.fonts, PATHS.private);
-  list[name] = { owner, created: new Date().toISOString() };
+  list[name] = { owner, created: new Date().toISOString(), ...(extra?.base ? { base: extra.base } : {}) };
   savePrivate(list);
 };
 // Caracteres de la plantilla sin dibujar (informe de svg_to_fongorge.py)
@@ -594,6 +602,7 @@ app.get('/community-fonts', (req, res) => {
           name,
           author: users.get(owner)?.name || null,
           license: { key: license, ...LICENSES[license] },
+          base: community[name]?.base ? { name: community[name].base.name, author: community[name].base.author, source: community[name].base.source } : null,
           canDelete: !!req.user && (admin || owner === req.user.id),
           created: fs.statSync(path.join(PATHS.community, n)).mtimeMs,
           // ?v= cambia al guardar ajustes en el editor (evita la caché)
@@ -642,7 +651,9 @@ app.get('/api/my-fonts', auth.requireUser, (req, res) => {
         formats: FONT_FORMATS.filter(ext => fs.existsSync(path.join(PATHS.private, `${name}.${ext}`))),
         ttf: `/api/my-fonts/${name}.ttf?v=${v('ttf')}`,
         woff2: fs.existsSync(path.join(PATHS.private, `${name}.woff2`)) ? `/api/my-fonts/${name}.woff2?v=${v('woff2')}` : null,
-        edit: editor.findDocByFont(name)?.id || null
+        edit: editor.findDocByFont(name)?.id || null,
+        // Versión de una fuente libre: se comparte con la licencia de la original
+        base: f.base ? { name: f.base.name, license: f.base.license, licenseName: LICENSES[f.base.license]?.name } : null
       };
     })
     .sort((a, b) => b.created.localeCompare(a.created));
@@ -688,9 +699,14 @@ app.post('/api/my-fonts/:name/share', auth.sameOrigin, auth.requireUser, async (
   const shareCtx = stats.context(req);
   if (shareCtx) stats.record({ type: 'ed', ...shareCtx, action: 'compartir' });
   const community = loadCommunity();
-  community[name] = { owner: req.user.id, created: new Date().toISOString(), license: pickLicense(req.body?.license) };
-  saveCommunity(community);
   const list = loadPrivate();
+  const base = list[name]?.base;
+  community[name] = {
+    owner: req.user.id, created: new Date().toISOString(),
+    license: base && LICENSES[base.license] ? base.license : pickLicense(req.body?.license),
+    ...(base ? { base } : {})
+  };
+  saveCommunity(community);
   delete list[name];
   savePrivate(list);
   await stampLicense(name);
