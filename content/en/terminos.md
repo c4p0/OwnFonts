@@ -40,11 +40,12 @@ We may remove content and close accounts that break these rules.
 
 ## 5. Fonts shared with the community {#compartidas}
 
-You need an account to share a font. When you share it:
+You can share a font with your account or without signing in. When you share it:
 
 - You choose its free license: the **[SIL Open Font License 1.1](https://openfontlicense.org)** (default), which allows anyone to use, modify and redistribute it, including for commercial purposes, but not to sell it on its own, and requires modified versions to be renamed; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)**, which dedicates it to the public domain with no conditions; or **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)**, which allows any use as long as you are credited as the author. You are credited with your **display name**, not your email. The license is recorded in the font files. Fonts shared before December 15, 2026 keep the CC BY 4.0 license.
 - It appears in the font tester and in the community list, and it can be downloaded. It does not expire.
 - You can **remove it** at any time from the community list. It will no longer be on OwnFonts, but its license **cannot be revoked** for anyone who has already obtained it.
+- **Without signing in**, the font is published as “Unknown” and isn’t linked to any account, so **you won’t be able to remove it yourself**: to take it down, ask in the [OwnFonts repository](https://github.com/c4p0/OwnFonts/issues) giving its name. There is a daily limit on publications without signing in per connection.
 - Only share fonts made with your own handwriting.
 
 ## 6. Free fonts in the tester

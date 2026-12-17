@@ -132,6 +132,25 @@
                   <input type="text" id="edSaveAsName" class="form-control form-control-sm w-auto" maxlength="48" placeholder="{{ $t.saveas_ph }}" aria-label="{{ $t.saveas_ph }}">
                   <button type="button" class="btn btn-sm btn-outline-primary" id="edSaveAs">{{ $t.saveas_btn }}</button>
                 </div>
+                <!-- Sin sesión: publicar en la comunidad como «Desconocido» (POST /:id/publish) -->
+                <div class="editor-anon mt-3" id="edAnonBox" style="display:none">
+                  <p class="editor-h mb-1">{{ $t.anon_pub_title }}</p>
+                  <p class="form-text mt-0">{{ $t.anon_pub_help | safeHTML }}</p>
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <input type="text" id="edAnonName" class="form-control form-control-sm w-auto" maxlength="48" placeholder="{{ $t.saveas_ph }}" aria-label="{{ $t.saveas_ph }}">
+                    <select id="edAnonLic" class="form-select form-select-sm" aria-label="{{ $t.share_license_label }}">
+                      <option value="ofl">{{ $t.lic_ofl }}</option>
+                      <option value="cc0">{{ $t.lic_cc0 }}</option>
+                      <option value="cc-by">{{ $t.lic_ccby }}</option>
+                    </select>
+                  </div>
+                  <p class="form-text mb-0" id="edAnonLicNote" hidden></p>
+                  <div class="form-check mt-2">
+                    <input class="form-check-input" type="checkbox" id="edAnonOk">
+                    <label class="form-check-label" for="edAnonOk">{{ $t.anon_ok }}</label>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary mt-2" id="edAnonPub">{{ $t.anon_pub_btn }}</button>
+                </div>
                 <p class="editor-status fw-semibold mt-2 mb-0" id="edSaveMsg" role="status"></p>
                 <p class="form-text mt-1 mb-0" id="edSaveHelp"></p>
               </div>
@@ -698,6 +717,7 @@
     // Fuentes de la comunidad (como en el probador): se abren como copia
     let shared = [];
     try { shared = (await (await fetch('/community-fonts', { cache: 'no-store' })).json()).fonts || []; } catch {}
+    shared = shared.map(f => (f.anonymous ? { ...f, author: tf('anon_author') } : f));
     $('edCommunity').replaceChildren(...shared.map(f => new Option(f.author ? `${f.name} · ${f.author}` : f.name, `c:${f.name}`)));
     $('edCommunity').hidden = !shared.length;
     if (selectId) $('edSource').value = selectId;
@@ -954,7 +974,38 @@
   // Guardar como fuente nueva (en la cuenta): fuentes de OwnFonts y con sesión
   function showSaveAs() {
     $('edSaveAsBox').style.display = ['generated', 'free'].includes(doc?.kind) && window.ownfontsUser ? '' : 'none';
+    showAnonPub();
   }
+  // Publicar sin sesión: la licencia de una versión de otra fuente es la de esa fuente
+  function showAnonPub() {
+    const on = ['generated', 'free'].includes(doc?.kind) && !window.ownfontsUser;
+    $('edAnonBox').style.display = on ? '' : 'none';
+    if (!on) return;
+    const b = doc.base, sel = $('edAnonLic');
+    const fixed = b && b.license;
+    sel.disabled = !!fixed;
+    sel.hidden = !!fixed && ![...sel.options].some(o => o.value === b.license);
+    if (fixed && !sel.hidden) sel.value = b.license;
+    $('edAnonLicNote').hidden = !fixed;
+    if (fixed) $('edAnonLicNote').textContent = tf('anon_pub_base', { name: b.name });
+  }
+  $('edAnonPub').addEventListener('click', async () => {
+    if (!doc) return;
+    const name = $('edAnonName').value.trim() || loadedVer?.name || '';
+    if (!name) { $('edAnonName').focus(); return saveMsg(tf('saveas_need_name'), true); }
+    if (!$('edAnonOk').checked) { $('edAnonOk').focus(); return saveMsg(tf('anon_need_ok'), true); }
+    saveMsg(tf('st_saving'));
+    $('edAnonPub').disabled = true;
+    const r = await jsonCall(`/${doc.id}/publish`, collect(), { name, license: $('edAnonLic').value, anonOk: true }).catch(() => null);
+    $('edAnonPub').disabled = false;
+    const data = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok || !data.success) return saveMsg(data.error || tf('st_save_fail'), true);
+    $('edAnonName').value = '';
+    $('edAnonOk').checked = false;
+    saveMsg(`✓ ${tf('anon_pub_done', { name: data.fontName })}`);
+    window.loadCommunityFonts?.();
+    refreshSources($('edSource').dataset.current);
+  });
   // Fuente libre del probador (o versión guardada de una): crédito y licencia
   function showBase() {
     const b = doc?.base;

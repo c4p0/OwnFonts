@@ -1425,3 +1425,14 @@ $fill-base: #e8731c;
   border-color: $color-primary;
   background: rgba($color-primary, 0.03);
 }
+
+// Publicar sin sesión («Desconocido»)
+.editor-anon {
+  padding-top: 14px;
+  border-top: 1px solid $border-color;
+}
+
+.editor-anon .form-select {
+  width: auto;
+  max-width: 100%;
+}

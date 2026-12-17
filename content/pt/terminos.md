@@ -40,11 +40,12 @@ Podemos retirar conteúdo e encerrar contas que não cumpram estas regras.
 
 ## 5. Fontes partilhadas com a comunidade {#compartidas}
 
-Para partilhar uma fonte precisa de uma conta. Ao partilhá-la:
+Pode partilhar uma fonte com a sua conta ou sem iniciar sessão. Ao partilhá-la:
 
 - Escolhe a sua licença livre: a **[SIL Open Font License 1.1](https://openfontlicense.org)** (predefinida), que permite usá-la, modificá-la e redistribuí-la, inclusive para fins comerciais, mas não vendê-la isoladamente, e exige mudar o nome das versões modificadas; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt)**, que a dedica ao domínio público sem condições; ou **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt)**, que permite qualquer uso desde que o citem como autor. É citado com o seu **nome visível**, não com o seu email. A licença fica gravada nos ficheiros da fonte. As fontes partilhadas antes de 15 de dezembro de 2026 mantêm a licença CC BY 4.0.
 - Aparece no testador e na lista da comunidade, e pode ser descarregada. Não expira.
 - Pode **removê-la** quando quiser a partir da lista da comunidade. Deixará de estar no OwnFonts, mas a sua licença **não pode ser revogada** para quem já a tiver obtido.
+- **Sem sessão**, a fonte é publicada como «Desconhecido» e não fica ligada a nenhuma conta, por isso **não a poderá retirar**: para a remover, peça no [repositório do OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicando o nome. Há um limite diário de publicações sem sessão por ligação.
 - Partilhe apenas fontes feitas com a sua própria letra.
 
 ## 6. Fontes livres do testador

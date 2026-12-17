@@ -40,11 +40,12 @@ Nous pouvons retirer du contenu et fermer les comptes qui ne respectent pas ces 
 
 ## 5. Polices partagées avec la communauté {#compartidas}
 
-Pour partager une police, vous avez besoin d’un compte. En la partageant :
+Vous pouvez partager une police avec votre compte ou sans vous connecter. En la partageant :
 
 - Vous choisissez sa licence libre : la **[SIL Open Font License 1.1](https://openfontlicense.org)** (par défaut), qui permet de l’utiliser, de la modifier et de la redistribuer, y compris à des fins commerciales, mais pas de la vendre seule, et impose de renommer les versions modifiées ; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)**, qui la verse dans le domaine public sans conditions ; ou **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)**, qui permet tout usage à condition de vous citer comme auteur. Vous êtes cité par votre **nom affiché**, pas par votre e-mail. La licence est inscrite dans les fichiers de la police. Les polices partagées avant le 15 décembre 2026 conservent la licence CC BY 4.0.
 - Elle apparaît dans l’outil d’essai et dans la liste de la communauté, et peut être téléchargée. Elle n’expire pas.
 - Vous pouvez la **retirer** quand vous voulez depuis la liste de la communauté. Elle ne sera plus sur OwnFonts, mais sa licence **ne peut pas être révoquée** pour ceux qui l’ont déjà obtenue.
+- **Sans connexion**, la police est publiée comme « Inconnu » et n’est liée à aucun compte : **vous ne pourrez pas la retirer vous-même**. Pour la faire retirer, demandez-le dans le [dépôt d’OwnFonts](https://github.com/c4p0/OwnFonts/issues) en indiquant son nom. Le nombre de publications sans connexion est limité par connexion et par jour.
 - Ne partagez que des polices faites avec votre propre écriture.
 
 ## 6. Polices libres de l’outil d’essai

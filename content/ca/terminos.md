@@ -40,11 +40,12 @@ Podem retirar contingut i tancar comptes que incompleixin aquestes normes.
 
 ## 5. Fonts compartides amb la comunitat {#compartidas}
 
-Per compartir una font necessites un compte. En compartir-la:
+Pots compartir una font amb el teu compte o sense iniciar la sessió. En compartir-la:
 
 - Tries la seva llicència lliure: la **[SIL Open Font License 1.1](https://openfontlicense.org)** (per defecte), que permet fer-la servir, modificar-la i redistribuir-la, també amb finalitats comercials, però no vendre-la sola, i obliga a canviar el nom de les versions modificades; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ca)**, que la dedica al domini públic sense condicions; o **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca)**, que permet qualsevol ús sempre que et citin com a autor. Se’t cita amb el teu **nom visible**, no amb el teu correu. La llicència queda gravada als fitxers de la font. Les fonts compartides abans del 15 de desembre de 2026 mantenen la llicència CC BY 4.0.
 - Apareix al provador i a la llista de la comunitat, i es pot baixar. No caduca.
 - La pots **treure** quan vulguis des de la llista de la comunitat. Deixarà de ser a OwnFonts, però la seva llicència **no es pot revocar** per a qui ja l’hagi obtinguda.
+- **Sense sessió**, la font es publica com a «Desconegut» i no queda lligada a cap compte, així que **no la podràs treure tu**: per retirar-la, demana-ho al [repositori d’OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicant-ne el nom. Hi ha un límit diari de publicacions sense sessió per connexió.
 - Comparteix només fonts fetes amb la teva pròpia lletra.
 
 ## 6. Fonts lliures del provador

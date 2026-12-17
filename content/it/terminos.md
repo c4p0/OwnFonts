@@ -40,11 +40,12 @@ Possiamo rimuovere contenuti e chiudere gli account che non rispettano queste re
 
 ## 5. Font condivisi con la community {#compartidas}
 
-Per condividere un font serve un account. Condividendolo:
+Puoi condividere un font con il tuo account o senza accedere. Condividendolo:
 
 - Scegli la sua licenza libera: la **[SIL Open Font License 1.1](https://openfontlicense.org)** (predefinita), che permette di usarlo, modificarlo e ridistribuirlo, anche a fini commerciali, ma non di venderlo da solo, e richiede di rinominare le versioni modificate; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.it)**, che lo dedica al pubblico dominio senza condizioni; oppure **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it)**, che permette qualsiasi uso purché ti citino come autore. Vieni citato con il tuo **nome visibile**, non con la tua email. La licenza viene registrata nei file del font. I font condivisi prima del 15 dicembre 2026 mantengono la licenza CC BY 4.0.
 - Compare nel tester e nell’elenco della community, e si può scaricare. Non scade.
 - Puoi **rimuoverlo** quando vuoi dall’elenco della community. Non sarà più su OwnFonts, ma la sua licenza **non è revocabile** per chi lo ha già ottenuto.
+- **Senza accesso**, il font viene pubblicato come «Sconosciuto» e non è legato a nessun account, quindi **non potrai rimuoverlo tu**: per toglierlo, chiedilo nel [repository di OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicandone il nome. C’è un limite giornaliero di pubblicazioni senza accesso per connessione.
 - Condividi solo font realizzati con la tua scrittura.
 
 ## 6. Font liberi del tester

@@ -173,12 +173,26 @@ const editor = require('./editor')({
     if (!entry) return null;
     return {
       name, file: path.join(PATHS.community, `${name}.ttf`), license: licenseOf(entry),
-      author: auth.loadUsers().find(u => u.id === entry.owner)?.name || null,
+      author: authorOf(entry),
       source: `${(process.env.PUBLIC_URL || '').replace(/\/$/, '')}/#comunidad`
     };
   },
   // Al guardar una compartida, el editor regenera los archivos: se vuelve a grabar la licencia
-  onFontSaved: name => { if (isShared(name)) stampLicense(name); }
+  onFontSaved: name => { if (isShared(name)) stampLicense(name); },
+  // Publicar sin sesión desde el editor, como «Desconocido» (ver POST /:id/publish)
+  // (funciones: se definen más abajo)
+  anon: { allowed: req => anonAllowed(req), counted: req => anonCounted(req), get max() { return ANON_PER_DAY; } },
+  publishCommunity: async (name, files, { license, base }) => {
+    for (const [ext, file] of Object.entries(files)) auth.moveFile(file, path.join(PATHS.community, `${name}.${ext}`));
+    const community = loadCommunity();
+    community[name] = {
+      owner: null, anonymous: true, created: new Date().toISOString(),
+      license: base && LICENSES[base.license] ? base.license : pickLicense(license),
+      ...(base ? { base } : {})
+    };
+    saveCommunity(community);
+    await stampLicense(name);
+  }
 });
 app.use('/api/editor', stats.editorActions, editor.router);
 
@@ -266,11 +280,28 @@ const LICENSES = {
 const CHOOSABLE = ['ofl', 'cc0', 'cc-by'];
 const pickLicense = value => (CHOOSABLE.includes(value) ? value : 'ofl');
 const licenseOf = entry => entry?.license || 'cc-by';
+// Autor visible de una compartida: su nombre; las publicadas sin sesión, anónimas
+const authorOf = entry => (entry?.anonymous ? null : auth.loadUsers().find(u => u.id === entry?.owner)?.name || null);
+// Publicar sin sesión (como «Desconocido»): pocas por IP y día, y hay que confirmarlo
+const ANON_PER_DAY = 5;
+const anonCount = new Map();   // ip -> { day, n }
+const anonAllowed = req => {
+  const day = new Date().toISOString().slice(0, 10);
+  const c = anonCount.get(req.ip);
+  return !c || c.day !== day || c.n < ANON_PER_DAY;
+};
+const anonCounted = req => {
+  const day = new Date().toISOString().slice(0, 10);
+  const c = anonCount.get(req.ip);
+  anonCount.set(req.ip, c && c.day === day ? { day, n: c.n + 1 } : { day, n: 1 });
+  if (anonCount.size > 5000) for (const [ip, v] of anonCount) if (v.day !== day) anonCount.delete(ip);
+};
+const yes = v => v === true || ['on', 'true', '1'].includes(String(v ?? ''));
 // Graba la licencia y el autor en los archivos de una fuente compartida
 const stampLicense = name => new Promise(resolve => {
   const entry = loadCommunity()[name];
   if (!entry) return resolve();
-  const author = auth.loadUsers().find(u => u.id === entry.owner)?.name || 'the author';
+  const author = entry.anonymous ? 'Unknown' : authorOf(entry) || 'the author';
   const files = ['ttf', 'otf', 'woff2'].map(ext => path.join(PATHS.community, `${name}.${ext}`)).filter(f => fs.existsSync(f));
   if (!files.length) return resolve();
   // Versión de una fuente libre: se conserva el copyright de la original
@@ -406,8 +437,8 @@ const removeTemp = tempFiles => {
 };
 
 // Convierte las entradas a una PNG por página y genera la fuente
-const processJob = async (id, template, files, pdfPages, fontName, owner, keep, tempFiles, statsCtx, license) => {
-  const share = !!owner && !keep;
+const processJob = async (id, template, files, pdfPages, fontName, owner, keep, tempFiles, statsCtx, license, anon = false) => {
+  const share = (!!owner || anon) && !keep;
   const started = Date.now();
   const statsBase = { tpl: template.id, input: files.some(isPdf) ? 'pdf' : 'imagen', pages: template.pages };
   try {
@@ -447,7 +478,7 @@ const processJob = async (id, template, files, pdfPages, fontName, owner, keep, 
         auth.moveFile(path.join(PATHS.fonts, `${cleanFontName}.${ext}`), path.join(PATHS.community, `${cleanFontName}.${ext}`));
       }
       const community = loadCommunity();
-      community[cleanFontName] = { owner, created: new Date().toISOString(), license };
+      community[cleanFontName] = { owner: anon ? null : owner, ...(anon ? { anonymous: true } : {}), created: new Date().toISOString(), license };
       saveCommunity(community);
       await stampLicense(cleanFontName);
     }
@@ -509,10 +540,15 @@ app.post('/upload', auth.sameOrigin, handleUpload, async (req, res) => {
   });
 
   try {
-    // Compartir con la comunidad requiere sesión: así cada fuente tiene dueño
+    // Compartir: con sesión, a tu nombre; sin sesión, como «Desconocido» (hay que
+    // confirmarlo: luego no se puede quitar salvo pidiéndolo) y con límite por IP
     const share = ['on', 'true', '1'].includes(String(req.body.share || ''));
-    if (share && !req.user) {
-      return res.status(401).json({ success: false, error: msg('share_login') });
+    const anon = share && !req.user;
+    if (anon && !yes(req.body.anonOk)) {
+      return res.status(400).json({ success: false, error: msg('anon_confirm') });
+    }
+    if (anon && !anonAllowed(req)) {
+      return res.status(429).json({ success: false, error: msg('anon_limit', { max: ANON_PER_DAY }) });
     }
     // Guardar en la cuenta (privada): también requiere sesión; compartir gana
     const keep = !share && ['on', 'true', '1'].includes(String(req.body.keep || ''));
@@ -568,7 +604,8 @@ app.post('/upload', auth.sameOrigin, handleUpload, async (req, res) => {
     jobs.set(id, { status: 'processing', updated: Date.now(), fontName });
     stats.jobsGauge([...jobs.values()].filter(j => j.status === 'processing').length);
     queued = true;
-    processJob(id, template, files, pdfPages, fontName, share || keep ? req.user.id : null, keep, tempFiles, statsCtx, pickLicense(req.body.license));
+    if (anon) anonCounted(req);
+    processJob(id, template, files, pdfPages, fontName, (share || keep) && req.user ? req.user.id : null, keep, tempFiles, statsCtx, pickLicense(req.body.license), anon);
 
     res.status(202).json({ success: true, status: 'processing', jobId: id, statusUrl: `/status/${id}` });
 
@@ -610,7 +647,8 @@ app.get('/community-fonts', (req, res) => {
         const license = licenseOf(community[name]);
         return {
           name,
-          author: users.get(owner)?.name || null,
+          author: community[name]?.anonymous ? null : users.get(owner)?.name || null,
+          anonymous: !!community[name]?.anonymous,
           license: { key: license, ...LICENSES[license] },
           base: community[name]?.base ? { name: community[name].base.name, author: community[name].base.author, source: community[name].base.source } : null,
           canDelete: !!req.user && (admin || owner === req.user.id),

@@ -527,6 +527,8 @@
     } catch (err) {
       return;
     }
+    // Publicadas sin sesión: autor «Desconocido» en el idioma de la página
+    fonts = fonts.map(f => (f.anonymous ? { ...f, author: tf('anon_author') } : f));
     const select = document.getElementById('font-family');
     let group = document.getElementById('community-fonts');
     if (!group) {
@@ -613,12 +615,15 @@
   window.loadCommunityFonts();
 
   // Con sesión se puede compartir; al cambiar la sesión cambian los permisos de "Quitar"
+  // Sin sesión también se puede compartir, como «Desconocido» (con confirmación)
+  const showAnon = () => {
+    document.getElementById('anonBox').hidden = !(document.getElementById('shareInput').checked && !window.ownfontsUser);
+  };
   document.addEventListener('ownfonts:auth', e => {
     const share = document.getElementById('shareInput');
-    share.disabled = !e.detail;
-    if (!e.detail) share.checked = false;
     document.getElementById('licenseInput').disabled = !share.checked;
     document.getElementById('shareLogin').style.display = e.detail ? 'none' : '';
+    showAnon();
     window.loadCommunityFonts();
   });
 
@@ -711,8 +716,9 @@
     document.getElementById('shareInput').addEventListener('change', e => {
       if (e.target.checked) document.getElementById('keepInput').checked = false;
       document.getElementById('licenseInput').disabled = !e.target.checked;
+      showAnon();
     });
-    document.getElementById('keepInput').addEventListener('change', e => { if (e.target.checked) { document.getElementById('shareInput').checked = false; document.getElementById('licenseInput').disabled = true; } });
+    document.getElementById('keepInput').addEventListener('change', e => { if (e.target.checked) { document.getElementById('shareInput').checked = false; document.getElementById('licenseInput').disabled = true; showAnon(); } });
   });
 
   // Con sesión se puede guardar la fuente en la cuenta
@@ -776,11 +782,16 @@
           </div>
           {{ end }}
           <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" id="shareInput" name="share" value="on" disabled>
+            <input class="form-check-input" type="checkbox" id="shareInput" name="share" value="on">
             <label class="form-check-label" for="shareInput"><strong>{{ $t.share_strong }}</strong>
               {{ replace $t.share_license "{terms}" ("/terminos/#compartidas" | relLangURL) | safeHTML }}</label>
             <div class="form-text">{{ $t.share_help }}</div>
-            <div class="form-text" id="shareLogin">{{ $t.share_login | safeHTML }}</div>
+            <div class="form-text" id="shareLogin">{{ $t.share_login_anon | safeHTML }}</div>
+            <!-- Sin sesión: se publica como «Desconocido» y hay que confirmarlo -->
+            <div class="form-check mt-2 anon-ok" id="anonBox" hidden>
+              <input class="form-check-input" type="checkbox" id="anonOk" name="anonOk" value="on">
+              <label class="form-check-label" for="anonOk">{{ $t.anon_ok }}</label>
+            </div>
             <div class="mt-2" id="licenseGroup">
               <label for="licenseInput" class="form-label small mb-1">{{ $t.share_license_label }}</label>
               <select class="form-select form-select-sm" id="licenseInput" name="license" disabled>
@@ -793,7 +804,7 @@
           <div class="form-check mb-2">
             <input class="form-check-input" type="checkbox" id="keepInput" name="keep" value="on" disabled>
             <label class="form-check-label" for="keepInput"><strong>{{ $t.keep_strong }}</strong></label>
-            <div class="form-text">{{ $t.keep_help }}</div>
+            <div class="form-text">{{ replace $t.keep_help "{max}" "20" }}</div>
             <div class="form-text" id="keepLogin">{{ $t.keep_login | safeHTML }}</div>
           </div>
           <!-- Anti-bots sin terceros: ALTCHA invisible (prueba de trabajo en segundo
@@ -883,6 +894,14 @@ document.getElementById('uploadForm').addEventListener('submit', function(e) {
     alert(tpl.pages === 1
       ? tf('err_single')
       : tf('err_pages', { name: tpl.name, pages: tpl.pages, page1: tf('up_page', { n: 1 }) }));
+    return;
+  }
+
+  // Compartir sin sesión: hay que confirmar que se publica como «Desconocido»
+  if (document.getElementById('shareInput').checked && !window.ownfontsUser && !document.getElementById('anonOk').checked) {
+    document.getElementById('anonBox').hidden = false;
+    document.getElementById('anonOk').focus();
+    alert(tf('anon_need_ok'));
     return;
   }
 

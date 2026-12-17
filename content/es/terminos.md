@@ -40,11 +40,12 @@ Podemos retirar contenido y cerrar cuentas que incumplan estas normas.
 
 ## 5. Fuentes compartidas con la comunidad {#compartidas}
 
-Para compartir una fuente necesitas una cuenta. Al compartirla:
+Puedes compartir una fuente con tu cuenta o sin iniciar sesión. Al compartirla:
 
 - Eliges su licencia libre: la **[SIL Open Font License 1.1](https://openfontlicense.org)** (por defecto), que permite usarla, modificarla y redistribuirla, también con fines comerciales, aunque no venderla sola, y exige cambiar el nombre de las versiones modificadas; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es)**, que la dedica al dominio público sin condiciones; o **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)**, que permite cualquier uso siempre que te citen como autor. Se te cita con tu **nombre visible**, no con tu email. La licencia queda grabada en los archivos de la fuente. Las fuentes compartidas antes del 15 de diciembre de 2026 mantienen la licencia CC BY 4.0.
 - Aparece en el probador y en la lista de la comunidad, y se puede descargar. No caduca.
 - Puedes **quitarla** cuando quieras desde la lista de la comunidad. Dejará de estar en OwnFonts, pero su licencia **no se puede revocar** para quien ya la haya obtenido.
+- **Sin sesión**, la fuente se publica como «Desconocido» y no queda ligada a ninguna cuenta, así que **no podrás quitarla tú**: para retirarla, pídelo en el [repositorio de OwnFonts](https://github.com/c4p0/OwnFonts/issues) indicando su nombre. Hay un límite de publicaciones sin sesión por conexión y día.
 - Solo comparte fuentes hechas con tu propia letra.
 
 ## 6. Fuentes libres del probador

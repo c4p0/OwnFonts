@@ -2,6 +2,9 @@
 // messages.js, pero agrupados por idioma). lang.js los fusiona con messages.js.
 module.exports = {
   fr: {
+    anon_confirm: "Cochez la case pour confirmer qu’elle sera publiée comme « Inconnu » et que vous ne pourrez pas la retirer vous-même.",
+    anon_limit: "{max} polices ont déjà été publiées sans connexion depuis votre réseau aujourd’hui. Connectez-vous ou revenez demain.",
+    anon_name: "Donnez un nom à la police pour la publier.",
     saveas_rename: "Donnez-lui un nouveau nom qui ne contienne pas « {name} » : la licence de la police d’origine n’autorise pas son nom sur une version modifiée.",
     glyph_exists: 'Cette lettre est déjà dans la police : choisissez-la dans la liste pour la corriger', compose_fail: 'Impossible de la composer : il manque la lettre de base ou l’accent dans votre police. Dessinez-la sur le canevas ou envoyez-la depuis le modèle', outline_bad: 'Le contour n’est pas valide ou a trop de nœuds',
     rt_mismatch: 'La page {page} ne correspond pas au modèle choisi. Vérifiez le modèle et l’ordre des pages.', rt_align: 'Impossible d’aligner la page {page} sur le modèle. Vérifiez que les quatre repères des coins sont visibles.', rt_read: 'Impossible de lire les lettres de l’image. Réessayez avec un scan plus net.', rt_none: 'Aucune des lettres choisies n’a été trouvée dessinée dans sa case.', rt_type: 'Envoyez des images (PNG ou JPG) ou un PDF du modèle', rt_only_generated: 'On ne peut remplacer des lettres que dans les polices créées avec OwnFonts', rt_chars: 'Saisissez au moins une lettre présente dans le modèle choisi', rt_pages: 'Envoyez ces pages du modèle, dans cet ordre : {pages}', rt_busy: 'Des lettres de cette police sont déjà en cours de remplacement',
@@ -55,6 +58,9 @@ module.exports = {
     cur_read: 'Impossible de lire les lettres liées de l’image. Réessayez avec une numérisation plus nette.'
   },
   eu: {
+    anon_confirm: "Markatu laukia baieztatzeko «Ezezaguna» gisa argitaratuko dela eta gero ezin izango duzula zuk kendu.",
+    anon_limit: "Gaur {max} letra-tipo argitaratu dira dagoeneko saiorik gabe zure konexiotik. Hasi saioa edo itzuli bihar.",
+    anon_name: "Eman izen bat letra-tipoari argitaratzeko.",
     saveas_rename: "Eman izen berri bat, «{name}» ez duena: jatorrizko letra-tipoaren lizentziak ez du uzten haren izena bertsio aldatu batean erabiltzen.",
     glyph_exists: 'Letra hori badago letra-tipoan: aukeratu zerrendan zuzentzeko', compose_fail: 'Ezin izan da osatu: oinarrizko letra edo azentua falta da zure letra-tipoan. Marraztu oihalean edo igo txantiloitik', outline_bad: 'Ingerada ez da baliozkoa edo nodo gehiegi ditu',
     rt_mismatch: '{page}. orria ez dator bat aukeratutako txantiloiarekin. Egiaztatu txantiloia eta orrien ordena.', rt_align: 'Ezin izan da {page}. orria txantiloiarekin lerrokatu. Egiaztatu izkinetako lau markak ikusten direla.', rt_read: 'Ezin izan dira irudiko letrak irakurri. Saiatu berriro eskaneatze garbiago batekin.', rt_none: 'Aukeratutako letretako bat ere ez da aurkitu bere laukian marraztuta.', rt_type: 'Igo txantiloiaren irudiak (PNG edo JPG) edo PDF bat', rt_only_generated: 'OwnFonts-en sortutako letra-tipoetako letrak soilik ordez daitezke', rt_chars: 'Idatzi aukeratutako txantiloian dagoen letra bat gutxienez', rt_pages: 'Igo txantiloiaren orri hauek, ordena honetan: {pages}', rt_busy: 'Letra-tipo honetako letrak ordezten ari dira jada',
@@ -108,6 +114,9 @@ module.exports = {
     cur_read: 'Ezin izan dira letra lotuak irudian irakurri. Saiatu berriro eskaneatu garbiago batekin.'
   },
   gl: {
+    anon_confirm: "Marca a caixa para confirmar que se publicará como «Descoñecido» e que despois non a poderás quitar ti.",
+    anon_limit: "Hoxe xa se publicaron {max} fontes sen sesión desde a túa conexión. Inicia sesión ou volve mañá.",
+    anon_name: "Ponlle un nome á fonte para publicala.",
     saveas_rename: "Ponlle un nome novo que non inclúa «{name}»: a licenza da fonte orixinal non permite usar o seu nome nunha versión modificada.",
     glyph_exists: 'Esa letra xa está na fonte: escóllea na lista para corrixila', compose_fail: 'Non se puido compoñer: falta a letra base ou o acento na túa fonte. Debúxaa no lenzo ou súbea desde o modelo', outline_bad: 'O contorno non é válido ou ten demasiados nodos',
     rt_mismatch: 'A páxina {page} non corresponde ao modelo escollido. Comproba o modelo e a orde das páxinas.', rt_align: 'Non se puido aliñar a páxina {page} co modelo. Comproba que se vexan as catro marcas das esquinas.', rt_read: 'Non se puideron ler as letras da imaxe. Téntao de novo cunha dixitalización máis nítida.', rt_none: 'Non se atopou debuxada ningunha das letras escollidas na súa casa.', rt_type: 'Sube imaxes (PNG ou JPG) ou un PDF do modelo', rt_only_generated: 'Só se poden substituír letras de fontes creadas en OwnFonts', rt_chars: 'Escribe polo menos unha letra que estea no modelo escollido', rt_pages: 'Sube estas páxinas do modelo, nesta orde: {pages}', rt_busy: 'Xa se están substituíndo letras desta fonte',
@@ -161,6 +170,9 @@ module.exports = {
     cur_read: 'Non se puideron ler as letras enlazadas da imaxe. Téntao de novo cun escaneo máis nítido.'
   },
   el: {
+    anon_confirm: "Επιλέξτε το πλαίσιο για να επιβεβαιώσετε ότι θα δημοσιευτεί ως «Άγνωστος» και ότι μετά δεν θα μπορείτε να την αφαιρέσετε εσείς.",
+    anon_limit: "Σήμερα έχουν ήδη δημοσιευτεί {max} γραμματοσειρές χωρίς σύνδεση από τη σύνδεσή σας. Συνδεθείτε ή ελάτε αύριο.",
+    anon_name: "Δώστε όνομα στη γραμματοσειρά για να τη δημοσιεύσετε.",
     saveas_rename: "Δώστε της νέο όνομα που να μην περιέχει «{name}»: η άδεια της αρχικής γραμματοσειράς δεν επιτρέπει το όνομά της σε τροποποιημένη έκδοση.",
     glyph_exists: 'Αυτό το γράμμα υπάρχει ήδη στη γραμματοσειρά: επιλέξτε το από τη λίστα για να το διορθώσετε', compose_fail: 'Δεν ήταν δυνατή η σύνθεση: λείπει το βασικό γράμμα ή ο τόνος από τη γραμματοσειρά σας. Σχεδιάστε το στον καμβά ή ανεβάστε το από το πρότυπο', outline_bad: 'Το περίγραμμα δεν είναι έγκυρο ή έχει πάρα πολλούς κόμβους',
     rt_mismatch: 'Η σελίδα {page} δεν αντιστοιχεί στο επιλεγμένο πρότυπο. Ελέγξτε το πρότυπο και τη σειρά των σελίδων.', rt_align: 'Δεν ήταν δυνατή η ευθυγράμμιση της σελίδας {page} με το πρότυπο. Βεβαιωθείτε ότι φαίνονται και τα τέσσερα σημάδια των γωνιών.', rt_read: 'Δεν ήταν δυνατή η ανάγνωση των γραμμάτων από την εικόνα. Δοκιμάστε ξανά με πιο καθαρή σάρωση.', rt_none: 'Κανένα από τα επιλεγμένα γράμματα δεν βρέθηκε σχεδιασμένο στο κουτί του.', rt_type: 'Ανεβάστε εικόνες (PNG ή JPG) ή ένα PDF του προτύπου', rt_only_generated: 'Μπορείτε να αντικαταστήσετε γράμματα μόνο σε γραμματοσειρές που δημιουργήθηκαν στο OwnFonts', rt_chars: 'Πληκτρολογήστε τουλάχιστον ένα γράμμα που υπάρχει στο επιλεγμένο πρότυπο', rt_pages: 'Ανεβάστε αυτές τις σελίδες του προτύπου, με αυτή τη σειρά: {pages}', rt_busy: 'Γράμματα αυτής της γραμματοσειράς αντικαθίστανται ήδη',
@@ -249,6 +261,9 @@ module.exports = {
     'tpl_kana-kanji2': 'Κάνα + κάντζι 1 και 2'
   },
   ru: {
+    anon_confirm: "Отметьте флажок, чтобы подтвердить, что шрифт будет опубликован как «Неизвестный» и что потом вы не сможете удалить его сами.",
+    anon_limit: "Сегодня с вашего подключения уже опубликовано {max} шрифтов без входа. Войдите или вернитесь завтра.",
+    anon_name: "Дайте шрифту имя, чтобы опубликовать его.",
     saveas_rename: "Дайте шрифту новое имя без «{name}»: лицензия исходного шрифта не разрешает использовать его имя для изменённой версии.",
     glyph_exists: 'Эта буква уже есть в шрифте: выберите её в списке, чтобы исправить', compose_fail: 'Не удалось составить: в вашем шрифте нет базовой буквы или знака. Нарисуйте её на холсте или загрузите из шаблона', outline_bad: 'Контур недопустим или содержит слишком много узлов',
     rt_mismatch: 'Страница {page} не соответствует выбранному шаблону. Проверьте шаблон и порядок страниц.', rt_align: 'Не удалось совместить страницу {page} с шаблоном. Проверьте, что видны все четыре угловые метки.', rt_read: 'Не удалось распознать буквы на изображении. Попробуйте ещё раз с более чётким сканом.', rt_none: 'Ни одна из выбранных букв не найдена нарисованной в своей клетке.', rt_type: 'Загрузите изображения (PNG или JPG) или PDF шаблона', rt_only_generated: 'Заменять буквы можно только в шрифтах, созданных в OwnFonts', rt_chars: 'Введите хотя бы одну букву из выбранного шаблона', rt_pages: 'Загрузите эти страницы шаблона в таком порядке: {pages}', rt_busy: 'Буквы этого шрифта уже заменяются',
@@ -337,6 +352,9 @@ module.exports = {
     'tpl_kana-kanji2': 'Кана + кандзи 1 и 2'
   },
   zh: {
+    anon_confirm: "请勾选以确认将以“未知”身份发布，且之后你无法自行删除。",
+    anon_limit: "今天从你的网络已有 {max} 款字体未登录发布。请登录或明天再来。",
+    anon_name: "请为字体命名后再发布。",
     saveas_rename: "请起一个不含“{name}”的新名称：原字体的许可证不允许在修改版中使用其名称。",
     glyph_exists: '字体中已有这个字符：请在列表中选择它进行修改', compose_fail: '无法合成：你的字体缺少基础字母或重音符号。请在画布上绘制，或从模板上传', outline_bad: '轮廓无效或节点过多',
     rt_mismatch: '第 {page} 页与所选模板不符。请检查模板和页面顺序。', rt_align: '无法将第 {page} 页与模板对齐。请确认四个角的标记都清晰可见。', rt_read: '无法从图片中读取字母。请用更清晰的扫描件重试。', rt_none: '在对应格子中没有找到所选的任何字母。', rt_type: '请上传模板的图片（PNG 或 JPG）或 PDF', rt_only_generated: '只能替换在 OwnFonts 中创建的字体里的字母', rt_chars: '请至少输入一个所选模板中有的字母', rt_pages: '请按此顺序上传模板的这些页面：{pages}', rt_busy: '此字体的字母正在替换中',
@@ -432,6 +450,9 @@ module.exports = {
     'tpl_ko-silabas': '字母 + 240 个音节'
   },
   ko: {
+    anon_confirm: "「알 수 없음」으로 공개되며 나중에 직접 삭제할 수 없다는 점을 확인하려면 체크하세요.",
+    anon_limit: "오늘 회원님의 연결에서 이미 로그인 없이 글꼴 {max}개가 공개되었습니다. 로그인하거나 내일 다시 오세요.",
+    anon_name: "공개하려면 글꼴 이름을 지어 주세요.",
     saveas_rename: "'{name}'이(가) 들어가지 않은 새 이름을 지어 주세요. 원본 글꼴의 라이선스는 수정본에 그 이름을 쓰지 못하게 합니다.",
     glyph_exists: '그 글자는 이미 글꼴에 있습니다. 목록에서 골라 고치세요', compose_fail: '합성할 수 없습니다: 글꼴에 기본 글자나 악센트가 없습니다. 캔버스에 그리거나 템플릿에서 올리세요', outline_bad: '윤곽선이 올바르지 않거나 노드가 너무 많습니다',
     rt_mismatch: '{page}쪽이 선택한 템플릿과 맞지 않습니다. 템플릿과 페이지 순서를 확인하세요.', rt_align: '{page}쪽을 템플릿에 맞출 수 없습니다. 네 모서리 표시가 모두 보이는지 확인하세요.', rt_read: '이미지에서 글자를 읽을 수 없습니다. 더 선명하게 스캔해 다시 시도하세요.', rt_none: '선택한 글자가 칸 안에 하나도 그려져 있지 않습니다.', rt_type: '템플릿 이미지(PNG 또는 JPG)나 PDF를 올리세요', rt_only_generated: 'OwnFonts에서 만든 글꼴의 글자만 바꿀 수 있습니다', rt_chars: '선택한 템플릿에 있는 글자를 하나 이상 입력하세요', rt_pages: '템플릿의 다음 페이지를 이 순서로 올리세요: {pages}', rt_busy: '이 글꼴의 글자를 이미 바꾸는 중입니다',

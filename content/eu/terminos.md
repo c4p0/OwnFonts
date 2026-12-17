@@ -40,11 +40,12 @@ Arau hauek betetzen ez dituzten edukiak kendu eta kontuak itxi ditzakegu.
 
 ## 5. Komunitatearekin partekatutako letra-tipoak {#compartidas}
 
-Letra-tipo bat partekatzeko kontu bat behar duzu. Partekatzean:
+Letra-tipo bat zure kontuarekin edo saiorik hasi gabe parteka dezakezu. Partekatzean:
 
 - Haren lizentzia librea aukeratzen duzu: **[SIL Open Font License 1.1](https://openfontlicense.org)** (lehenetsia), erabili, aldatu eta birbanatzea ahalbidetzen duena, baita helburu komertzialekin ere, baina ez bakarrik saltzea, eta aldatutako bertsioei izena aldatzea eskatzen duena; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.eu)**, jabari publikoari baldintzarik gabe eskaintzen diona; edo **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.eu)**, edozein erabilera ahalbidetzen duena zu egile gisa aipatzen bazaituzte. Zure **erakusteko izenarekin** aipatzen zaitugu, ez zure helbide elektronikoarekin. Lizentzia letra-tipoaren fitxategietan grabatzen da. 2026ko abenduaren 15a baino lehen partekatutako letra-tipoek CC BY 4.0 lizentzia mantentzen dute.
 - Probatzailean eta komunitatearen zerrendan agertzen da, eta deskarga daiteke. Ez da iraungitzen.
 - Nahi duzunean **kendu** dezakezu komunitatearen zerrendatik. OwnFontsetik desagertuko da, baina haren lizentzia **ezin da ezeztatu** dagoeneko lortu dutenentzat.
+- **Saiorik gabe**, letra-tipoa «Ezezaguna» gisa argitaratzen da eta ez dago inongo konturi lotuta, beraz **ezin izango duzu zuk kendu**: kentzeko, eskatu [OwnFontsen biltegian](https://github.com/c4p0/OwnFonts/issues) haren izena adieraziz. Saiorik gabeko argitalpenek eguneko muga dute konexio bakoitzeko.
 - Partekatu zure letrarekin egindako letra-tipoak bakarrik.
 
 ## 6. Probatzailearen letra-tipo libreak

@@ -266,7 +266,7 @@ const addonError = (output, kind) => {
   return msg(`${p}_read`);
 };
 
-module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont, onFontSaved, pdfPageToPng, pdfPageCount, ownfontsDir, freeFonts = [], freeDir, communityFont = () => null }) => {
+module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont, onFontSaved, pdfPageToPng, pdfPageCount, ownfontsDir, freeFonts = [], freeDir, communityFont = () => null, anon = null, publishCommunity = null }) => {
   const router = express.Router();
   // Licencia de una fuente libre del probador, como clave de LICENSES (server.js)
   const freeLicense = f => (/apache/i.test(f.license) ? 'apache' : 'ofl');
@@ -929,6 +929,36 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     } catch (err) {
       if (files) cleanup(files);
       for (const f of FORMATS) fs.rmSync(path.join(fonts, `${name}.${f}`), { force: true });
+      res.status(err.msg ? 400 : 422).json({ success: false, error: err.msg || err.message });
+    }
+  });
+
+  // Publicar en la comunidad sin sesión, como «Desconocido»: con otro nombre, la
+  // licencia elegida (o la de la fuente original) y la confirmación de que luego
+  // no se podrá quitar; pocas por IP y día (ver anon en server.js)
+  router.post('/:id/publish', limit, access, async (req, res) => {
+    const { id, meta } = req.doc;
+    if (!publishCommunity || !anon) return res.status(404).json({ success: false, error: msg('font_not_found') });
+    if (!['generated', 'free'].includes(meta.kind)) return res.status(400).json({ success: false, error: msg('cannot_save') });
+    if (!(req.body?.anonOk === true || req.body?.anonOk === 'on')) return res.status(400).json({ success: false, error: msg('anon_confirm') });
+    if (!anon.allowed(req)) return res.status(429).json({ success: false, error: msg('anon_limit', { max: anon.max }) });
+    const squash = v => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!slug(req.body?.name)) return res.status(400).json({ success: false, error: msg('anon_name') });
+    if (meta.base && meta.base.license === 'ofl' && squash(req.body.name).includes(squash(meta.base.name))) {
+      return res.status(400).json({ success: false, error: msg('saveas_rename', { name: meta.base.name }) });
+    }
+    const base = slug(req.body.name);
+    let name = base;
+    for (let n = 2; fontExists(name); n++) name = `${base}_${n}`;
+    let files = null;
+    try {
+      files = await runEdit(id, pickSettings(req.body), FORMATS, [`family=${name}`]);
+      await publishCommunity(name, files, { license: req.body?.license, base: meta.base || null });
+      files = null;
+      anon.counted(req);
+      res.json({ success: true, fontName: name });
+    } catch (err) {
+      if (files) cleanup(files);
       res.status(err.msg ? 400 : 422).json({ success: false, error: err.msg || err.message });
     }
   });

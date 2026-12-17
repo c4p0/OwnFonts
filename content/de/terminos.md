@@ -40,11 +40,12 @@ Wir können Inhalte entfernen und Konten schließen, die gegen diese Regeln vers
 
 ## 5. Mit der Community geteilte Schriften {#compartidas}
 
-Zum Teilen einer Schrift brauchst du ein Konto. Wenn du sie teilst:
+Du kannst eine Schrift mit deinem Konto oder ohne Anmeldung teilen. Wenn du sie teilst:
 
 - Wählst du ihre freie Lizenz: die **[SIL Open Font License 1.1](https://openfontlicense.org)** (Standard), die Nutzung, Bearbeitung und Weitergabe erlaubt, auch kommerziell, aber nicht den Verkauf der Schrift allein, und verlangt, dass bearbeitete Fassungen umbenannt werden; **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de)**, die sie ohne Bedingungen gemeinfrei macht; oder **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)**, die jede Nutzung erlaubt, solange du als Urheber genannt wirst. Genannt wirst du mit deinem **angezeigten Namen**, nicht mit deiner E-Mail-Adresse. Die Lizenz wird in den Schriftdateien gespeichert. Vor dem 15. Dezember 2026 geteilte Schriften behalten die Lizenz CC BY 4.0.
 - Erscheint sie im Schrifttester und in der Community-Liste und kann heruntergeladen werden. Sie läuft nicht ab.
 - Kannst du sie jederzeit über die Community-Liste **entfernen**. Sie ist dann nicht mehr auf OwnFonts, aber ihre Lizenz **kann nicht widerrufen werden** für alle, die sie bereits erhalten haben.
+- **Ohne Anmeldung** wird die Schrift als „Unbekannt“ veröffentlicht und ist mit keinem Konto verbunden, daher **kannst du sie nicht selbst entfernen**: Bitte im [OwnFonts-Repository](https://github.com/c4p0/OwnFonts/issues) unter Angabe ihres Namens um die Entfernung. Pro Verbindung gibt es ein Tageslimit für Veröffentlichungen ohne Anmeldung.
 - Teile nur Schriften aus deiner eigenen Handschrift.
 
 ## 6. Freie Schriften im Tester
