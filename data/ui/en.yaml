@@ -444,3 +444,8 @@ fx_pen_amount: "Strength"
 fx_pen_angle: "Pen angle (degrees)"
 fx_pen_styles: {"pincel": "Brush", "ancha": "Broad-nib pen", "fina": "Pointed pen", "gota": "Ink drop", "pincel_ancha": "Brush + broad nib"}
 fx_pen_descs: {"pincel": "Each stroke ends in a point, like a brushstroke.", "ancha": "Thickness follows direction: thin where the stroke runs along the nib’s edge, thick across it.", "fina": "Thin horizontals and thick verticals with pointed ends (copperplate style).", "gota": "Ink pools at the end of each stroke and forms a drop.", "pincel_ancha": "Pointed ends and broad-nib contrast together."}
+ver_download: "Download…"
+ver_download_label: "Download version {name}"
+st_dl_version: "Version “{name}” downloaded as {file}"
+ed_show_changes: "Show changes"
+st_preview_orig: "Preview without your changes (original font)"

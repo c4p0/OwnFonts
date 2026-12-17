@@ -444,3 +444,8 @@ fx_pen_amount: "強さ"
 fx_pen_angle: "ペンの角度（度）"
 fx_pen_styles: {"pincel": "筆", "ancha": "平ペン", "fina": "丸ペン", "gota": "インクだまり", "pincel_ancha": "筆＋平ペン"}
 fx_pen_descs: {"pincel": "一画ごとに筆のように先が細くなります。", "ancha": "向きで太さが変わります：ペン先の刃に沿うと細く、直角だと太くなります。", "fina": "横線は細く縦線は太く、端はとがります（カッパープレート風）。", "gota": "線の終わりにインクがたまってしずくになります。", "pincel_ancha": "とがった端と平ペンの強弱を同時に付けます。"}
+ver_download: "ダウンロード…"
+ver_download_label: "バージョン {name} をダウンロード"
+st_dl_version: "バージョン「{name}」を {file} としてダウンロードしました"
+ed_show_changes: "変更を表示"
+st_preview_orig: "変更前のプレビュー（元のフォント）"

@@ -454,3 +454,8 @@ fx_pen_amount: "Intensidade"
 fx_pen_angle: "Ángulo da pluma (graos)"
 fx_pen_styles: {"pincel": "Pincel", "ancha": "Pluma de punta ancha", "fina": "Pluma de punta fina", "gota": "Pinga de tinta", "pincel_ancha": "Pincel + punta ancha"}
 fx_pen_descs: {"pincel": "Os extremos de cada trazo rematan en punta, coma unha pincelada.", "ancha": "O grosor cambia coa dirección: fino cando o trazo vai paralelo ao fío da pluma, groso en perpendicular.", "fina": "Horizontais finas e verticais grosas, cos extremos en punta (estilo caligrafía inglesa).", "gota": "A tinta acumúlase ao final de cada trazo e forma unha pinga.", "pincel_ancha": "Puntas afiadas e contraste de pluma ancha á vez."}
+ver_download: "Descargar…"
+ver_download_label: "Descargar a versión {name}"
+st_dl_version: "Versión «{name}» descargada como {file}"
+ed_show_changes: "Ver cambios"
+st_preview_orig: "Vista previa sen os teus cambios (fonte orixinal)"

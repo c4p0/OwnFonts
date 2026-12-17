@@ -454,3 +454,8 @@ fx_pen_amount: "강도"
 fx_pen_angle: "펜 각도(도)"
 fx_pen_styles: {"pincel": "붓", "ancha": "넓은 펜촉", "fina": "뾰족한 펜촉", "gota": "잉크 방울", "pincel_ancha": "붓 + 넓은 펜촉"}
 fx_pen_descs: {"pincel": "획마다 붓질처럼 끝이 뾰족해집니다.", "ancha": "방향에 따라 굵기가 바뀝니다: 펜촉 날과 나란하면 가늘고, 수직이면 굵습니다.", "fina": "가로는 가늘고 세로는 굵으며 끝이 뾰족합니다(카퍼플레이트 스타일).", "gota": "획 끝에 잉크가 모여 방울이 됩니다.", "pincel_ancha": "뾰족한 끝과 넓은 펜촉의 대비를 함께 줍니다."}
+ver_download: "다운로드…"
+ver_download_label: "{name} 버전 다운로드"
+st_dl_version: "「{name}」 버전을 {file}(으)로 다운로드했습니다"
+ed_show_changes: "변경 사항 보기"
+st_preview_orig: "변경 전 미리보기(원래 글꼴)"

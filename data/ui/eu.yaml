@@ -454,3 +454,8 @@ fx_pen_amount: "Indarra"
 fx_pen_angle: "Lumaren angelua (graduak)"
 fx_pen_styles: {"pincel": "Pintzela", "ancha": "Punta zabaleko luma", "fina": "Punta fineko luma", "gota": "Tinta-tanta", "pincel_ancha": "Pintzela + punta zabala"}
 fx_pen_descs: {"pincel": "Trazu bakoitza puntan amaitzen da, pintzelkada bat bezala.", "ancha": "Lodiera norabidearekin aldatzen da: mehe lumaren ertzarekiko paraleloan, lodi perpendikularrean.", "fina": "Horizontal meheak eta bertikal lodiak, muturrak puntan (kaligrafia ingelesa).", "gota": "Tinta trazu bakoitzaren amaieran pilatzen da eta tanta bat egiten du.", "pincel_ancha": "Punta zorrotzak eta punta zabaleko kontrastea batera."}
+ver_download: "Deskargatu…"
+ver_download_label: "Deskargatu {name} bertsioa"
+st_dl_version: "«{name}» bertsioa {file} gisa deskargatu da"
+ed_show_changes: "Ikusi aldaketak"
+st_preview_orig: "Aurrebista zure aldaketarik gabe (jatorrizko letra-tipoa)"

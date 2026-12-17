@@ -1387,3 +1387,24 @@ $fill-base: #e8731c;
   padding-top: 16px;
   border-top: 1px solid $border-color;
 }
+
+// Descargar una versión: selector compacto en su fila
+.editor-ver-dl {
+  width: auto;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 0.85rem;
+}
+
+// «Ver cambios» apagado: la vista previa muestra la original, con borde discontinuo
+.editor-showfx {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.editor-preview.is-original {
+  border-style: dashed;
+  border-color: $color-primary;
+  background: rgba($color-primary, 0.03);
+}

@@ -47,6 +47,10 @@
               <div class="editor-workspace editor-viewers" id="edWork">
                 <div class="editor-stage" id="edStage">
                   <div class="editor-text" id="edTextCol">
+                  <div class="form-check form-switch editor-showfx">
+                    <input class="form-check-input" type="checkbox" role="switch" id="edShowFx" checked>
+                    <label class="form-check-label" for="edShowFx">{{ $t.ed_show_changes }}</label>
+                  </div>
                   <textarea id="edPreview" class="form-control editor-preview mb-2" rows="4" aria-label="{{ $t.tester_text_label }}">{{ $t.ed_sample }}</textarea>
                   <div class="d-flex align-items-center gap-2">
                     <label for="edSize" class="form-text m-0">{{ $t.ed_size }}</label>
@@ -389,6 +393,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const RECENT_KEY = 'ownfonts-edit-docs';
+  let loadedVer = null;   // versión cargada: { name, snap } (ver download)
   {{- $ui := site.Data.ui }}
   {{- $lat := cond (in (slice "el" "ru" "ja" "ko" "zh") site.Language.Lang) $ui.en.ed_sample $t.ed_sample }}
   // Frase de muestra en la escritura de la fuente abierta (si no la has cambiado)
@@ -565,7 +570,7 @@
   // Con efectos, la vista previa solo los aplica a las letras escritas: al
   // cambiar el texto hay que pedirla de nuevo
   const fxActive = () => Object.values(FX).some(key => ranges[key].input.value !== ranges[key].input.dataset.default);
-  $('edPreview').addEventListener('input', () => { if (fxActive()) schedule(); });
+  $('edPreview').addEventListener('input', () => { if (fxActive() && showFx) schedule(true); });
   $('edFxReset').addEventListener('click', () => {
     for (const key of Object.values(FX)) setRange(key, ranges[key].input.dataset.default);
     setPenStyle();
@@ -599,11 +604,37 @@
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: body, ...extra })
   });
 
-  function schedule() {
+  // keep: no volver a «Ver cambios» (p. ej. solo cambió el texto de prueba)
+  function schedule(keep) {
     if (!doc) return;
+    if (!keep && !showFx) return setShowFx(true);
     clearTimeout(timer);
     timer = setTimeout(preview, 450);
   }
+
+  // ---------- ver u ocultar los cambios en la vista previa ----------
+  // Sin cambios = la fuente sin ajustes ni efectos. Se guarda la última de cada
+  // modo para alternar al momento si nada cambió.
+  let showFx = true;
+  const faces = { fx: null, orig: null };
+  const previewKey = () => JSON.stringify([doc?.id, showFx ? collect() : {}, [...new Set($('edPreview').value)].slice(0, 300)]);
+  const useFace = family => {
+    $('edPreview').style.fontFamily = window.ownfontsStack?.(`'${family}'`, $('edPreview').value) || `'${family}', sans-serif`;
+  };
+  function setShowFx(on) {
+    showFx = on;
+    $('edShowFx').checked = on;
+    $('edPreview').classList.toggle('is-original', !on);
+    const face = faces[on ? 'fx' : 'orig'];
+    if (face && face.key === previewKey()) {
+      useFace(face.family);
+      status(on ? tf('st_preview_ok') : tf('st_preview_orig'));
+    } else {
+      clearTimeout(timer);
+      preview();
+    }
+  }
+  $('edShowFx').addEventListener('change', () => setShowFx($('edShowFx').checked));
 
   // Una vista previa a la vez: los cambios que llegan mientras tanto se juntan
   // en una sola petición al terminar (antes se acumulaban en el servidor y el
@@ -621,13 +652,14 @@
 
   async function runPreview() {
     const mine = ++seq;
+    const mode = showFx ? 'fx' : 'orig', key = previewKey();
     status(tf('st_updating'));
     const ctrl = new AbortController();
     const limitTimer = setTimeout(() => ctrl.abort(), 90000);
     try {
       const r = await call(`/${doc.id}/preview`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-        body: JSON.stringify({ settings: collect(), previewChars: [...new Set($('edPreview').value)].slice(0, 300) })
+        body: JSON.stringify({ settings: showFx ? collect() : {}, previewChars: [...new Set($('edPreview').value)].slice(0, 300) })
       });
       const data = await r.json().catch(() => ({}));
       if (mine !== seq) return;
@@ -637,9 +669,11 @@
       const face = await new FontFace(family, bytes.buffer).load();
       if (mine !== seq) return;
       document.fonts.add(face);
+      faces[mode] = { key, family };
+      if (mode !== (showFx ? 'fx' : 'orig')) return;   // se cambió de modo mientras tanto
       // Con el respaldo manuscrito por escritura (definido en la portada) para lo que falte
-      $('edPreview').style.fontFamily = window.ownfontsStack?.(`'${family}'`, $('edPreview').value) || `'${family}', sans-serif`;
-      status(tf('st_preview_ok'));
+      useFace(family);
+      status(mode === 'fx' ? tf('st_preview_ok') : tf('st_preview_orig'));
     } catch (err) {
       console.error('OwnFonts: vista previa', err);
       if (mine === seq) status(tf('st_preview_fail'), true);
@@ -671,6 +705,7 @@
 
   async function open(id, token, fontName) {
     doc = { id, token };
+    loadedVer = null;
     $('edBase').hidden = true;
     status(tf('st_loading'));
     const r = await call(`/${id}`, { cache: 'no-store' });
@@ -823,23 +858,30 @@
     window.loadCommunityFonts?.();
   });
 
-  document.querySelectorAll('#editor [data-format]').forEach(btn => btn.addEventListener('click', async () => {
+  // Descarga con unos ajustes; name: versión con nombre (da nombre al archivo)
+  async function download(format, settings, name) {
     if (!doc) return;
-    const format = btn.dataset.format;
     status(tf('st_preparing', { format: format.toUpperCase() }));
-    const r = await jsonCall(`/${doc.id}/export/${format}`, collect());
+    const r = await jsonCall(`/${doc.id}/export/${format}`, settings, name ? { name } : {});
     if (!r.ok) {
       const data = await r.json().catch(() => ({}));
       return status(data.error || tf('st_dl_fail'), true);
     }
+    // El nombre del archivo lo decide el servidor (Content-Disposition)
+    const cd = r.headers.get('Content-Disposition') || '';
+    const star = cd.match(/filename\*=UTF-8''([^;]+)/i), plain = cd.match(/filename="([^"]+)"/i);
+    const file = star ? decodeURIComponent(star[1]) : plain ? plain[1] : `${name || doc.fontName}.${format}`;
     const url = URL.createObjectURL(await r.blob());
-    const a = Object.assign(document.createElement('a'), { href: url, download: `${doc.fontName}.${format}` });
+    const a = Object.assign(document.createElement('a'), { href: url, download: file });
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-    status(tf('st_dl_ready'));
-  }));
+    status(name ? tf('st_dl_version', { name, file }) : tf('st_dl_ready'));
+  }
+  // Versión cargada y sin tocar: la descarga lleva su nombre (loadedVer, arriba)
+  const currentVersion = () => (loadedVer && JSON.stringify(collect()) === loadedVer.snap ? loadedVer.name : null);
+  document.querySelectorAll('#editor [data-format]').forEach(btn => btn.addEventListener('click', () => download(btn.dataset.format, collect(), currentVersion())));
 
   // ---------- versiones con nombre ----------
   const verStatus = (m, error) => { $('edVerStatus').textContent = m; $('edVerStatus').classList.toggle('editor-error', !!error); };
@@ -854,7 +896,25 @@
       when.className = 'form-text m-0';
       when.textContent = new Date(v.created).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
       const load = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-sm btn-link p-0', textContent: tf('ver_load') });
-      load.addEventListener('click', () => { apply(v.settings); schedule(); verStatus(tf('ver_loaded', { name: v.name })); });
+      load.addEventListener('click', () => {
+        apply(v.settings);
+        loadedVer = { name: v.name, snap: JSON.stringify(collect()) };
+        schedule();
+        verStatus(tf('ver_loaded', { name: v.name }));
+      });
+      // Descargar esta versión sin cargarla (formato a elegir)
+      const dl = document.createElement('select');
+      dl.className = 'form-select form-select-sm editor-ver-dl';
+      dl.setAttribute('aria-label', tf('ver_download_label', { name: v.name }));
+      dl.append(new Option(tf('ver_download'), ''), ...['ttf', 'otf', 'woff2', 'pdf'].map(f => new Option(f.toUpperCase(), f)));
+      dl.addEventListener('change', async () => {
+        const format = dl.value;
+        if (!format) return;
+        dl.disabled = true;
+        await download(format, v.settings, v.name);
+        dl.disabled = false;
+        dl.value = '';
+      });
       const del = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-sm btn-link text-danger p-0', textContent: tf('ver_delete') });
       del.addEventListener('click', async () => {
         const r = await call(`/${doc.id}/versions/${encodeURIComponent(v.name)}`, { method: 'DELETE' }).catch(() => null);
@@ -862,7 +922,7 @@
         if (!r || !r.ok || !data.success) return verStatus(tf('st_remove_fail'), true);
         renderVersions(data.versions);
       });
-      li.append(name, when, load, del);
+      li.append(name, when, load, dl, del);
       return li;
     });
     $('edVerList').replaceChildren(...items);

@@ -454,3 +454,8 @@ fx_pen_amount: "强度"
 fx_pen_angle: "笔尖角度（度）"
 fx_pen_styles: {"pincel": "毛笔", "ancha": "宽头笔", "fina": "尖头笔", "gota": "墨滴", "pincel_ancha": "毛笔 + 宽头"}
 fx_pen_descs: {"pincel": "每一笔都以笔尖收尾，像毛笔的一划。", "ancha": "粗细随方向变化：顺着笔尖边缘时细，垂直时粗。", "fina": "横细竖粗，末端尖细（英文铜版体风格）。", "gota": "墨水在笔画末端积聚成一滴。", "pincel_ancha": "同时有尖细的收笔和宽头笔的粗细对比。"}
+ver_download: "下载…"
+ver_download_label: "下载版本 {name}"
+st_dl_version: "版本「{name}」已下载为 {file}"
+ed_show_changes: "显示更改"
+st_preview_orig: "预览未含你的更改（原始字体）"

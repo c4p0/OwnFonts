@@ -856,10 +856,17 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     const format = req.params.format;
     if (!EXPORTS.includes(format)) return res.status(400).json({ success: false, error: msg('format_invalid') });
     try {
-      const settings = req.body?.settings ? pickSettings(req.body) : (req.doc.meta.settings || {});
-      const files = await runEdit(req.doc.id, settings, [format]);
+      const { meta } = req.doc;
+      const settings = req.body?.settings ? pickSettings(req.body) : (meta.settings || {});
+      // Una versión con nombre se descarga con ese nombre (archivo y, si se puede,
+      // familia: así se instala junto a la original). Con una fuente libre OFL, la
+      // familia no puede contener el nombre original (ver save-as)
+      const name = slug(versionName(req.body?.name));
+      const squash = v => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const rename = name && !(meta.base?.license === 'ofl' && squash(name).includes(squash(meta.base.name)));
+      const files = await runEdit(req.doc.id, settings, [format], rename ? [`family=${name}`] : []);
       res.set('Content-Type', MIME[format]);
-      res.download(files[format], `${req.doc.meta.fontName}.${format}`, () => cleanup(files));
+      res.download(files[format], `${name || meta.fontName}.${format}`, () => cleanup(files));
     } catch (err) {
       res.status(422).json({ success: false, error: err.msg || err.message });
     }

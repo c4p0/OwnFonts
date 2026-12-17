@@ -454,3 +454,8 @@ fx_pen_amount: "Intensité"
 fx_pen_angle: "Angle de la plume (degrés)"
 fx_pen_styles: {"pincel": "Pinceau", "ancha": "Plume à bec large", "fina": "Plume pointue", "gota": "Goutte d’encre", "pincel_ancha": "Pinceau + bec large"}
 fx_pen_descs: {"pincel": "Chaque trait se termine en pointe, comme un coup de pinceau.", "ancha": "L’épaisseur suit la direction : fine le long du bec de la plume, épaisse en travers.", "fina": "Horizontales fines et verticales épaisses, extrémités en pointe (style anglaise).", "gota": "L’encre s’accumule au bout de chaque trait et forme une goutte.", "pincel_ancha": "Pointes effilées et contraste de bec large à la fois."}
+ver_download: "Télécharger…"
+ver_download_label: "Télécharger la version {name}"
+st_dl_version: "Version « {name} » téléchargée sous {file}"
+ed_show_changes: "Voir les modifications"
+st_preview_orig: "Aperçu sans vos modifications (police d’origine)"
