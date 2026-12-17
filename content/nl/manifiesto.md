@@ -4,10 +4,10 @@ description: "Waarom OwnFonts vrije software is: vrijheid, digitale soevereinite
 layout: "manifiesto"
 translation_note: false
 closing: "Jouw handschrift, jouw vrijheid."
-video: "/video/manifiesto-en.mp4"
-poster: "/video/manifiesto-en.jpg"
-video_h: "/video/manifiesto-en-h.mp4"
-poster_h: "/video/manifiesto-en-h.jpg"
+video: "/video/manifiesto-nl.mp4"
+poster: "/video/manifiesto-nl.jpg"
+video_h: "/video/manifiesto-nl-h.mp4"
+poster_h: "/video/manifiesto-nl-h.jpg"
 ---
 
 **Je handschrift is van jou.** Jij bepaalt waar het staat en met wie je het deelt. Daarom is OwnFonts vrije software: een gedeeld gereedschap dat iedereen kan gebruiken, bestuderen, verbeteren, delen en op een eigen server draaien.

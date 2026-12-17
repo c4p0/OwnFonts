@@ -4,10 +4,10 @@ description: "Çima OwnFonts nermalava azad e: azadî, serweriya dîjîtal, nih�
 layout: "manifiesto"
 translation_note: false
 closing: "Destxeta te, azadiya te."
-video: "/video/manifiesto-en.mp4"
-poster: "/video/manifiesto-en.jpg"
-video_h: "/video/manifiesto-en-h.mp4"
-poster_h: "/video/manifiesto-en-h.jpg"
+video: "/video/manifiesto-ku.mp4"
+poster: "/video/manifiesto-ku.jpg"
+video_h: "/video/manifiesto-ku-h.mp4"
+poster_h: "/video/manifiesto-ku-h.jpg"
 ---
 
 **Destxeta te ya te ye.** Tu biryar didî ka ew li ku dimîne û tu bi kê re parve dikî. Ji ber vê yekê OwnFonts nermalava azad e: amûreke hevpar ku her kes dikare bi kar bîne, lê bikole, baştir bike, parve bike û li ser servera xwe bixebitîne.

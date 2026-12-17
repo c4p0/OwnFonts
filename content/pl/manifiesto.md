@@ -4,10 +4,10 @@ description: "Dlaczego OwnFonts to wolne oprogramowanie: wolność, suwerennoś�
 layout: "manifiesto"
 translation_note: false
 closing: "Twoje pismo, twoja wolność."
-video: "/video/manifiesto-en.mp4"
-poster: "/video/manifiesto-en.jpg"
-video_h: "/video/manifiesto-en-h.mp4"
-poster_h: "/video/manifiesto-en-h.jpg"
+video: "/video/manifiesto-pl.mp4"
+poster: "/video/manifiesto-pl.jpg"
+video_h: "/video/manifiesto-pl-h.mp4"
+poster_h: "/video/manifiesto-pl-h.jpg"
 ---
 
 **Twoje pismo należy do ciebie.** To ty decydujesz, gdzie się znajduje i z kim się nim dzielisz. Dlatego OwnFonts jest wolnym oprogramowaniem: wspólnym narzędziem, którego każdy może używać, badać je, ulepszać, udostępniać i uruchamiać na własnym serwerze.
