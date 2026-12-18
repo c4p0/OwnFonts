@@ -393,6 +393,13 @@
                   </div>
                   <p class="form-text mb-0" id="edVarList"></p>
                 </div>
+                <hr class="my-3">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="edAutoVar">
+                  <label class="form-check-label" for="edAutoVar">{{ $t.var_auto }}</label>
+                </div>
+                <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
+                <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
                   </div>
                 </details>
                 </div>
@@ -408,6 +415,7 @@
 </section>
 
 <script>{{ (resources.Get "js/editor-nodes.js" | minify).Content | safeJS }}</script>
+<script>{{ (resources.Get "js/vendor/perfect-freehand-1.2.3.js").Content | safeJS }}</script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -550,6 +558,7 @@
     },
     cursive: { enabled: $('edCurOn').checked, overlap: +ranges.overlap.input.value },
     variants: { enabled: $('edVarOn').checked },
+    autoVariants: { enabled: $('edAutoVar').checked, amount: +ranges.autoVar.input.value },
     glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.scale !== 100)),
     effects: { ...Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value])), penStyle: $('edPenStyle').value }
   });
@@ -577,6 +586,8 @@
     $('edCurOn').checked = s.cursive?.enabled !== false;
     setRange('overlap', s.cursive?.overlap);
     $('edVarOn').checked = s.variants?.enabled !== false;
+    $('edAutoVar').checked = !!s.autoVariants?.enabled;
+    setRange('autoVar', s.autoVariants?.amount);
     for (const [k, key] of Object.entries(FX)) setRange(key, s.effects?.[k]);
     setPenStyle(s.effects?.penStyle);
     glyphAdj = {};
@@ -585,6 +596,7 @@
   };
   $('edAuto').addEventListener('change', schedule);
   $('edAutoKern').addEventListener('change', schedule);
+  $('edAutoVar').addEventListener('change', schedule);
   $('edReset').addEventListener('click', () => { apply(null); schedule(); });
   // Con efectos, la vista previa solo los aplica a las letras escritas: al
   // cambiar el texto hay que pedirla de nuevo
@@ -1378,23 +1390,64 @@
   ranges.gBrush.input.addEventListener('input', () => showBrush([300, 300]));
   ranges.gBrush.input.addEventListener('change', () => setTimeout(drawGuides, 800));
   wrap.addEventListener('pointerleave', () => { if (!drawing) drawGuides(); });
+  // Borrador: segmentos de grosor fijo
   const stroke = (a, b) => {
-    ctx.strokeStyle = ctx.fillStyle = tool() === 'erase' ? '#fff' : '#000';
+    ctx.strokeStyle = '#fff';
     ctx.lineWidth = +ranges.gBrush.input.value;
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
     penDirty = true;
   };
+  // Lápiz: el trazo entero se rehace en cada movimiento con perfect-freehand
+  // (lo que usa Saber), sobre una copia del lienzo de antes del trazo. Con un
+  // lápiz óptico el grosor sigue la presión (al levantarlo la presión baja y la
+  // punta se afina sola); con ratón o dedo el grosor es fijo, como antes, pero
+  // el trazo sale suavizado. Sin "taper": con los puntos espaciados de un trazo
+  // rápido deja las puntas cortadas en bisel.
+  let penPoints = null, penBefore = null, penStylus = false;
+  const penOptions = last => {
+    const size = +ranges.gBrush.input.value;
+    return penStylus
+      ? { size, thinning: 0.6, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last }
+      : { size, thinning: 0, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last };
+  };
+  const drawPen = last => {
+    const outline = window.PerfectFreehand.getStroke(penPoints, penOptions(last));
+    ctx.putImageData(penBefore, 0, 0);
+    if (!outline.length) return;
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.moveTo(...outline[0]);
+    for (const p of outline.slice(1)) ctx.lineTo(...p);
+    ctx.closePath(); ctx.fill();
+    penDirty = true;
+  };
+  const penPoint = e => [...pos(e), penStylus && e.pressure > 0 ? e.pressure : 0.5];
+  const endStroke = () => {
+    if (drawing && penPoints) drawPen(true);
+    drawing = false; penPoints = penBefore = null;
+  };
   wrap.addEventListener('pointerdown', e => {
     if (!glyphName || tool() === 'nodes') return;
-    drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId); stroke(last, last);
+    drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId);
+    if (tool() === 'erase') return stroke(last, last);
+    penStylus = e.pointerType === 'pen';
+    penBefore = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    penPoints = [penPoint(e)];
+    drawPen(false);
   });
   wrap.addEventListener('pointermove', e => {
     if (tool() === 'nodes') return;
     if (e.pointerType === 'mouse') showBrush(pos(e, guides));
-    if (drawing) { const p = pos(e); stroke(last, p); last = p; }
+    if (!drawing) return;
+    if (penPoints) {
+      // Los eventos agrupados por el navegador entre dos pointermove: sin ellos
+      // un trazo rápido sale a tramos rectos
+      const evs = e.getCoalescedEvents?.() || [];
+      for (const ev of evs.length ? evs : [e]) penPoints.push(penPoint(ev));
+      drawPen(false);
+    } else { const p = pos(e); stroke(last, p); last = p; }
   });
-  for (const ev of ['pointerup', 'pointercancel']) wrap.addEventListener(ev, () => { drawing = false; });
+  for (const ev of ['pointerup', 'pointercancel']) wrap.addEventListener(ev, endStroke);
   $('edGlyphClear').addEventListener('click', () => {
     if (tool() === 'nodes') return nodes.clear();
     blank();

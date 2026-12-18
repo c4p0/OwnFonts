@@ -172,6 +172,31 @@ h1, h2, h3, h4, h5, h6,
   min-height: 140px;
 }
 
+// «Escribe una página con tu letra» (layouts/partials/page-writer.html)
+.page-writer {
+  .page-writer-summary {
+    padding: 18px 24px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .page-writer-out {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .page-writer-page {
+    margin: 0;
+    text-align: center;
+    img {
+      width: 100%;
+      height: auto;
+      border: 1px solid $border-color;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+      margin-bottom: 8px;
+    }
+  }
+}
+
 // ---------- Logos y pie ----------
 .section.pb-0 {
   padding-bottom: 60px !important;

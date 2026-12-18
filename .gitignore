@@ -9,8 +9,6 @@ public/fonts/
 
 # Hugo
 .hugo_build.lock
-# Lo genera cada compilación (writeStats en config/_default/hugo.toml) y lo lee PurgeCSS
-hugo_stats.json
 
 # Editor / sistema
 .history/
