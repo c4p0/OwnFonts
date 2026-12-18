@@ -214,6 +214,12 @@
                     </div>
                   </div>
                   <div id="edGlyphBox2" class="editor-glyph-panel editor-glyph-tools mt-2" style="display:none">
+                    <div class="btn-group btn-group-sm editor-tips mb-2" role="group" id="edTipBox" aria-label="{{ $t.gl_tip }}">
+{{- range $i, $k := slice "brush" "nib" "pencil" "marker" }}
+                      <input type="radio" class="btn-check" name="edTip" id="edTip{{ $k }}" value="{{ $k }}"{{ if eq $i 0 }} checked{{ end }}>
+                      <label class="btn btn-outline-primary" for="edTip{{ $k }}">{{ index $t (printf "gl_tip_%s" $k) }}</label>
+{{- end }}
+                    </div>
                     <div class="editor-range editor-glyph-range" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
                     <div id="edNodesBox" style="display:none">
                       <div class="editor-btn-row">
@@ -445,7 +451,7 @@
 </section>
 
 <script>{{ (resources.Get "js/editor-nodes.js" | minify).Content | safeJS }}</script>
-<script>{{ (resources.Get "js/vendor/perfect-freehand-1.2.3.js").Content | safeJS }}</script>
+<script>{{ (resources.Get "js/editor-brush.js" | minify).Content | safeJS }}</script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -1308,6 +1314,7 @@
     nodesSvg.style.display = on ? '' : 'none';
     canvas.style.visibility = on ? 'hidden' : '';
     $('edBrushBox').style.display = on ? 'none' : '';
+    $('edTipBox').style.display = tool() === 'pen' ? '' : 'none';
     $('edNodesBox').style.display = $('edNodesHelp').style.display = $('edNodesTip').style.display = on ? '' : 'none';
     $('edCanvasWrap').classList.toggle('is-nodes', on);
     $('edGlyphView').classList.toggle('is-nodes', on);
@@ -1508,29 +1515,21 @@
     ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
     penDirty = true;
   };
-  // Lápiz: el trazo entero se rehace en cada movimiento con perfect-freehand
-  // (lo que usa Saber), sobre una copia del lienzo de antes del trazo. Con un
-  // lápiz óptico el grosor sigue la presión (al levantarlo la presión baja y la
-  // punta se afina sola); con ratón o dedo el grosor es fijo, como antes, pero
-  // el trazo sale suavizado. Sin "taper": con los puntos espaciados de un trazo
-  // rápido deja las puntas cortadas en bisel.
-  let penPoints = null, penBefore = null, penStylus = false;
-  const penOptions = last => {
-    const size = +ranges.gBrush.input.value;
-    return penStylus
-      ? { size, thinning: 0.55, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last }
-      : { size, thinning: 0, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last };
-  };
-  const drawPen = last => {
-    const outline = window.PerfectFreehand.getStroke(penPoints, penOptions(last));
-    ctx.putImageData(penBefore, 0, 0);
-    if (!outline.length) return;
-    ctx.fillStyle = '#000';
-    ctx.beginPath(); ctx.moveTo(...outline[0]);
-    for (const p of outline.slice(1)) ctx.lineTo(...p);
-    ctx.closePath(); ctx.fill();
-    penDirty = true;
-  };
+  // Lápiz: motor de toques al estilo MyPaint (editor-brush.js) con varias puntas.
+  // Con un lápiz óptico el grosor sigue la presión; con ratón o dedo, la
+  // velocidad. Al soltar se repinta el trazo con el final afinado sobre una copia
+  // del lienzo de antes del trazo.
+  let penStroke = null, penBefore = null, penStylus = false;
+  const TIP_KEY = 'ownfonts-editor-tip';
+  const tipName = () => document.querySelector('input[name="edTip"]:checked')?.value || 'brush';
+  try {
+    const saved = localStorage.getItem(TIP_KEY);
+    const r = saved && document.querySelector(`input[name="edTip"][value="${saved}"]`);
+    if (r) r.checked = true;
+  } catch (e) { /* sin localStorage */ }
+  document.querySelectorAll('input[name="edTip"]').forEach(r => r.addEventListener('change', () => {
+    try { localStorage.setItem(TIP_KEY, tipName()); } catch (e) { /* sin localStorage */ }
+  }));
   // Presión real: algunos navegadores (Chrome en Linux/X11) informan la tableta como «mouse»;
   // un ratón siempre da 0,5 con el botón pulsado, así que otro valor delata un lápiz
   const hasPressure = e => e.pointerType === 'pen' || (e.pressure > 0 && e.pressure !== 0.5);
@@ -1547,17 +1546,22 @@
     const dist = Math.hypot(xy[0] - penXY[0], xy[1] - penXY[1]);
     penXY = xy;
     const rate = Math.min(1, PEN_RATE * (0.5 + dist / Math.max(4, +ranges.gBrush.input.value / 2)));
-    penP += (p - penP) * rate;
+    penP += (p - penP) * Math.min(1, p < penP ? rate * 2.5 : rate);
     return penP ** PEN_GAMMA;
   };
-  const penPoint = e => {
+  const penAdd = e => {
     if (hasPressure(e)) penStylus = true;
     const xy = pos(e);
-    return [...xy, penPressure(e, xy)];
+    penStroke.add(xy[0], xy[1], penPressure(e, xy), e.timeStamp, penStylus);
+    penDirty = true;
   };
   const endStroke = () => {
-    if (drawing && penPoints) drawPen(true);
-    drawing = false; penPoints = penBefore = null;
+    if (drawing && penStroke) {
+      const dabs = penStroke.finish();
+      ctx.putImageData(penBefore, 0, 0);
+      window.OwnFontsBrush.paint(ctx, penStroke.tip, dabs);
+    }
+    drawing = false; penStroke = penBefore = null;
   };
   // Los botones encima del lienzo (pantalla completa) no dibujan ni capturan el puntero:
   // con setPointerCapture el clic iba al lienzo y el botón no respondía con ratón
@@ -1568,20 +1572,19 @@
     if (tool() === 'erase') return stroke(last, last);
     penStylus = false; penP = penXY = null;
     penBefore = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    penPoints = [penPoint(e)];
-    drawPen(false);
+    penStroke = window.OwnFontsBrush.create(ctx, tipName(), +ranges.gBrush.input.value);
+    penAdd(e);
   });
   wrap.addEventListener('pointermove', e => {
     if (tool() === 'nodes') return;
     if (e.pointerType === 'mouse' && !drawing && onButton(e)) return;
     if (e.pointerType === 'mouse') showBrush(pos(e, guides));
     if (!drawing) return;
-    if (penPoints) {
+    if (penStroke) {
       // Los eventos agrupados por el navegador entre dos pointermove: sin ellos
       // un trazo rápido sale a tramos rectos
       const evs = e.getCoalescedEvents?.() || [];
-      for (const ev of evs.length ? evs : [e]) penPoints.push(penPoint(ev));
-      drawPen(false);
+      for (const ev of evs.length ? evs : [e]) penAdd(ev);
     } else { const p = pos(e); stroke(last, p); last = p; }
   });
   for (const ev of ['pointerup', 'pointercancel']) wrap.addEventListener(ev, endStroke);

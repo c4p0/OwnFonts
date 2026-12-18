@@ -1084,9 +1084,10 @@ html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
   }
 }
 
-// Variantes: Automáticas | Con plantilla | Dibujar, repartidas en el ancho (en
-// móvil el texto puede partirse en dos líneas en vez de salirse del panel)
-.editor-var-modes {
+// Variantes: Automáticas | Con plantilla | Dibujar, y puntas del lápiz
+// (Pincel | Pluma | Lápiz | Marcador), repartidas en el ancho (en móvil el
+// texto puede partirse en dos líneas en vez de salirse del panel)
+.editor-var-modes, .editor-tips {
   display: flex;
   width: 100%;
   max-width: 420px;
