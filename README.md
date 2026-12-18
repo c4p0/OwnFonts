@@ -1,54 +1,99 @@
 # OwnFonts
 
-Crea tu propia fuente tipográfica a partir de tu letra: descarga una plantilla, dibuja
-los caracteres, súbela y obtén tu fuente en TTF, OTF y WOFF2. Incluye un editor
-experimental de espaciado, kerning, ligaduras y cursiva enlazada.
+**English** · [Español](README.es.md)
 
-Sitio: https://ownfonts.org · Código: https://github.com/c4p0/OwnFonts
+**Turn your handwriting into a real font.** Print a template, fill it in with a
+pen, scan or photograph it, and download your font as TTF, OTF and WOFF2. Then
+fine-tune spacing, kerning, ligatures and individual letters in the browser.
 
-## Estructura
+Free software (AGPL-3.0), free to use with no limits, and self-hostable: your
+handwriting stays yours.
 
-- `server.js`, `auth.js`, `editor.js`: servidor (Node.js + Express).
-- `ownfonts/`: generación de fuentes (alineación, vectorización con potrace, FontForge) y plantillas.
-- `layouts/`, `assets/`, `content/`, `data/`: sitio estático (Hugo, tema Kross).
-- `scripts/`: compilación del sitio, base GeoIP y gestión de cuentas.
+**Try it:** https://ownfonts.org
 
-## Instalación
+![OwnFonts home page](docs/images/home.png)
 
-Requisitos: Node.js 20+, Hugo extended 0.145+ (con Go y PostCSS para compilar el sitio),
-Python 3 con OpenCV, NumPy y fontTools, FontForge (con su módulo de Python), potrace,
-ImageMagick y poppler-utils (`pdftoppm`).
+## Features
+
+- **Six scripts:** Latin, Greek, Cyrillic, Japanese (kana and kanji), Chinese
+  (simplified and traditional) and Korean (jamo and syllables), with printable
+  templates from capitals only up to full coverage.
+- **Accents for free:** accented letters are composed from the base letter and
+  the accent you draw.
+- **TTF, OTF and WOFF2**, plus a PDF specimen of your font.
+- **Editor** (experimental): spacing, automatic and manual kerning, weight,
+  width, slant and other style effects, fixing a single letter by hand,
+  ligatures, joined script and letter variants that alternate as you type.
+- **Interface in 18 languages.**
+- **Command-line version** (beta, Linux): the same engine without a server or
+  browser, see [ownfonts/README-CLI.md](ownfonts/README-CLI.md) (in Spanish).
+
+## Use it from Claude Code
+
+The repository includes a [Claude Code](https://claude.com/claude-code) skill
+that drives the command-line version: it picks a template, copies the printable
+PDF and builds the font from your scans. Install it once:
+
+```bash
+git clone https://github.com/c4p0/OwnFonts.git
+mkdir -p ~/.claude/skills && cp -r OwnFonts/skills/ownfonts ~/.claude/skills/
+```
+
+Then ask Claude Code to "make a font from my handwriting". It runs locally and
+needs the same Linux dependencies as the command-line version.
+
+
+## How it works
+
+1. Choose a template and print it at 100 %.
+2. Draw one character per cell with a black pen, sitting on the baseline.
+3. Scan each page, or photograph it from above without shadows.
+4. Upload the pages: OwnFonts aligns them with the template, vectorizes each
+   cell with potrace and builds the font with FontForge.
+
+The [user guide](https://ownfonts.org/en/manual/) covers each step.
+
+## Self-hosting
+
+Requirements: Node.js 20+, Hugo extended 0.145+ (with Go and PostCSS to build the
+site), Python 3 with OpenCV, NumPy and fontTools, FontForge (with its Python
+module), potrace, ImageMagick and poppler-utils (`pdftoppm`).
 
 ```bash
 git clone --recurse-submodules https://github.com/c4p0/OwnFonts.git
 cd OwnFonts
 npm ci
-CACHE_DIR=$PWD/.cache scripts/build-site.sh   # compila el sitio en public/
+CACHE_DIR=$PWD/.cache scripts/build-site.sh   # builds the site into public/
 PORT=3000 DATA_DIR=./storage node server.js
 ```
 
-Variables de entorno principales (ver el comienzo de `server.js` y `auth.js`):
+Main environment variables (see the top of `server.js` and `auth.js`):
 
-| Variable | Uso |
+| Variable | Purpose |
 |---|---|
-| `PORT`, `HOST` | dirección de escucha (por defecto 3000) |
-| `DATA_DIR` | datos de cuentas, fuentes privadas y editor |
-| `ALTCHA_HMAC_SECRET` | opcional: secreto HMAC de ALTCHA (anti-bots del formulario); si falta se crea `DATA_DIR/altcha-secret` |
-| `SESSION_SECRET` | firma de las cookies de sesión |
-| `ADMIN_EMAILS` | cuentas con acceso a las estadísticas |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PUBLIC_URL` | inicio de sesión con Google (opcional) |
-| `TRUST_PROXY` | proxies de confianza, separados por comas (por defecto `loopback`) |
+| `PORT`, `HOST` | listen address (default 3000) |
+| `DATA_DIR` | accounts, private fonts and editor data |
+| `ALTCHA_HMAC_SECRET` | optional: HMAC secret for ALTCHA (form anti-bot); if missing, `DATA_DIR/altcha-secret` is created |
+| `SESSION_SECRET` | signs the session cookies |
+| `ADMIN_EMAILS` | accounts allowed to see the statistics |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PUBLIC_URL` | Google sign-in (optional) |
+| `TRUST_PROXY` | trusted proxies, comma-separated (default `loopback`) |
 
-## Versión para terminal
+## Project layout
 
-`ownfonts/ownfonts-cli` genera fuentes sin servidor ni navegador con el mismo
-motor (ver [ownfonts/README-CLI.md](ownfonts/README-CLI.md)). Las versiones
-empaquetadas (beta) están en las *releases* del repositorio, generadas con
-`scripts/make-release.sh`.
+- `server.js`, `auth.js`, `editor.js`: server (Node.js + Express).
+- `ownfonts/`: font generation (alignment, vectorization with potrace,
+  FontForge) and templates.
+- `layouts/`, `assets/`, `content/`, `data/`: static site (Hugo, Kross theme).
+- `scripts/`: site build, GeoIP database and account management.
 
-## Licencia
+## License
 
-[AGPL-3.0-only](LICENSE), sin licencia comercial ni privativa. Hay que
-conservar los avisos de autoría (pie «Hecho con OwnFonts», marca de las fuentes
-generadas y huella de la obra): ver «Términos adicionales» en LICENSING.md. Detalles y
-componentes de terceros en [LICENSING.md](LICENSING.md).
+[AGPL-3.0-only](LICENSE), with no commercial or proprietary license. The
+authorship notices must be kept (the "Made with OwnFonts" footer, the mark in
+generated fonts and the work's fingerprint): see the "Términos adicionales"
+section (additional terms under AGPL-3.0 section 7) in
+[LICENSING.md](LICENSING.md), in Spanish, which also lists the third-party
+components.
+
+If OwnFonts is useful to you, a ⭐ on GitHub helps other people find it.
