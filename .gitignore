@@ -9,6 +9,8 @@ public/fonts/
 
 # Hugo
 .hugo_build.lock
+# Lo genera cada compilación (build.buildStats) y lo lee PurgeCSS
+hugo_stats.json
 
 # Editor / sistema
 .history/
