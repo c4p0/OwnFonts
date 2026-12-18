@@ -331,6 +331,36 @@ def auto_variants(font, cfg, joined, existing):
     return alts
 
 
+def copy_auto_kerning(font, names, alts, auto_names):
+    """Copia los pares del kerning automático a las variantes automáticas, solo
+    en las combinaciones que calt puede juntar: tras una letra va la versión 1,
+    tras la 1 la 2 y tras la 2 la normal, y solo los de 40 unidades o más
+    (copiarlos todos multiplicaba por 6 el tamaño de la fuente)."""
+    has = lambda g, k: next((a for a in alts.get(g, []) if a.endswith(f'.alt{k}')), None)
+    letters = {n for n in names if '.alt' not in n and group_of(font[n]) in ('upper', 'lower')}
+    pairs = []
+    for name in names:
+        for t in font[name].getPosSub('ownfonts-auto'):
+            if t[1] == 'Pair' and t[5]:
+                pairs.append((name, t[2], t[5]))
+    done = {(l, r) for l, r, _ in pairs}
+    # Los pares pequeños no se notan al lado de las diferencias de las variantes
+    pairs = [p for p in pairs if abs(p[2]) >= 40]
+    def add(l, r, value):
+        if r and (l, r) not in done and (l in auto_names or r in auto_names):
+            font[l].addPosSub('ownfonts-auto', r, value)
+            done.add((l, r))
+    for l, r, v in pairs:
+        if l in letters and has(r, 1):
+            add(l, has(r, 1), v)                     # letra → versión 1
+        if has(l, 1):
+            add(has(l, 1), has(r, 2) or r, v)        # versión 1 → versión 2 (o la normal)
+        if l.endswith('.alt1') and has(r, 2):
+            add(l, has(r, 2), v)                     # versión 1 dibujada → versión 2 automática
+        if has(l, 2):
+            add(has(l, 2), r, v)                     # versión 2 → normal
+
+
 def variants_feature(font, alts):
     """calt: normal → .alt1 → .alt2 → normal, según la letra anterior."""
     alt = lambda base, k: next((a for a in alts[base] if a.endswith(f'.alt{k}')), None)
@@ -1018,7 +1048,8 @@ def main():
                           'contours': glyph_contours(g)}))
         return
     apply_glyph_adjust(font, as_dict(s.get('glyphs')))
-    alts.update(auto_variants(font, as_dict(s.get('autoVariants')), joined, alts))
+    auto_alts = auto_variants(font, as_dict(s.get('autoVariants')), joined, alts)
+    alts.update(auto_alts)
     chars = s.get('previewChars')
     chars = [c for c in chars[:300] if isinstance(c, str)] if isinstance(chars, list) else None
     apply_effects(font, as_dict(s.get('effects')), chars or None)
@@ -1091,10 +1122,16 @@ def main():
 
         # Automático solo entre letras, números y signos latinos habituales:
         # con todos los glifos salen decenas de miles de pares y la fuente engorda
-        kernable = [g.glyphname for g in spaced if group_of(g) and (base_unicode(g) or 0x250) < 0x250]
+        # Las variantes automáticas no entran: se parecen a su letra y toman su
+        # kerning (con ellas autoKern tardaba 5 veces más)
+        auto_names = {a for v in auto_alts.values() for a in v}
+        kernable = [g.glyphname for g in spaced if group_of(g) and (base_unicode(g) or 0x250) < 0x250
+                    and g.glyphname not in auto_names]
         if auto_k.get('enabled') and kernable:
             font.autoKern('ownfonts-auto', int(clamp(auto_k.get('separation', 90), 10, 400)),
                           kernable, kernable, minKern=int(clamp(auto_k.get('minKern', 20), 0, 200)))
+            if auto_alts:
+                copy_auto_kerning(font, kernable, alts, auto_names)
 
     # 5. Ligaduras: función liga (activa por defecto en navegadores y programas);
     # las de 3 letras primero, para que ffi gane a ff
