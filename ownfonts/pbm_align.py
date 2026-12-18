@@ -73,6 +73,42 @@ def homography_from_features(feat1, feat2):
     return H
 
 
+# Modo foto (--photo). La idea de comparar cada píxel con el fondo de su zona
+# viene de draw-your-font, src/capture.js
+# (https://github.com/danilo-znamerovszkij/draw-your-font), licencia MIT,
+# Copyright (c) Danilo Znamerovszkij.
+#
+# Un escáner ilumina la página por igual y basta el umbral fijo; en una foto
+# hecha con el móvil hay sombras y degradados, y el umbral fijo convierte las
+# zonas oscuras en manchas y borra el trazo en las claras. Se estima el papel
+# de cada zona (el máximo local, que ignora la tinta aunque el trazo sea
+# grueso), se divide la imagen por él para dejar el papel blanco en toda la
+# página, y luego se aplica el mismo umbral que a un escaneo: las guías grises
+# de la plantilla quedan fuera igual que ahora.
+PHOTO_THRESHOLD = 120
+PHOTO_BG_STEP = 8     # el fondo se calcula a 1/8 de resolución
+PHOTO_BG_SIZE = 41    # ventana del máximo, a 1/8: ~330 px a tamaño completo (una celda),
+                      # para que los trazos gruesos no oscurezcan el fondo
+
+
+def photo_binarize(gray):
+    """Escala de grises -> imagen binaria (0 = tinta, 255 = papel), como el
+    umbral fijo, pero tolerante a sombras e iluminación desigual."""
+    g = cv2.medianBlur(gray, 3)   # quita el ruido JPEG del borde del trazo
+    h, w = g.shape
+    small = cv2.resize(g, (max(1, w // PHOTO_BG_STEP), max(1, h // PHOTO_BG_STEP)),
+                       interpolation=cv2.INTER_AREA)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (PHOTO_BG_SIZE, PHOTO_BG_SIZE))
+    small = cv2.GaussianBlur(cv2.dilate(small, kernel), (0, 0), 3)
+    bg = cv2.resize(small, (w, h), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+    flat = g.astype(np.float32) * 255.0 / np.maximum(bg, 1.0)
+    ink = (flat < PHOTO_THRESHOLD).astype(np.uint8)
+    # Cierre con cruz 3x3: tapa los poros de 1 px que deja el umbral en el
+    # borde del trazo (potrace los convertiría en contornos sueltos)
+    ink = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3)))
+    return np.where(ink > 0, 0, 255).astype(np.uint8)
+
+
 def save_as_pbm(image, output_path):
     """Guarda una imagen binaria como PBM."""
     height, width = image.shape
@@ -311,6 +347,8 @@ def main():
                         help="Además, guarda cada celda de la rejilla como <PREFIJO><n>.pbm")
     parser.add_argument("--warm-cache", metavar="TEMPLATES_DIR",
                         help="Solo precalcula la caché de las referencias de las plantillas")
+    parser.add_argument("--photo", action="store_true",
+                        help="La entrada es una foto (no un escaneo): umbral adaptativo")
     args = parser.parse_args()
 
     if args.warm_cache:
@@ -340,7 +378,10 @@ def main():
         if aligned_img is not None:
             # Convertir a escala de grises y binarizar
             gray_img = cv2.cvtColor(aligned_img, cv2.COLOR_BGR2GRAY)
-            _, binary_img = cv2.threshold(gray_img, 120, 255, cv2.THRESH_BINARY)
+            if args.photo:
+                binary_img = photo_binarize(gray_img)
+            else:
+                _, binary_img = cv2.threshold(gray_img, 120, 255, cv2.THRESH_BINARY)
 
             if args.check_template:
                 tdir, tid, page = args.check_template
