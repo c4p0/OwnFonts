@@ -619,6 +619,25 @@ def default_width(font):
     return widths[len(widths) // 2] if widths else 500
 
 
+# Guías de la plantilla en unidades de la fuente, si la fuente no permite medirlas
+# (potrace + importOutlines + el -100 de svg_to_fongorge sobre las líneas de la celda)
+TEMPLATE_GUIDES = {'base': -65, 'x': 253, 'cap': 451}
+
+
+def font_guides(font):
+    """Línea base, altura de las minúsculas y de las mayúsculas tal como están
+    dibujadas en la fuente (mediana de letras planas), para las guías del lienzo:
+    en una fuente generada coinciden con las líneas de la plantilla donde se escribió."""
+    def med(chars, i):
+        vals = sorted(font[ord(c)].boundingBox()[i] for c in chars
+                      if ord(c) in font and has_outline(font[ord(c)]))
+        return round(vals[len(vals) // 2]) if vals else None
+    out = {'base': med('xzvwnmuHEFILTZ', 1), 'x': med('xzvwnmu', 3), 'cap': med('HEFILTZ', 3)}
+    if out['base'] is None:
+        out['base'] = 0
+    return {k: v for k, v in out.items() if v is not None}
+
+
 def own_outline(g):
     """Dibujo propio (no una referencia a otra letra, p. ej. minúscula = mayúscula)."""
     return len(g.foreground) > 0 and not g.references
@@ -1031,7 +1050,8 @@ def main():
     alts = add_variants(font, extras.get('variants'), as_dict(s.get('variants')), joined)
     apply_drawn(font, extras.get('drawn'))
     if mode == '--glyphs':
-        print(json.dumps({'glyphs': glyph_list(font), 'width': default_width(font)}, ensure_ascii=False))
+        print(json.dumps({'glyphs': glyph_list(font), 'width': default_width(font),
+                          'guides': font_guides(font)}, ensure_ascii=False))
         return
     if mode and mode.startswith('--compose='):
         print(json.dumps(compose_contours(font, int(mode.split('=', 1)[1]))))

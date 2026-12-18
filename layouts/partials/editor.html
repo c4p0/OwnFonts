@@ -64,7 +64,14 @@
                     <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
                     <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
                     <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
+                    <button type="button" class="editor-full-btn" id="edFull" aria-pressed="false" aria-label="{{ $t.gl_full }}" title="{{ $t.gl_full }}" data-on="{{ $t.gl_full }}" data-off="{{ $t.gl_full_exit }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="editor-full-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="editor-full-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
                   </div>
+                  <!-- Las mismas guías que la plantilla y su ejemplo (partials/fill-guide.html) -->
+                  <ul class="fill-legend editor-guide-legend list-unstyled">
+                    <li><span class="fill-swatch fill-swatch-cap"></span>{{ $t.fill_cap }}</li>
+                    <li><span class="fill-swatch fill-swatch-x"></span>{{ $t.fill_x }}</li>
+                    <li><span class="fill-swatch fill-swatch-base"></span>{{ $t.fill_base }}</li>
+                  </ul>
                   </div>
                 </div>
                 <div class="editor-tools">
@@ -261,42 +268,25 @@
                     <div class="editor-range" data-key="fxWidth" data-label="{{ $t.fx_width }}" data-min="60" data-max="150" data-value="100"></div>
                     <div class="editor-range" data-key="fxSlant" data-label="{{ $t.fx_slant }}" data-min="-25" data-max="25" data-step="1" data-value="0"></div>
                     <div class="editor-range" data-key="fxSmooth" data-label="{{ $t.fx_smooth }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
+                    <!-- Pluma: afina el trazo en los extremos o según su dirección (ownfonts/pen_effect.py) -->
+                    <div class="editor-range" data-key="fxPen" data-label="{{ $t.fx_pen }}" data-min="0" data-max="100" data-step="5" data-value="0"></div>
                   </div>
                   <div class="col-lg-6">
                     <div class="editor-range" data-key="fxJitter" data-label="{{ $t.fx_jitter }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
                     <div class="editor-range" data-key="fxOutline" data-label="{{ $t.fx_outline }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
                     <div class="editor-range" data-key="fxGrid" data-label="{{ $t.fx_grid }}" data-min="0" data-max="40" data-step="2" data-value="0"></div>
-                    <button type="button" class="btn btn-sm btn-link px-0" id="edFxReset">{{ $t.fx_reset }}</button>
-                  </div>
-                </div>
-                <!-- Pluma: afina el trazo en los extremos o según su dirección (ownfonts/pen_effect.py) -->
-                <div class="editor-pen" id="edPenBox">
-                  <p class="editor-h mb-1">{{ $t.fx_pen }}</p>
-                  <p class="form-text mt-0">{{ $t.fx_pen_help }}</p>
-                  <div class="row g-3">
-                    <div class="col-12">
+                    <div class="editor-pen" id="edPenBox">
                       <label for="edPenStyle" class="form-label">{{ $t.fx_pen_style }}</label>
-                      <select id="edPenStyle" class="form-select">
+                      <select id="edPenStyle" class="form-select form-select-sm">
                         {{ range slice "pincel" "ancha" "fina" "gota" "pincel_ancha" }}<option value="{{ . }}">{{ index $t.fx_pen_styles . }}</option>
                         {{ end }}
                       </select>
                       <p class="form-text mb-0" id="edPenDesc" aria-live="polite"></p>
                     </div>
-                    <div class="col-12">
-                      <div class="editor-range" data-key="fxPen" data-label="{{ $t.fx_pen_amount }}" data-min="0" data-max="100" data-step="5" data-value="0"></div>
-                      <div id="edPenAngleBox"><div class="editor-range" data-key="fxPenAngle" data-label="{{ $t.fx_pen_angle }}" data-min="0" data-max="90" data-step="5" data-value="35"></div></div>
-                    </div>
                   </div>
+                  <div class="col-12 mt-0" id="edPenAngleBox"><div class="editor-range editor-narrow" data-key="fxPenAngle" data-label="{{ $t.fx_pen_angle }}" data-min="0" data-max="90" data-step="5" data-value="35"></div></div>
                 </div>
-                <!-- Variantes automáticas: sirven para cualquier fuente (edit_font.py auto_variants) -->
-                <div class="editor-pen" id="edAutoVarBox">
-                  <div class="form-check mb-1">
-                    <input class="form-check-input" type="checkbox" id="edAutoVar">
-                    <label class="form-check-label editor-h" for="edAutoVar">{{ $t.var_auto }}</label>
-                  </div>
-                  <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
-                  <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
-                </div>
+                <button type="button" class="btn btn-sm btn-link px-0" id="edFxReset">{{ $t.fx_reset }}</button>
                 <p class="form-text mb-0">{{ $t.fx_note }}</p>
                   </div>
                 </div>
@@ -402,6 +392,18 @@
                   </div>
                   <p class="form-text mb-0" id="edVarList"></p>
                 </div>
+                  </div>
+                </details>
+                <!-- Variantes automáticas: sin plantilla, para cualquier fuente (edit_font.py auto_variants) -->
+                <details class="editor-sec" data-sec="autovariants" id="edAutoVarBox">
+                  <summary>{{ $t.var_auto }}</summary>
+                  <div class="editor-sec-body">
+                    <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="edAutoVar">
+                      <label class="form-check-label" for="edAutoVar">{{ $t.var_on }}</label>
+                    </div>
+                    <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
                   </div>
                 </details>
                 </div>
@@ -1079,6 +1081,9 @@
   let glyphData = null;      // última respuesta de glyph-view
   let newGlyph = null;       // { char, code, name }: letra que la fuente aún no tiene
   let defaultWidth = 500;    // ancho típico de una minúscula (para letras nuevas)
+  // Guías del lienzo: las mismas tres líneas que la plantilla y el ejemplo de cómo
+  // rellenarla (mayúsculas, minúsculas y base), medidas en la fuente al cargarla
+  let fontGuides = { base: 0 };
   let prevTool = 'pen';
   const nodes = window.OFNodes(nodesSvg, { onChange: () => { nodesDirty = true; nodesButtons(); } });
   const gStatus = (m, error) => { $('edGlyphStatus').textContent = m; $('edGlyphStatus').classList.toggle('editor-error', !!error); };
@@ -1146,7 +1151,28 @@
     const glyph = glyphUI && active === 'glyphs';
     $('edStageGlyph').hidden = !glyph;
     $('edWork').classList.toggle('is-glyph', glyph);
+    if (!glyph) setFull(false);
   }
+  // Pantalla completa para dibujar: el lienzo grande y las herramientas al lado.
+  // Si el navegador no la permite (iPhone), el área de trabajo cubre la ventana.
+  const work = $('edWork');
+  function setFull(on) {
+    const work = $('edWork');
+    if (work.classList.contains('is-full') === on) return;
+    work.classList.toggle('is-full', on);
+    document.body.classList.toggle('editor-full-open', on);
+    const btn = $('edFull');
+    btn.setAttribute('aria-pressed', on);
+    btn.title = btn.ariaLabel = on ? btn.dataset.off : btn.dataset.on;
+    if (on && work.requestFullscreen && !document.fullscreenElement) work.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement === work) document.exitFullscreen().catch(() => {});
+  }
+  $('edFull').addEventListener('click', () => setFull(!work.classList.contains('is-full')));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFull(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && work.classList.contains('is-full')) setFull(false); });
+  // En escritorio la vista previa ocupa el alto de las herramientas (sin alargar la página)
+  const tools = work.querySelector('.editor-tools');
+  if (window.ResizeObserver) new ResizeObserver(() => work.style.setProperty('--ed-tools-h', `${Math.round(tools.offsetHeight)}px`)).observe(tools);
   function showPane(pane, focus) {
     if (MORE.includes(pane) && !ui.more) setMore(true);
     ui.pane = pane;                                   // la elegida (se recuerda)
@@ -1210,6 +1236,8 @@
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.success) return;
     defaultWidth = data.width || 500;
+    fontGuides = data.guides || { base: 0 };
+    drawGuides();
     doc.added = data.added || [];
     const keep = $('edGlyph').value;
     const changed = new Set([...(doc.replaced || []), ...(doc.drawn || [])]);
@@ -1230,10 +1258,13 @@
     if (!box) return;
     const k = canvasK();
     const y = v => (box[3] - v) * k, x = v => (v - box[0]) * k;
-    g.lineWidth = 1;
-    for (const [v, color] of [[0, '#41228e'], [750, '#c9c2e0'], [-250, '#c9c2e0']]) {
-      g.strokeStyle = color; g.beginPath(); g.moveTo(0, y(v)); g.lineTo(600, y(v)); g.stroke();
+    g.lineWidth = 2;
+    for (const [key, color] of [['cap', '#2f6fde'], ['x', '#1a9e5c'], ['base', '#e8731c']]) {
+      if (fontGuides[key] === undefined) continue;
+      g.strokeStyle = color; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(0, y(fontGuides[key])); g.lineTo(600, y(fontGuides[key])); g.stroke();
     }
+    g.setLineDash([]);
+    g.lineWidth = 1;
     g.strokeStyle = '#c9c2e0';
     for (const v of [0, box.width || 500]) { g.beginPath(); g.moveTo(x(v), 0); g.lineTo(x(v), 600); g.stroke(); }
   }

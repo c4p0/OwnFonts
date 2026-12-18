@@ -537,8 +537,8 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
   // Lista de glifos (con los complementos según los ajustes guardados)
   router.get('/:id/glyphs', limit, access, async (req, res) => {
     try {
-      const { glyphs, width } = await runQuery(req.doc.id, req.doc.meta.settings || {}, '--glyphs');
-      res.set('Cache-Control', 'no-store').json({ success: true, glyphs, width, added: Object.keys(readAdded(req.doc.id)) });
+      const { glyphs, width, guides } = await runQuery(req.doc.id, req.doc.meta.settings || {}, '--glyphs');
+      res.set('Cache-Control', 'no-store').json({ success: true, glyphs, width, guides, added: Object.keys(readAdded(req.doc.id)) });
     } catch (err) {
       res.status(422).json({ success: false, error: err.msg || err.message });
     }
