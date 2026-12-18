@@ -288,6 +288,15 @@
                     </div>
                   </div>
                 </div>
+                <!-- Variantes automáticas: sirven para cualquier fuente (edit_font.py auto_variants) -->
+                <div class="editor-pen" id="edAutoVarBox">
+                  <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" id="edAutoVar">
+                    <label class="form-check-label editor-h" for="edAutoVar">{{ $t.var_auto }}</label>
+                  </div>
+                  <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
+                  <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
+                </div>
                 <p class="form-text mb-0">{{ $t.fx_note }}</p>
                   </div>
                 </div>
@@ -393,13 +402,6 @@
                   </div>
                   <p class="form-text mb-0" id="edVarList"></p>
                 </div>
-                <hr class="my-3">
-                <div class="form-check mb-1">
-                  <input class="form-check-input" type="checkbox" id="edAutoVar">
-                  <label class="form-check-label" for="edAutoVar">{{ $t.var_auto }}</label>
-                </div>
-                <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
-                <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
                   </div>
                 </details>
                 </div>
