@@ -287,12 +287,14 @@ def compose_variants(font, alts, joined):
         v.sort()
 
 
-def auto_variants(font, cfg, joined, existing):
+def auto_variants(font, cfg, joined, existing, only=None):
     """Variantes automáticas: dos versiones de cada letra (latina, griega o
-    cirílica) con un poco más o menos de tamaño, giro y altura, para que una letra
-    repetida no salga idéntica. Siempre las mismas para la misma letra (semilla
-    fija). No toca las letras con variantes dibujadas ni las enlazadas.
-    Devuelve {nombre_base: [variantes]}, con las acentuadas ya compuestas."""
+    cirílica) con otro trazo (una más gruesa y otra más fina, grosor que cambia a
+    lo largo del trazo y extremos distintos, ownfonts/pen_effect.variant_layer) y
+    un poco de giro, tamaño y altura, para que una letra repetida no salga
+    idéntica. Siempre las mismas para la misma letra (semilla fija). No toca las
+    letras con variantes dibujadas ni las enlazadas. only: solo esas letras (vista
+    previa). Devuelve {nombre_base: [variantes]}, con las acentuadas compuestas."""
     if not cfg.get('enabled'):
         return {}
     amount = clamp(cfg.get('amount', 50), 0, 100) / 100
@@ -300,29 +302,51 @@ def auto_variants(font, cfg, joined, existing):
         return {}
     import math
     import random
+    import time
+    import zlib
     import psMat
+    import pen_effect
     alts = {}
+    t0 = time.time()
     for g in list(font.glyphs()):
         u = base_unicode(g)
         if ('.alt' in g.glyphname or g.glyphname in existing or g.glyphname in joined
                 or g.references or not len(g.foreground) or u is None or not 0 <= u < 0x530
                 or group_of(g) not in ('upper', 'lower')):
             continue
+        if only is not None and chr(u) not in only:
+            continue
+        # Contornos (cúbicos) para cambiarle el trazo; las letras muy complejas o,
+        # pasados 25 s (runEdit corta a los 60), las que quedan solo cambian de giro y tamaño
+        work = g.foreground.dup()
+        work.is_quadratic = False
+        contours = [pts for c in work if c.closed
+                    for pts in [contour_points(c)] if len([p for p in pts if p[2]]) >= 2]
+        stroke = sum(len(c) for c in contours) <= 600 and time.time() - t0 < 25
         xmin, _ymin, xmax, _ymax = g.boundingBox()
         cx = (xmin + xmax) / 2
         names = []
         for k, sign in ((1, 1), (2, -1)):      # una gira a un lado y la otra al otro
             rnd = random.Random(f'{g.glyphname}/{k}')
-            angle = math.radians(sign * amount * rnd.uniform(1.5, 4.5))
-            sx = 1 + amount * rnd.uniform(-0.07, 0.07)
-            sy = 1 + amount * rnd.uniform(-0.07, 0.07)
-            dy = amount * rnd.uniform(-30, 30)
+            angle = math.radians(sign * amount * rnd.uniform(1, 3))
+            sx = 1 + amount * rnd.uniform(-0.04, 0.04)
+            sy = 1 + amount * rnd.uniform(-0.04, 0.04)
+            dy = amount * rnd.uniform(-20, 20)
             m = psMat.compose(psMat.translate(-cx, 0), psMat.scale(sx, sy))
             m = psMat.compose(m, psMat.rotate(angle))
             m = psMat.compose(m, psMat.translate(cx, dy))
             alt = font[f'{g.glyphname}.alt{k}'] if f'{g.glyphname}.alt{k}' in font else font.createChar(-1, f'{g.glyphname}.alt{k}')
             alt.clear()
             alt.foreground = g.foreground
+            if stroke:
+                try:
+                    layer = pen_effect.variant_layer(contours, font.em, zlib.crc32(f'{g.glyphname}/{k}'.encode()),
+                                                     amount * 100, sign, g.foreground.is_quadratic)
+                    if layer is not None and len(layer):
+                        alt.foreground = layer
+                except Exception as e:
+                    sys.stderr.write(f'Variante de {g.glyphname}: {e}\n')
+            alt.ttinstrs = b''        # el hinting de la letra original la deformaría
             alt.transform(m)
             alt.width = g.width
             names.append(alt.glyphname)
@@ -494,19 +518,27 @@ def read_added(folder):
 def apply_drawn(font, folder):
     """Sustituye los glifos corregidos en el editor: <glifo>.svg (lápiz, vectorizado
     con potrace) o <glifo>.json (contornos del editor de nodos). Conservan su ancho;
-    las letras añadidas (_added.json) se crean con el ancho elegido."""
+    las letras añadidas (_added.json) se crean con el ancho elegido y las variantes
+    dibujadas (letra.alt1/.alt2) con el de su letra. Devuelve {letra: [variantes
+    dibujadas]}."""
     import os
+    drawn_alts = {}
     if not folder or not os.path.isdir(folder):
-        return
+        return drawn_alts
     added = read_added(folder)
     matrix = None
     for name in sorted(os.listdir(folder)):
         glyph_name, ext = os.path.splitext(name)
         if name.startswith('_') or ext not in ('.svg', '.json'):
             continue
+        base, _, k = glyph_name.partition('.alt')
         if glyph_name in font:
             g = font[glyph_name]
             width = g.width
+        elif k in ('1', '2') and base in font and has_outline(font[base]):
+            # Variante dibujada en el editor (sin plantilla de variantes)
+            g = font.createChar(-1, glyph_name)
+            width = font[base].width
         else:
             info = added.get(glyph_name)
             if not isinstance(info, dict) or not isinstance(info.get('code'), int):
@@ -532,6 +564,9 @@ def apply_drawn(font, folder):
                 sys.stderr.write(f'Contornos de {glyph_name} ilegibles: {e}\n')
                 continue
         g.width = width
+        if k in ('1', '2') and base in font:
+            drawn_alts.setdefault(base, []).append(glyph_name)
+    return drawn_alts
 
 
 def trace_contours(font, svg_path):
@@ -979,8 +1014,12 @@ def glyph_list(font):
         if not has_outline(g) or g.glyphname.startswith('_'):
             continue
         u = base_unicode(g)
+        suffix = g.glyphname.split('.alt')[1] if '.alt' in g.glyphname else ''
+        # Las variantes de las acentuadas se componen solas con las de su letra
+        if suffix.isdigit() and g.references and not len(g.foreground):
+            continue
         if '.alt' in g.glyphname and u is not None and u >= 0:
-            char = f'{chr(u)} ({g.glyphname.split(".alt")[1]})'
+            char = f'{chr(u)} ({suffix if suffix.isdigit() else g.glyphname.split(".", 1)[1]})'
         elif '_' in g.glyphname:
             char = g.glyphname.replace('_', '')
         elif u is not None and u >= 0:
@@ -1048,7 +1087,13 @@ def main():
     joined = add_cursive(font, extras.get('cursive'), as_dict(s.get('cursive')))
     ligatures = add_ligatures(font, lig_path, as_dict(s.get('ligatures')))
     alts = add_variants(font, extras.get('variants'), as_dict(s.get('variants')), joined)
-    apply_drawn(font, extras.get('drawn'))
+    drawn_alts = apply_drawn(font, extras.get('drawn'))
+    new_alts = {b: [n for n in v if n not in alts.get(b, [])] for b, v in drawn_alts.items() if b not in joined}
+    new_alts = {b: v for b, v in new_alts.items() if v}
+    if new_alts:
+        compose_variants(font, new_alts, joined)
+        for b, v in new_alts.items():
+            alts[b] = sorted(set(alts.get(b, [])) | set(v))
     if mode == '--glyphs':
         print(json.dumps({'glyphs': glyph_list(font), 'width': default_width(font),
                           'guides': font_guides(font)}, ensure_ascii=False))
@@ -1059,19 +1104,21 @@ def main():
     if mode:
         import specimen
         name = mode.split('=', 1)[1]
-        if name not in font:
+        base, _, k = name.partition('.alt')
+        if name not in font and not (k in ('1', '2') and base in font and has_outline(font[base])):
             print(json.dumps({'error': 'glyph'}))
             return
-        g = font[name]
+        # Una variante todavía sin dibujar se empieza desde su letra
+        g = font[name] if name in font else font[base]
         print(json.dumps({'name': name, 'width': g.width, 'path': specimen.svg_path(g),
                           'bbox': list(g.boundingBox()), 'canvas': CANVAS, 'box': BOX,
                           'contours': glyph_contours(g)}))
         return
     apply_glyph_adjust(font, as_dict(s.get('glyphs')))
-    auto_alts = auto_variants(font, as_dict(s.get('autoVariants')), joined, alts)
-    alts.update(auto_alts)
     chars = s.get('previewChars')
     chars = [c for c in chars[:300] if isinstance(c, str)] if isinstance(chars, list) else None
+    auto_alts = auto_variants(font, as_dict(s.get('autoVariants')), joined, alts, set(chars) if chars else None)
+    alts.update(auto_alts)
     apply_effects(font, as_dict(s.get('effects')), chars or None)
     drawn = [g for g in font.glyphs() if has_outline(g)]
     spaced = [g for g in drawn if g.glyphname not in joined]   # las enlazadas no se separan

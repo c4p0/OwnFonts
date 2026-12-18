@@ -375,35 +375,61 @@
                 </div>
                   </div>
                 </details>
-                <details class="editor-sec" data-sec="variants" id="edVarBox" style="display:none">
+                <!-- Variantes: automáticas (edit_font.py auto_variants), con la plantilla de
+                     variantes o dibujadas en el lienzo (letra.alt1/.alt2); se pueden combinar:
+                     las dibujadas ganan a las de la plantilla y estas a las automáticas -->
+                <details class="editor-sec" data-sec="variants" id="edVarBox">
                   <summary>{{ $t.var_title }}</summary>
                   <div class="editor-sec-body">
-                                <p class="form-text mt-0">{{ $t.var_intro | safeHTML }}</p>
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                  <label class="btn btn-sm btn-outline-primary mb-0" for="edVarFile">{{ $t.var_upload }}</label>
-                  <input type="file" id="edVarFile" accept=".png,.jpg,.jpeg,.pdf" class="visually-hidden">
-                  <button type="button" class="btn btn-sm btn-link" id="edVarRemove" style="display:none">{{ $t.var_remove }}</button>
-                  <span class="editor-status" id="edVarStatus" role="status"></span>
-                </div>
-                <div id="edVarOptions" style="display:none">
-                  <div class="form-check mb-2">
-                    <input class="form-check-input" type="checkbox" id="edVarOn" checked>
-                    <label class="form-check-label" for="edVarOn">{{ $t.var_on }}</label>
+                  <div class="btn-group btn-group-sm mb-2 editor-var-modes" role="group" aria-label="{{ $t.var_title }}">
+                    <input type="radio" class="btn-check" name="edVarMode" id="edVarModeAuto" value="auto" checked>
+                    <label class="btn btn-outline-primary" for="edVarModeAuto">{{ $t.var_mode_auto }}</label>
+                    <input type="radio" class="btn-check" name="edVarMode" id="edVarModeTpl" value="tpl">
+                    <label class="btn btn-outline-primary" for="edVarModeTpl">{{ $t.var_mode_tpl }}</label>
+                    <input type="radio" class="btn-check" name="edVarMode" id="edVarModeDraw" value="draw">
+                    <label class="btn btn-outline-primary" for="edVarModeDraw">{{ $t.var_mode_draw }}</label>
                   </div>
-                  <p class="form-text mb-0" id="edVarList"></p>
-                </div>
-                  </div>
-                </details>
-                <!-- Variantes automáticas: sin plantilla, para cualquier fuente (edit_font.py auto_variants) -->
-                <details class="editor-sec" data-sec="autovariants" id="edAutoVarBox">
-                  <summary>{{ $t.var_auto }}</summary>
-                  <div class="editor-sec-body">
+                  <div class="editor-var-pane" data-mode="auto">
                     <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
                     <div class="form-check mb-2">
                       <input class="form-check-input" type="checkbox" id="edAutoVar">
                       <label class="form-check-label" for="edAutoVar">{{ $t.var_on }}</label>
                     </div>
                     <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
+                  </div>
+                  <div class="editor-var-pane" data-mode="tpl" hidden>
+                    <p class="form-text mt-0">{{ $t.var_intro | safeHTML }}</p>
+                    <p class="form-text mt-0" id="edVarTplOnly">{{ $t.var_tpl_only }}</p>
+                    <div id="edVarTplBody">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <label class="btn btn-sm btn-outline-primary mb-0" for="edVarFile">{{ $t.var_upload }}</label>
+                      <input type="file" id="edVarFile" accept=".png,.jpg,.jpeg,.pdf" class="visually-hidden">
+                      <button type="button" class="btn btn-sm btn-link" id="edVarRemove" style="display:none">{{ $t.var_remove }}</button>
+                      <span class="editor-status" id="edVarStatus" role="status"></span>
+                    </div>
+                    <div id="edVarOptions" style="display:none">
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="edVarOn" checked>
+                        <label class="form-check-label" for="edVarOn">{{ $t.var_on }}</label>
+                      </div>
+                      <p class="form-text mb-0" id="edVarList"></p>
+                    </div>
+                    </div>
+                  </div>
+                  <div class="editor-var-pane" data-mode="draw" hidden>
+                    <p class="form-text mt-0 mb-2">{{ $t.var_draw_help }}</p>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <label for="edVarDrawChar" class="form-label m-0">{{ $t.gl_char }}</label>
+                      <select id="edVarDrawChar" class="form-select form-select-sm w-auto"></select>
+                      <label for="edVarDrawNum" class="form-label m-0">{{ $t.var_draw_which }}</label>
+                      <select id="edVarDrawNum" class="form-select form-select-sm w-auto">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                      </select>
+                      <button type="button" class="btn btn-sm btn-primary" id="edVarDrawGo">{{ $t.var_draw_go }}</button>
+                    </div>
+                    <p class="form-text mb-0" id="edVarDrawList"></p>
+                  </div>
                   </div>
                 </details>
                 </div>
@@ -761,7 +787,10 @@
     $('edSaveHelp').textContent = data.canSave
       ? tf('save_help_can')
       : tf('save_help_cannot');
-    $('edLigBox').style.display = $('edCurBox').style.display = $('edVarBox').style.display = data.kind === 'generated' ? '' : 'none';
+    $('edLigBox').style.display = $('edCurBox').style.display = data.kind === 'generated' ? '' : 'none';
+    // Plantilla de variantes: solo con tu letra (fuentes generadas)
+    $('edVarTplBody').hidden = data.kind !== 'generated';
+    $('edVarTplOnly').hidden = data.kind === 'generated';
     doc.canKeep = data.canKeep;
     showKeep();
     showSaveAs();
@@ -1245,7 +1274,11 @@
     // Una letra nueva sin guardar sigue en la lista hasta que se aplique
     if (newGlyph && data.glyphs.some(g => g.name === newGlyph.name || g.char === newGlyph.char)) newGlyph = null;
     if (newGlyph) opts.push(newOption(newGlyph));
+    // Variante elegida para dibujar que aún no se ha aplicado
+    if (draftVar && data.glyphs.some(g => g.name === draftVar.name)) draftVar = null;
+    if (draftVar) opts.push(glyphOption(draftVar, false));
     $('edGlyph').replaceChildren(...opts);
+    varDrawUI(data.glyphs);
     showGlyphUI(data.glyphs.length > 0);
     if (keep && opts.some(o => o.value === keep)) $('edGlyph').value = keep;
     showGlyph();
@@ -1349,6 +1382,50 @@
   }
   $('edGlyph').addEventListener('change', () => { showGlyph(); rtPlan(); });
 
+  // ---------- variantes: automáticas, con plantilla o dibujadas ----------
+  const VAR_KEY = 'ownfonts-editor-varmode';
+  function varMode(mode) {
+    if (!['auto', 'tpl', 'draw'].includes(mode)) mode = 'auto';
+    const radio = document.querySelector(`input[name="edVarMode"][value="${mode}"]`);
+    if (radio) radio.checked = true;
+    document.querySelectorAll('#edVarBox .editor-var-pane').forEach(el => { el.hidden = el.dataset.mode !== mode; });
+    try { localStorage.setItem(VAR_KEY, mode); } catch {}
+  }
+  document.querySelectorAll('input[name="edVarMode"]').forEach(r => r.addEventListener('change', () => varMode(r.value)));
+  varMode((() => { try { return localStorage.getItem(VAR_KEY); } catch { return null; } })());
+  // Dibujar una variante: se elige la letra y cuál (1 o 2); el lienzo empieza con
+  // la letra (o con la variante, si ya existe) y al aplicar se guarda como letra.altN
+  let draftVar = null;
+  function varDrawUI(glyphs) {
+    const sel = $('edVarDrawChar');
+    const keep = sel.value;
+    // Solo letras base: las acentuadas toman la variante de su letra
+    const letters = glyphs.filter(g => !g.name.includes('.') && [...g.char].length === 1
+      && /\p{L}/u.test(g.char) && g.char.normalize('NFD').length === 1);
+    sel.replaceChildren(...letters.map(g => new Option(g.char, g.name)));
+    if (keep && letters.some(g => g.name === keep)) sel.value = keep;
+    const drawn = new Set(doc?.drawn || []);
+    $('edVarDrawList').textContent = glyphs.filter(g => g.name.includes('.alt') && drawn.has(g.name)).length
+      ? `${tf('var_draw_done')} ${glyphs.filter(g => g.name.includes('.alt') && drawn.has(g.name)).map(g => g.char).join(', ')}` : '';
+    $('edVarDrawGo').disabled = !letters.length;
+  }
+  $('edVarDrawGo').addEventListener('click', () => {
+    const sel = $('edVarDrawChar');
+    const opt = sel.selectedOptions[0];
+    if (!opt) return;
+    const n = $('edVarDrawNum').value;
+    const name = `${opt.value}.alt${n}`;
+    const glyphSel = $('edGlyph');
+    if (![...glyphSel.options].some(o => o.value === name)) {
+      draftVar = { name, char: `${opt.textContent} (${n})` };
+      glyphSel.append(glyphOption(draftVar, false));
+    }
+    glyphSel.value = name;
+    showPane('glyphs');
+    showGlyph().then(() => { if (!(doc?.drawn || []).includes(name)) gStatus(tf('var_draw_start')); });
+    $('edStage').scrollIntoView({ block: 'start' });
+  });
+
   // Cambio de herramienta: del lápiz a nodos se vectoriza lo dibujado (si hay
   // trazos sin aplicar); de nodos al lápiz se pintan los contornos en el lienzo
   document.querySelectorAll('input[name="edTool"]').forEach(r => r.addEventListener('change', async () => {
@@ -1441,7 +1518,7 @@
   const penOptions = last => {
     const size = +ranges.gBrush.input.value;
     return penStylus
-      ? { size, thinning: 0.6, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last }
+      ? { size, thinning: 0.55, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last }
       : { size, thinning: 0, smoothing: 0.5, streamline: 0.3, simulatePressure: false, last };
   };
   const drawPen = last => {
@@ -1457,7 +1534,27 @@
   // Presión real: algunos navegadores (Chrome en Linux/X11) informan la tableta como «mouse»;
   // un ratón siempre da 0,5 con el botón pulsado, así que otro valor delata un lápiz
   const hasPressure = e => e.pointerType === 'pen' || (e.pressure > 0 && e.pressure !== 0.5);
-  const penPoint = e => { if (hasPressure(e)) penStylus = true; return [...pos(e), e.pressure > 0 ? e.pressure : 0.5]; };
+  // Paso de fino a grueso gradual: la presión se filtra (media móvil según lo
+  // recorrido, así no salta aunque se apriete de golpe) y se suaviza con una curva
+  // que da más cuerpo a la presión ligera. Firefox manda a veces un 0,5 suelto en
+  // mitad del trazo (bug 1906968): se toma por la presión anterior.
+  let penP = null, penXY = null;
+  const PEN_GAMMA = 0.7, PEN_RATE = 0.22;
+  const penPressure = (e, xy) => {
+    let p = e.pressure > 0 ? e.pressure : 0.5;
+    if (penStylus && p === 0.5 && penP !== null) p = penP;
+    if (penP === null) { penP = p * 0.7; penXY = xy; return penP ** PEN_GAMMA; }
+    const dist = Math.hypot(xy[0] - penXY[0], xy[1] - penXY[1]);
+    penXY = xy;
+    const rate = Math.min(1, PEN_RATE * (0.5 + dist / Math.max(4, +ranges.gBrush.input.value / 2)));
+    penP += (p - penP) * rate;
+    return penP ** PEN_GAMMA;
+  };
+  const penPoint = e => {
+    if (hasPressure(e)) penStylus = true;
+    const xy = pos(e);
+    return [...xy, penPressure(e, xy)];
+  };
   const endStroke = () => {
     if (drawing && penPoints) drawPen(true);
     drawing = false; penPoints = penBefore = null;
@@ -1469,7 +1566,7 @@
     if (!glyphName || tool() === 'nodes' || onButton(e)) return;
     drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId);
     if (tool() === 'erase') return stroke(last, last);
-    penStylus = false;
+    penStylus = false; penP = penXY = null;
     penBefore = ctx.getImageData(0, 0, canvas.width, canvas.height);
     penPoints = [penPoint(e)];
     drawPen(false);

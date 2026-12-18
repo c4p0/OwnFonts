@@ -1084,6 +1084,26 @@ html.lang-el, html.lang-ru, html.lang-zh, html.lang-ko, html.lang-ja {
   }
 }
 
+// Variantes: Automáticas | Con plantilla | Dibujar, repartidas en el ancho (en
+// móvil el texto puede partirse en dos líneas en vez de salirse del panel)
+.editor-var-modes {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+
+  .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    white-space: normal;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 // Vista previa fija (siempre visible) + herramientas en pestañas por tarea
 .editor-workspace {
   display: grid;

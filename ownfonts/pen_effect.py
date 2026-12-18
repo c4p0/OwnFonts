@@ -211,6 +211,89 @@ def pen_layer(contours, upm, style, amount, nib_angle=35, quadratic=False):
     return _trace(out, k, cx, cy, upm, quadratic)
 
 
+def variant_layer(contours, upm, seed, amount, side=1, quadratic=False):
+    """Variante de la letra con otro trazo: grosor general algo distinto (más
+    grueso en una versión y más fino en la otra según side), grosor que cambia
+    suavemente a lo largo del trazo y extremos distintos (unos afilados, otros
+    con más tinta). Siempre igual para la misma semilla. None si no se puede."""
+    if not contours:
+        return None
+    a = max(0.0, min(1.0, amount / 100))
+    rng = np.random.default_rng(seed)
+    k = RES / (1.6 * upm)
+    allp = [p for c in contours for p in c]
+    cx = (min(p[0] for p in allp) + max(p[0] for p in allp)) / 2
+    cy = (min(p[1] for p in allp) + max(p[1] for p in allp)) / 2
+    to_px = lambda x, y: ((x - cx) * k + RES / 2, RES / 2 - (y - cy) * k)
+    mask = _rasterize(contours, to_px)
+    if mask.sum() < 20:
+        return None
+    D = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+    skel = cv2.ximgproc.thinning(mask * 255, thinningType=cv2.ximgproc.THINNING_GUOHALL) > 0
+    ys, xs, nb = _skeleton_graph(skel)
+    if len(ys) < 3:
+        return None
+    pts = list(zip(xs.tolist(), ys.tolist()))
+    keep = _prune(ys, xs, nb, D, [True] * len(ys))
+    R = D[ys, xs].astype(float)
+    Rm = float(np.median(R[np.array(keep)])) if any(keep) else float(R.mean())
+    end = np.array(_end_distance(nb, keep, pts))
+    comp = _components(nb, keep)
+    sizes = np.bincount(comp[comp >= 0]) if (comp >= 0).any() else np.array([])
+    short = np.array([c >= 0 and sizes[c] < 3 * Rm for c in comp])
+    X, Y = xs.astype(float), ys.astype(float)
+    # 1. Grosor general: una versión más gruesa y la otra más fina
+    f = np.full(len(ys), 1 + side * a * rng.uniform(0.10, 0.22))
+    # 2. Grosor que varía a lo largo del trazo (ondas suaves de 1/4 a 2/3 de em)
+    em = upm * k
+    wave = np.zeros(len(ys))
+    for _ in range(3):
+        th = rng.uniform(0, math.pi)
+        lam = em * rng.uniform(0.25, 0.65)
+        wave += np.sin((X * math.cos(th) + Y * math.sin(th)) * 2 * math.pi / lam + rng.uniform(0, 2 * math.pi))
+    wave /= 3 ** 0.5
+    f *= 1 + a * 0.32 * np.clip(wave, -1.5, 1.5)
+    # 3. Extremos: afilado, con más tinta o como están
+    ends = [i for i in range(len(ys)) if keep[i] and end[i] == 0 and not short[i]]
+    tip = {}
+    L = (3 + 3 * a) * Rm
+    for i in ends:
+        kind = rng.choice(['fino', 'gota', 'igual'], p=[0.45, 0.35, 0.2])
+        fe = {'fino': 1 - a * rng.uniform(0.35, 0.65), 'gota': 1 + a * rng.uniform(0.2, 0.45), 'igual': 1.0}[kind]
+        tip[i] = fe
+        d = np.hypot(X - X[i], Y - Y[i])
+        f *= 1 + (fe - 1) * (1 - _smoothstep(d / L))
+    f[short] = f[short].clip(0.85, 1.2)
+    out = np.zeros_like(mask)
+    for i in range(len(ys)):
+        if keep[i]:
+            r = max(0.8, R[i] * f[i] + 0.8)
+            cv2.circle(out, (int(xs[i] * 16), int(ys[i] * 16)), max(1, int(r * 16)), 1, -1, cv2.LINE_8, 4)
+    # Puntas: el eje acaba antes que el trazo; se alarga hasta el borde
+    for i in ends:
+        back, prev, cur = [i], -1, i
+        for _ in range(6):
+            nxt = [q for q in nb[cur] if q != prev and keep[q]]
+            if not nxt: break
+            prev, cur = cur, nxt[0]; back.append(cur)
+        dx, dy = xs[i] - xs[back[-1]], ys[i] - ys[back[-1]]
+        ln = math.hypot(dx, dy) or 1
+        dx, dy = dx / ln, dy / ln
+        r0 = R[i] * f[i]
+        steps = int(R[i] + 2)
+        for s in range(1, steps + 1):
+            t = s / (steps + 1)
+            rr = r0 * ((1 - t) if tip[i] < 1 else (1 - 0.45 * t * t)) + 0.6
+            cv2.circle(out, (int((xs[i] + dx * s) * 16), int((ys[i] + dy * s) * 16)), max(1, int(rr * 16)), 1, -1, cv2.LINE_8, 4)
+    # Lo que engorda puede salirse un poco del trazo original, pero no mucho
+    rad = int(math.ceil(0.7 * Rm)) + 1
+    grown = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rad + 1, 2 * rad + 1)))
+    out &= grown
+    if out.sum() < 0.3 * mask.sum():
+        return None
+    return _trace(out, k, cx, cy, upm, quadratic)
+
+
 def _trace(img, k, cx, cy, upm, quadratic):
     import fontforge
     d = tempfile.mkdtemp()
