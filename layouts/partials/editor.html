@@ -47,6 +47,7 @@
               <div class="editor-workspace editor-viewers" id="edWork">
                 <div class="editor-stage" id="edStage">
                   <div class="editor-text" id="edTextCol">
+                  <button type="button" class="editor-full-btn" id="edFullText" aria-pressed="false" aria-label="{{ $t.gl_full }}" title="{{ $t.gl_full }}" data-on="{{ $t.gl_full }}" data-off="{{ $t.gl_full_exit }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="editor-full-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="editor-full-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
                   <div class="form-check form-switch editor-showfx">
                     <input class="form-check-input" type="checkbox" role="switch" id="edShowFx" checked>
                     <label class="form-check-label" for="edShowFx">{{ $t.ed_show_changes }}</label>
@@ -1186,23 +1187,25 @@
     const glyph = glyphUI && active === 'glyphs';
     $('edStageGlyph').hidden = !glyph;
     $('edWork').classList.toggle('is-glyph', glyph);
-    if (!glyph) setFull(false);
   }
-  // Pantalla completa para dibujar: el lienzo grande y las herramientas al lado.
-  // Si el navegador no la permite (iPhone), el área de trabajo cubre la ventana.
+  // Pantalla completa de toda el área de trabajo (vista previa o lienzo grande y
+  // las herramientas al lado); se mantiene al cambiar de pestaña. Hay un botón en
+  // la vista previa y otro en el lienzo. Si el navegador no la permite (iPhone),
+  // el área de trabajo cubre la ventana.
   const work = $('edWork');
   function setFull(on) {
     const work = $('edWork');
     if (work.classList.contains('is-full') === on) return;
     work.classList.toggle('is-full', on);
     document.body.classList.toggle('editor-full-open', on);
-    const btn = $('edFull');
-    btn.setAttribute('aria-pressed', on);
-    btn.title = btn.ariaLabel = on ? btn.dataset.off : btn.dataset.on;
+    for (const btn of work.querySelectorAll('.editor-full-btn')) {
+      btn.setAttribute('aria-pressed', on);
+      btn.title = btn.ariaLabel = on ? btn.dataset.off : btn.dataset.on;
+    }
     if (on && work.requestFullscreen && !document.fullscreenElement) work.requestFullscreen().catch(() => {});
     if (!on && document.fullscreenElement === work) document.exitFullscreen().catch(() => {});
   }
-  $('edFull').addEventListener('click', () => setFull(!work.classList.contains('is-full')));
+  for (const b of work.querySelectorAll('.editor-full-btn')) b.addEventListener('click', () => setFull(!work.classList.contains('is-full')));
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFull(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && work.classList.contains('is-full')) setFull(false); });
   // En escritorio la vista previa ocupa el alto de las herramientas (sin alargar la página)

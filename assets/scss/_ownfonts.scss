@@ -1605,6 +1605,11 @@ $fill-sq: #8e3bc4;
 
 .editor-full-open { overflow: hidden; }
 
+// Botón de pantalla completa en la vista previa del texto (arriba a la derecha,
+// a la altura del interruptor «ver cambios»)
+.editor-text { position: relative; }
+.editor-text > .editor-full-btn { top: 0; right: 0; }
+
 .editor-workspace.is-full {
   position: fixed;
   inset: 0;
@@ -1615,7 +1620,7 @@ $fill-sq: #8e3bc4;
   overflow-y: auto;
   align-items: start;
 
-  .editor-text { display: none; }
+  &.is-glyph .editor-text { display: none; }
 
   .editor-stage {
     position: sticky;
@@ -1623,6 +1628,25 @@ $fill-sq: #8e3bc4;
     max-height: none;
     border: 0;
     box-shadow: none;
+  }
+
+  // Vista previa del texto a pantalla completa: ocupa el alto de la ventana
+  &:not(.is-glyph) .editor-stage {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 24px);
+  }
+
+  &:not(.is-glyph) .editor-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    .editor-preview {
+      flex: 1 1 auto;
+      height: auto;
+    }
   }
 
   .editor-stage-glyph { margin-top: 0; }
@@ -1653,4 +1677,7 @@ $fill-sq: #8e3bc4;
   }
 
   .editor-workspace.is-full .editor-guide-legend { display: none; }
+
+  // En el teléfono la vista previa queda arriba y las herramientas debajo
+  .editor-workspace.is-full:not(.is-glyph) .editor-stage { height: 45vh; }
 }
