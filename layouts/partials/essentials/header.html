@@ -65,6 +65,11 @@
         <li class="nav-item{{ if eq .RelPermalink "/admin/estadisticas/" }} active{{ end }}" id="navStats" style="display:none">
           <a class="nav-link" href="/admin/estadisticas/">{{ $t.nav_stats }}</a>
         </li>
+        <!-- Código fuente en GitHub (en todas las páginas) -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ site.Params.ownfonts_source }}" target="_blank" rel="noopener"
+            title="{{ $t.foot_source }}"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        </li>
         <!-- Menú de secciones (arriba a la derecha) -->
         <li class="nav-item dropdown sections-menu">
           <a class="nav-link sections-toggle" href="#" id="sectionsToggle" role="button" data-bs-toggle="dropdown"
