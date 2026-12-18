@@ -518,3 +518,7 @@ page_n: "Página {n}"
 page_empty: "Escribe un texto en el probador."
 page_making: "Creando páginas…"
 page_limit: "Solo se crean las primeras 50 páginas."
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "Variantes automáticas"
+var_auto_help: "Sin plantilla: OwnFonts crea dos versiones de cada letra con cambios pequeños de tamaño, giro y altura, y las alterna al escribir para que las letras repetidas no salgan idénticas. Las letras que dibujaste en la plantilla de variantes tienen prioridad."
+r_var_amount: "Intensidad"

@@ -23,6 +23,7 @@ Ajustes (todos opcionales; unidades de la fuente, em = 1000 en OwnFonts):
   "pairLigatures": [{"left": "t", "right": "h", "gap": -30, "dy": 0}],  # ligaduras sin plantilla
   "cursive": {"enabled": true, "overlap": 10},          # con cursiva.sfd
   "variants": {"enabled": true},                         # con variantes.sfd
+  "autoVariants": {"enabled": true, "amount": 50},       # variantes sin plantilla (0-100)
   "glyphs": {"g": {"dy": -20, "scale": 105}},            # por glifo: subir/bajar y tamaño (%)
   "effects": {"weight": 0, "width": 100, "slant": 0,     # efectos de estilo sobre toda la fuente
               "smooth": 0, "jitter": 0, "outline": 0, "grid": 0,
@@ -60,6 +61,10 @@ Las variantes (glifos a.alt1, a.alt2… de la plantilla de variantes) se alterna
 al escribir con la función calt: tras una letra normal va la versión 1, tras la
 1 la 2 y tras la 2 otra vez la normal, así una letra repetida no sale igual.
 Las acentuadas reciben las mismas versiones (se componen con la letra nueva).
+Variantes automáticas (autoVariants): sin plantilla, cada letra latina, griega o
+cirílica recibe dos versiones con cambios pequeños (tamaño, giro y altura, según
+amount) que se alternan igual; las letras con variantes dibujadas no se tocan.
+Se crean tras los ajustes por glifo, así que heredan su altura y tamaño.
 La cursiva sustituye las minúsculas por sus versiones enlazadas (sin márgenes,
 para que se toquen), rehace las acentuadas y la ı, y deja esas letras fuera del
 espaciado y del kerning automáticos (separarían las uniones).
@@ -254,15 +259,22 @@ def add_variants(font, path, cfg, joined):
         target.width = g.width
         alts.setdefault(base, []).append(g.glyphname)
     var.close()
-    # Acentuadas (referencias a la letra + el acento): misma composición con la variante
+    compose_variants(font, alts, joined)
+    return alts
+
+
+def compose_variants(font, alts, joined):
+    """Acentuadas (referencias a la letra + el acento): misma composición con
+    cada variante de la letra. Añade las nuevas a alts y ordena sus listas."""
+    letters = dict(alts)
     for g in list(font.glyphs()):
         refs = g.references
         if g.foreground or not refs or '.alt' in g.glyphname or g.glyphname in joined:
             continue
         for i, (name, matrix, *_rest) in enumerate(refs):
-            if name not in alts:
+            if name not in letters:
                 continue
-            for alt in alts[name]:
+            for alt in letters[name]:
                 k = alt.split('.alt')[1]
                 new = font.createChar(-1, f'{g.glyphname}.alt{k}')
                 new.clear()
@@ -273,6 +285,49 @@ def add_variants(font, path, cfg, joined):
             break
     for v in alts.values():
         v.sort()
+
+
+def auto_variants(font, cfg, joined, existing):
+    """Variantes automáticas: dos versiones de cada letra (latina, griega o
+    cirílica) con un poco más o menos de tamaño, giro y altura, para que una letra
+    repetida no salga idéntica. Siempre las mismas para la misma letra (semilla
+    fija). No toca las letras con variantes dibujadas ni las enlazadas.
+    Devuelve {nombre_base: [variantes]}, con las acentuadas ya compuestas."""
+    if not cfg.get('enabled'):
+        return {}
+    amount = clamp(cfg.get('amount', 50), 0, 100) / 100
+    if not amount:
+        return {}
+    import math
+    import random
+    import psMat
+    alts = {}
+    for g in list(font.glyphs()):
+        u = base_unicode(g)
+        if ('.alt' in g.glyphname or g.glyphname in existing or g.glyphname in joined
+                or g.references or not len(g.foreground) or u is None or not 0 <= u < 0x530
+                or group_of(g) not in ('upper', 'lower')):
+            continue
+        xmin, _ymin, xmax, _ymax = g.boundingBox()
+        cx = (xmin + xmax) / 2
+        names = []
+        for k, sign in ((1, 1), (2, -1)):      # una gira a un lado y la otra al otro
+            rnd = random.Random(f'{g.glyphname}/{k}')
+            angle = math.radians(sign * amount * rnd.uniform(1.5, 4.5))
+            sx = 1 + amount * rnd.uniform(-0.07, 0.07)
+            sy = 1 + amount * rnd.uniform(-0.07, 0.07)
+            dy = amount * rnd.uniform(-30, 30)
+            m = psMat.compose(psMat.translate(-cx, 0), psMat.scale(sx, sy))
+            m = psMat.compose(m, psMat.rotate(angle))
+            m = psMat.compose(m, psMat.translate(cx, dy))
+            alt = font[f'{g.glyphname}.alt{k}'] if f'{g.glyphname}.alt{k}' in font else font.createChar(-1, f'{g.glyphname}.alt{k}')
+            alt.clear()
+            alt.foreground = g.foreground
+            alt.transform(m)
+            alt.width = g.width
+            names.append(alt.glyphname)
+        alts[g.glyphname] = names
+    compose_variants(font, alts, joined)
     return alts
 
 
@@ -963,6 +1018,7 @@ def main():
                           'contours': glyph_contours(g)}))
         return
     apply_glyph_adjust(font, as_dict(s.get('glyphs')))
+    alts.update(auto_variants(font, as_dict(s.get('autoVariants')), joined, alts))
     chars = s.get('previewChars')
     chars = [c for c in chars[:300] if isinstance(c, str)] if isinstance(chars, list) else None
     apply_effects(font, as_dict(s.get('effects')), chars or None)

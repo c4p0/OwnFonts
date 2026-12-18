@@ -516,3 +516,7 @@ page_n: "{n}. orria"
 page_empty: "Idatzi testu bat probatzailean."
 page_making: "Orriak sortzen…"
 page_limit: "Lehen 50 orriak bakarrik sortzen dira."
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "Aldaera automatikoak"
+var_auto_help: "Txantiloirik gabe: OwnFonts-ek letra bakoitzaren bi bertsio sortzen ditu tamainan, biraketan eta altueran aldaketa txikiekin, eta idaztean txandakatzen ditu, letra errepikatuak berdin-berdinak atera ez daitezen. Aldaeren txantiloian marraztutako letrek lehentasuna dute."
+r_var_amount: "Indarra"

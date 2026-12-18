@@ -506,3 +506,7 @@ page_n: "{n}ページ"
 page_empty: "試し書き欄にテキストを入力してください。"
 page_making: "ページを作成しています…"
 page_limit: "作成されるのは最初の50ページだけです。"
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "自動バリエーション"
+var_auto_help: "テンプレートなしで、各文字の大きさ・傾き・高さを少し変えた2つのバージョンを作り、入力時に交互に使うので、同じ文字が続いても同じ形になりません。バリエーション用テンプレートで描いた文字が優先されます。"
+r_var_amount: "強さ"

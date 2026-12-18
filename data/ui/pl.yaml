@@ -506,3 +506,7 @@ page_n: "Strona {n}"
 page_empty: "Wpisz tekst w testerze."
 page_making: "Tworzenie stron…"
 page_limit: "Tworzonych jest tylko pierwszych 50 stron."
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "Automatyczne warianty"
+var_auto_help: "Bez szablonu: OwnFonts tworzy dwie wersje każdej litery z drobnymi zmianami rozmiaru, obrotu i wysokości i przeplata je podczas pisania, aby powtarzające się litery nie były identyczne. Litery narysowane w szablonie wariantów mają pierwszeństwo."
+r_var_amount: "Siła"

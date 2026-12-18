@@ -516,3 +516,7 @@ page_n: "{n}페이지"
 page_empty: "글꼴 미리보기에 텍스트를 입력하세요."
 page_making: "페이지를 만드는 중…"
 page_limit: "처음 50페이지까지만 만들어집니다."
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "자동 변형"
+var_auto_help: "템플릿 없이도 OwnFonts가 각 글자의 크기, 기울기, 높이를 조금씩 바꾼 두 가지 버전을 만들고 입력할 때 번갈아 사용해, 반복되는 글자가 똑같이 보이지 않게 합니다. 변형 템플릿에 그린 글자가 우선합니다."
+r_var_amount: "강도"

@@ -393,6 +393,13 @@
                   </div>
                   <p class="form-text mb-0" id="edVarList"></p>
                 </div>
+                <hr class="my-3">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="edAutoVar">
+                  <label class="form-check-label" for="edAutoVar">{{ $t.var_auto }}</label>
+                </div>
+                <p class="form-text mt-0 mb-2">{{ $t.var_auto_help }}</p>
+                <div class="editor-range editor-narrow" data-key="autoVar" data-label="{{ $t.r_var_amount }}" data-min="5" data-max="100" data-value="50"></div>
                   </div>
                 </details>
                 </div>
@@ -551,6 +558,7 @@
     },
     cursive: { enabled: $('edCurOn').checked, overlap: +ranges.overlap.input.value },
     variants: { enabled: $('edVarOn').checked },
+    autoVariants: { enabled: $('edAutoVar').checked, amount: +ranges.autoVar.input.value },
     glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.scale !== 100)),
     effects: { ...Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value])), penStyle: $('edPenStyle').value }
   });
@@ -578,6 +586,8 @@
     $('edCurOn').checked = s.cursive?.enabled !== false;
     setRange('overlap', s.cursive?.overlap);
     $('edVarOn').checked = s.variants?.enabled !== false;
+    $('edAutoVar').checked = !!s.autoVariants?.enabled;
+    setRange('autoVar', s.autoVariants?.amount);
     for (const [k, key] of Object.entries(FX)) setRange(key, s.effects?.[k]);
     setPenStyle(s.effects?.penStyle);
     glyphAdj = {};
@@ -586,6 +596,7 @@
   };
   $('edAuto').addEventListener('change', schedule);
   $('edAutoKern').addEventListener('change', schedule);
+  $('edAutoVar').addEventListener('change', schedule);
   $('edReset').addEventListener('click', () => { apply(null); schedule(); });
   // Con efectos, la vista previa solo los aplica a las letras escritas: al
   // cambiar el texto hay que pedirla de nuevo

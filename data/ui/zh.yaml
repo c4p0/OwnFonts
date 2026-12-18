@@ -516,3 +516,7 @@ page_n: "第 {n} 页"
 page_empty: "请在试用框中输入文字。"
 page_making: "正在生成页面…"
 page_limit: "只生成前 50 页。"
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "自动变体"
+var_auto_help: "无需模板：OwnFonts 为每个字母生成两个在大小、倾斜和高度上略有不同的版本，并在输入时交替使用，让重复的字母看起来不完全相同。你在变体模板中画的字母优先。"
+r_var_amount: "强度"

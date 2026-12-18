@@ -506,3 +506,7 @@ page_n: "Rûpel {n}"
 page_empty: "Di ceribandinê de nivîsekê binivîse."
 page_making: "Rûpel têne çêkirin…"
 page_limit: "Tenê 50 rûpelên pêşîn têne çêkirin."
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "Guhertoyên xweber"
+var_auto_help: "Bê şablon: OwnFonts ji her tîpekê du guhertoyan bi guherînên biçûk ên mezinahî, zivirîn û bilindahiyê çêdike û dema nivîsandinê wan dide dû hev, da ku tîpên dubarebûyî wek hev dernekevin. Tîpên ku te di şablona guhertoyan de xêz kirine pêşîn in."
+r_var_amount: "Hêz"

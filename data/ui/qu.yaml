@@ -506,3 +506,7 @@ page_n: "Raphi {n}"
 page_empty: "Malliypi huk qillqata qillqay."
 page_making: "Raphikunata rurachkan…"
 page_limit: "Ñawpaq 50 raphikunallam ruwakun."
+# Variantes automáticas (editor, edit_font.py autoVariants)
+var_auto: "Kikinmanta rikchaykuna"
+var_auto_help: "Mana plantillayuq: OwnFonts sapa sanampamanta iskay rikchayta ruran, sayayninpi, muyuyninpi, hatun kayninpi as huch'uy t'ikraykunawan, qillqachkaptiykitaq tikran, kutipakuq sanampakuna ama kaqlla lluqsinanpaq. Rikchaykuna plantillapi siqisqayki sanampakunam ñawpaqta kanku."
+r_var_amount: "Kallpa"
