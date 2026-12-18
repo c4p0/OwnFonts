@@ -1454,22 +1454,29 @@
     ctx.closePath(); ctx.fill();
     penDirty = true;
   };
-  const penPoint = e => [...pos(e), penStylus && e.pressure > 0 ? e.pressure : 0.5];
+  // Presión real: algunos navegadores (Chrome en Linux/X11) informan la tableta como «mouse»;
+  // un ratón siempre da 0,5 con el botón pulsado, así que otro valor delata un lápiz
+  const hasPressure = e => e.pointerType === 'pen' || (e.pressure > 0 && e.pressure !== 0.5);
+  const penPoint = e => { if (hasPressure(e)) penStylus = true; return [...pos(e), e.pressure > 0 ? e.pressure : 0.5]; };
   const endStroke = () => {
     if (drawing && penPoints) drawPen(true);
     drawing = false; penPoints = penBefore = null;
   };
+  // Los botones encima del lienzo (pantalla completa) no dibujan ni capturan el puntero:
+  // con setPointerCapture el clic iba al lienzo y el botón no respondía con ratón
+  const onButton = e => e.target.closest?.('button');
   wrap.addEventListener('pointerdown', e => {
-    if (!glyphName || tool() === 'nodes') return;
+    if (!glyphName || tool() === 'nodes' || onButton(e)) return;
     drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId);
     if (tool() === 'erase') return stroke(last, last);
-    penStylus = e.pointerType === 'pen';
+    penStylus = false;
     penBefore = ctx.getImageData(0, 0, canvas.width, canvas.height);
     penPoints = [penPoint(e)];
     drawPen(false);
   });
   wrap.addEventListener('pointermove', e => {
     if (tool() === 'nodes') return;
+    if (e.pointerType === 'mouse' && !drawing && onButton(e)) return;
     if (e.pointerType === 'mouse') showBrush(pos(e, guides));
     if (!drawing) return;
     if (penPoints) {
