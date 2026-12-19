@@ -493,6 +493,8 @@ ver_download: "Deskargatu…"
 ver_download_label: "Deskargatu {name} bertsioa"
 st_dl_version: "«{name}» bertsioa {file} gisa deskargatu da"
 ed_show_changes: "Ikusi aldaketak"
+ed_show_glyph: "Erakutsi letra ere"
+ed_split: "Arrastatu esaldiaren eta letraren arteko tartea banatzeko"
 st_preview_orig: "Aurrebista zure aldaketarik gabe (jatorrizko letra-tipoa)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Ezezaguna"

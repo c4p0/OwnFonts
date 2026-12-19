@@ -493,6 +493,8 @@ ver_download: "Скачать…"
 ver_download_label: "Скачать версию {name}"
 st_dl_version: "Версия «{name}» скачана как {file}"
 ed_show_changes: "Показать изменения"
+ed_show_glyph: "Показывать и букву"
+ed_split: "Перетащите, чтобы распределить место между фразой и буквой"
 st_preview_orig: "Предпросмотр без ваших изменений (исходный шрифт)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Неизвестный"

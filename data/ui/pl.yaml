@@ -483,6 +483,8 @@ ver_download: "Pobierz…"
 ver_download_label: "Pobierz wersję {name}"
 st_dl_version: "Pobrano wersję „{name}” jako {file}"
 ed_show_changes: "Pokaż zmiany"
+ed_show_glyph: "Pokaż też literę"
+ed_split: "Przeciągnij, aby podzielić miejsce między zdanie i literę"
 st_preview_orig: "Podgląd bez twoich zmian (oryginalny krój)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Nieznany"

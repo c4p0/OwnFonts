@@ -483,6 +483,8 @@ ver_download: "Herunterladen…"
 ver_download_label: "Version {name} herunterladen"
 st_dl_version: "Version „{name}“ als {file} heruntergeladen"
 ed_show_changes: "Änderungen zeigen"
+ed_show_glyph: "Auch den Buchstaben zeigen"
+ed_split: "Ziehen, um den Platz zwischen Satz und Buchstabe aufzuteilen"
 st_preview_orig: "Vorschau ohne deine Änderungen (Originalschrift)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Unbekannt"

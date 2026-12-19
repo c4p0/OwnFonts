@@ -483,6 +483,8 @@ ver_download: "ダウンロード…"
 ver_download_label: "バージョン {name} をダウンロード"
 st_dl_version: "バージョン「{name}」を {file} としてダウンロードしました"
 ed_show_changes: "変更を表示"
+ed_show_glyph: "文字も表示"
+ed_split: "ドラッグして文と文字の表示領域を分けます"
 st_preview_orig: "変更前のプレビュー（元のフォント）"
 # Publicar sin sesión («Desconocido»)
 anon_author: "不明"

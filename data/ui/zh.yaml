@@ -493,6 +493,8 @@ ver_download: "下载…"
 ver_download_label: "下载版本 {name}"
 st_dl_version: "版本「{name}」已下载为 {file}"
 ed_show_changes: "显示更改"
+ed_show_glyph: "同时显示字母"
+ed_split: "拖动以分配句子和字母之间的空间"
 st_preview_orig: "预览未含你的更改（原始字体）"
 # Publicar sin sesión («Desconocido»)
 anon_author: "未知"

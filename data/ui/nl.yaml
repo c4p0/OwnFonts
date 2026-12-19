@@ -483,6 +483,8 @@ ver_download: "Downloaden…"
 ver_download_label: "Versie {name} downloaden"
 st_dl_version: "Versie ‘{name}’ gedownload als {file}"
 ed_show_changes: "Wijzigingen tonen"
+ed_show_glyph: "Ook de letter tonen"
+ed_split: "Sleep om de ruimte tussen de zin en de letter te verdelen"
 st_preview_orig: "Voorbeeld zonder je wijzigingen (oorspronkelijk lettertype)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Onbekend"

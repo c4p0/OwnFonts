@@ -493,6 +493,8 @@ ver_download: "Descargar…"
 ver_download_label: "Descargar a versión {name}"
 st_dl_version: "Versión «{name}» descargada como {file}"
 ed_show_changes: "Ver cambios"
+ed_show_glyph: "Ver tamén a letra"
+ed_split: "Arrastra para repartir o espazo entre a frase e a letra"
 st_preview_orig: "Vista previa sen os teus cambios (fonte orixinal)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Descoñecido"

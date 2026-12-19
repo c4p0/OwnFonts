@@ -483,6 +483,8 @@ ver_download: "Baixa…"
 ver_download_label: "Baixa la versió {name}"
 st_dl_version: "Versió «{name}» baixada com a {file}"
 ed_show_changes: "Mostra els canvis"
+ed_show_glyph: "Mostra també la lletra"
+ed_split: "Arrossega per repartir l'espai entre la frase i la lletra"
 st_preview_orig: "Previsualització sense els teus canvis (font original)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Desconegut"

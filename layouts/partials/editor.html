@@ -46,6 +46,11 @@
                    Básicas: Espaciado y Guardar; «Más opciones»: Letras, Efectos y Añadir -->
               <div class="editor-workspace editor-viewers" id="edWork">
                 <div class="editor-stage" id="edStage">
+                  <!-- Ver la letra junto a la frase en cualquier pestaña (se recuerda) -->
+                  <div class="form-check form-switch editor-showfx editor-both-switch" id="edBothBox" hidden>
+                    <input class="form-check-input" type="checkbox" role="switch" id="edBoth">
+                    <label class="form-check-label" for="edBoth">{{ $t.ed_show_glyph }}</label>
+                  </div>
                   <div class="editor-text" id="edTextCol">
                   <button type="button" class="editor-full-btn" id="edFullText" aria-pressed="false" aria-label="{{ $t.gl_full }}" title="{{ $t.gl_full }}" data-on="{{ $t.gl_full }}" data-off="{{ $t.gl_full_exit }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="editor-full-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="editor-full-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
                   <div class="form-check form-switch editor-showfx">
@@ -59,7 +64,9 @@
                     <button type="button" class="btn btn-sm btn-outline-primary ms-auto" id="edRefresh">{{ $t.ed_refresh }}</button>
                   </div>
                   </div>
-                  <!-- Visor de la letra: solo en la pestaña «Letras» -->
+                  <!-- Separador que reparte el alto entre la frase y la letra (con ambos visores) -->
+                  <div class="editor-split" id="edSplit" role="separator" aria-orientation="horizontal" aria-label="{{ $t.ed_split }}" title="{{ $t.ed_split }}" tabindex="0" hidden></div>
+                  <!-- Visor de la letra: en la pestaña «Letras» o, con «Ver también la letra», en todas -->
                   <div class="editor-stage-glyph" id="edStageGlyph" hidden>
                   <div class="editor-canvas-wrap" id="edCanvasWrap">
                     <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
@@ -1203,10 +1210,55 @@
   const tabs = [...document.querySelectorAll('#editor .editor-tab')];
   // El visor de la letra solo se ve en «Letras»
   let active = 'spacing';
+  // Ambos visores (frase arriba, letra abajo) con un separador que se arrastra
+  // para repartir el alto; la elección y el reparto se recuerdan
+  const BOTH_KEY = 'ownfonts-editor-both', SPLIT_KEY = 'ownfonts-editor-split';
+  let both = false, split = 0.45;
+  try { both = localStorage.getItem(BOTH_KEY) === '1'; split = +localStorage.getItem(SPLIT_KEY) || 0.45; } catch (e) { /* sin localStorage */ }
   function updateStage() {
     const glyph = glyphUI && active === 'glyphs';
-    $('edStageGlyph').hidden = !glyph;
+    const showBoth = glyphUI && both;
+    $('edBothBox').hidden = !glyphUI;
+    $('edBoth').checked = both;
+    $('edStageGlyph').hidden = !(glyph || showBoth);
+    $('edSplit').hidden = !showBoth;
     $('edWork').classList.toggle('is-glyph', glyph);
+    $('edWork').classList.toggle('is-both', showBoth);
+    if (showBoth) fitSplit();
+  }
+  function fitSplit() {
+    const work = $('edWork');
+    if (!work.classList.contains('is-both')) return;
+    const h = $('edStage').clientHeight - $('edBothBox').offsetHeight - 24;
+    const textH = Math.round(Math.min(Math.max(h * split, 90), h - 120));
+    work.style.setProperty('--ed-text-h', `${textH}px`);
+    // El lienzo (cuadrado) cabe en el alto que le queda
+    requestAnimationFrame(() => work.style.setProperty('--ed-glyph-max', `${Math.max(80, $('edStageGlyph').clientHeight - 4)}px`));
+  }
+  $('edBoth').addEventListener('change', () => {
+    both = $('edBoth').checked;
+    try { localStorage.setItem(BOTH_KEY, both ? '1' : '0'); } catch (e) { /* sin localStorage */ }
+    updateStage();
+  });
+  {
+    const sp = $('edSplit');
+    const setSplit = v => {
+      split = Math.min(0.85, Math.max(0.12, v));
+      fitSplit();
+      try { localStorage.setItem(SPLIT_KEY, split.toFixed(3)); } catch (e) { /* sin localStorage */ }
+    };
+    sp.addEventListener('pointerdown', e => { e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add('is-drag'); });
+    sp.addEventListener('pointermove', e => {
+      if (!sp.hasPointerCapture(e.pointerId)) return;
+      const r = $('edTextCol').getBoundingClientRect(), h = $('edStage').clientHeight - $('edBothBox').offsetHeight - 24;
+      setSplit((e.clientY - r.top) / h);
+    });
+    for (const ev of ['pointerup', 'pointercancel']) sp.addEventListener(ev, () => sp.classList.remove('is-drag'));
+    sp.addEventListener('keydown', e => {
+      const d = { ArrowUp: -0.05, ArrowDown: 0.05 }[e.key];
+      if (d) { e.preventDefault(); setSplit(split + d); }
+    });
+    if (window.ResizeObserver) new ResizeObserver(fitSplit).observe($('edStage'));
   }
   // Pantalla completa de toda el área de trabajo (vista previa o lienzo grande y
   // las herramientas al lado); se mantiene al cambiar de pestaña. Hay un botón en

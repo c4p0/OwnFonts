@@ -483,6 +483,8 @@ ver_download: "Download…"
 ver_download_label: "Download version {name}"
 st_dl_version: "Version “{name}” downloaded as {file}"
 ed_show_changes: "Show changes"
+ed_show_glyph: "Also show the letter"
+ed_split: "Drag to share the space between the sentence and the letter"
 st_preview_orig: "Preview without your changes (original font)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Unknown"

@@ -1681,3 +1681,85 @@ $fill-sq: #8e3bc4;
   // En el teléfono la vista previa queda arriba y las herramientas debajo
   .editor-workspace.is-full:not(.is-glyph) .editor-stage { height: 45vh; }
 }
+
+// ---------- Editor: frase y letra a la vez («Ver también la letra») ----------
+// La vista ocupa el alto de la ventana; la frase arriba (alto --ed-text-h, que
+// fija el separador) y la letra abajo, con el lienzo del tamaño que quepa
+// (--ed-glyph-max). Con id para ganar a las reglas que esconden la frase en «Letras».
+.editor-both-switch { margin-bottom: 4px; }
+
+.editor-split {
+  flex: 0 0 auto;
+  height: 14px;
+  margin: 2px 0;
+  cursor: row-resize;
+  touch-action: none;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    border-top: 1px solid $border-color;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    width: 44px;
+    height: 8px;
+    margin-left: -22px;
+    border-radius: 4px;
+    background: #c9c2e0;
+  }
+
+  &:hover::after, &:focus-visible::after, &.is-drag::after { background: $color-primary; }
+  &:focus-visible { outline: none; }
+}
+
+#edWork.is-both {
+  .editor-stage {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--ed-top, 90px) - 8px);
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .editor-text {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 var(--ed-text-h, 45%);
+    min-height: 0;
+
+    .editor-preview {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 40px;
+    }
+  }
+
+  .editor-stage-glyph:not([hidden]) {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: 0;
+
+    .editor-canvas-wrap,
+    .editor-canvas-wrap.is-nodes {
+      max-width: unquote("min(100%, var(--ed-glyph-max, 300px))");
+    }
+  }
+
+  .editor-guide-legend { display: none; }
+
+  &.is-full .editor-stage { height: calc(100vh - 24px); }
+}
+
+@media (max-width: 991.98px) {
+  #edWork.is-both:not(.is-full) .editor-stage { height: 62vh; }
+  #edWork.is-both.is-full .editor-stage { height: 68vh; }
+}

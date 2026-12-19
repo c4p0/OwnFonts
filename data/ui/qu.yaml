@@ -483,6 +483,8 @@ ver_download: "Uraykachiy…"
 ver_download_label: "{name} versionta uraykachiy"
 st_dl_version: "«{name}» version {file} hina uraykachisqa"
 ed_show_changes: "Tikraykunata rikuchiy"
+ed_show_glyph: "Letratapas qhaway"
+ed_split: "Aysay frasewan letrawan chawpipi espaciota rakinaykipaq"
 st_preview_orig: "Tikraykikuna mana kaq qhawarina (ñawpaq qillqa laya)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Mana riqsisqa"

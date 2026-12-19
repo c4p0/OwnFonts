@@ -493,6 +493,8 @@ ver_download: "Λήψη…"
 ver_download_label: "Λήψη της έκδοσης {name}"
 st_dl_version: "Η έκδοση «{name}» κατέβηκε ως {file}"
 ed_show_changes: "Εμφάνιση αλλαγών"
+ed_show_glyph: "Εμφάνιση και του γράμματος"
+ed_split: "Σύρετε για να μοιράσετε τον χώρο ανάμεσα στη φράση και το γράμμα"
 st_preview_orig: "Προεπισκόπηση χωρίς τις αλλαγές σας (αρχική γραμματοσειρά)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Άγνωστος"

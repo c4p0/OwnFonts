@@ -493,6 +493,8 @@ ver_download: "Télécharger…"
 ver_download_label: "Télécharger la version {name}"
 st_dl_version: "Version « {name} » téléchargée sous {file}"
 ed_show_changes: "Voir les modifications"
+ed_show_glyph: "Afficher aussi la lettre"
+ed_split: "Faites glisser pour répartir l'espace entre la phrase et la lettre"
 st_preview_orig: "Aperçu sans vos modifications (police d’origine)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Inconnu"

@@ -483,6 +483,8 @@ ver_download: "Daxe…"
 ver_download_label: "Guhertoya {name} daxe"
 st_dl_version: "Guhertoya “{name}” wekî {file} hat daxistin"
 ed_show_changes: "Guhertinan nîşan bide"
+ed_show_glyph: "Tîpê jî nîşan bide"
+ed_split: "Bikişîne da ku cih di navbera hevokê û tîpê de parve bikî"
 st_preview_orig: "Pêşdîtin bê guhertinên te (fonta orîjînal)"
 # Publicar sin sesión («Desconocido»)
 anon_author: "Nenas"
