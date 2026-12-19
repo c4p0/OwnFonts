@@ -72,6 +72,7 @@
                     <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
                     <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
                     <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
+                    <button type="button" class="btn btn-sm btn-primary editor-apply-float" id="edApplyFloat" hidden>{{ $t.gl_apply }}</button>
                     <button type="button" class="editor-full-btn" id="edFull" aria-pressed="false" aria-label="{{ $t.gl_full }}" title="{{ $t.gl_full }}" data-on="{{ $t.gl_full }}" data-off="{{ $t.gl_full_exit }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="editor-full-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="editor-full-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
                   </div>
                   <!-- Las mismas guías que la plantilla y su ejemplo (partials/fill-guide.html) -->
@@ -228,6 +229,10 @@
                       <label class="btn btn-outline-primary" for="edTip{{ $k }}">{{ index $t (printf "gl_tip_%s" $k) }}</label>
 {{- end }}
                     </div>
+                    <div class="editor-btn-row mb-2" id="edPenUndoBox">
+                      <button type="button" class="btn btn-sm btn-outline-primary" id="edPenUndo" title="Ctrl+Z" disabled>{{ $t.gl_undo }}</button>
+                      <button type="button" class="btn btn-sm btn-outline-primary" id="edPenRedo" title="Ctrl+Shift+Z" disabled>{{ $t.gl_redo }}</button>
+                    </div>
                     <div class="editor-range editor-glyph-range" id="edBrushBox" data-key="gBrush" data-label="{{ $t.gl_brush }}" data-min="5" data-max="80" data-value="25"></div>
                     <div id="edNodesBox" style="display:none">
                       <div class="editor-btn-row">
@@ -253,6 +258,7 @@
                       <button type="button" class="btn btn-sm btn-link text-danger" id="edGlyphClear">{{ $t.gl_clear }}</button>
                     </div>
                     <p class="form-text editor-nodes-tip editor-touch-only mt-2 mb-0" id="edNodesTip" style="display:none">{{ $t.gl_nodes_desktop }}</p>
+                    <button type="button" class="btn btn-sm btn-link px-0 mt-2" id="edGlyphFx">{{ $t.fx_this_glyph }}</button>
                     <details class="editor-sec editor-sec-sm mt-2" data-sec="glyphpos" id="edPosBox">
                       <summary>{{ $t.gl_pos }} <span class="editor-sec-val" id="edPosVal"></span></summary>
                       <div class="editor-sec-body">
@@ -261,6 +267,7 @@
                         <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="25" data-max="300" data-value="100"></div>
                         <div class="editor-range editor-glyph-range" data-key="gSx" data-label="{{ $t.gl_sx }}" data-min="30" data-max="250" data-value="100"></div>
                         <div class="editor-range editor-glyph-range" data-key="gSy" data-label="{{ $t.gl_sy }}" data-min="30" data-max="250" data-value="100"></div>
+                        <div class="editor-range editor-glyph-range" data-key="gRot" data-label="{{ $t.gl_rot }}" data-min="-180" data-max="180" data-value="0"></div>
                         <p class="form-text mt-2 mb-1"><strong>{{ $t.gl_margins }}</strong> · {{ $t.gl_margins_help }}</p>
                         <div class="editor-range editor-glyph-range" data-key="gLsb" data-label="{{ $t.gl_lsb }}" data-min="-300" data-max="300" data-step="5" data-value="0"></div>
                         <div class="editor-range editor-glyph-range" data-key="gRsb" data-label="{{ $t.gl_rsb }}" data-min="-300" data-max="300" data-step="5" data-value="0"></div>
@@ -282,6 +289,16 @@
                 <div class="editor-flat" id="edFxBox">
                   <div class="editor-sec-body">
                 <p class="form-text mt-0">{{ $t.fx_intro }}</p>
+                <!-- A toda la fuente o solo a la letra que se edita (en vez de los de la fuente) -->
+                <div id="edFxScopeBox" class="mb-3" hidden>
+                  <div class="btn-group btn-group-sm editor-tips" role="group" aria-label="{{ $t.fx_scope }}">
+                    <input type="radio" class="btn-check" name="edFxScope" id="edFxScopeFont" value="font" checked>
+                    <label class="btn btn-outline-primary" for="edFxScopeFont">{{ $t.fx_scope_font }}</label>
+                    <input type="radio" class="btn-check" name="edFxScope" id="edFxScopeGlyph" value="glyph">
+                    <label class="btn btn-outline-primary" for="edFxScopeGlyph" id="edFxScopeGlyphLbl"></label>
+                  </div>
+                  <p class="form-text mt-1 mb-0" id="edFxScopeNote" aria-live="polite"></p>
+                </div>
                 <div class="row g-4">
                   <div class="col-lg-6">
                     <div class="editor-range" data-key="fxWeight" data-label="{{ $t.fx_weight }}" data-min="-20" data-max="80" data-step="2" data-value="0"></div>
@@ -609,8 +626,9 @@
     cursive: { enabled: $('edCurOn').checked, overlap: +ranges.overlap.input.value },
     variants: { enabled: $('edVarOn').checked },
     autoVariants: { enabled: $('edAutoVar').checked, amount: +ranges.autoVar.input.value },
-    glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.dx || v.lsb || v.rsb || v.scale !== 100 || (v.sx ?? 100) !== 100 || (v.sy ?? 100) !== 100)),
-    effects: { ...Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value])), penStyle: $('edPenStyle').value }
+    glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.dx || v.rot || v.lsb || v.rsb || v.scale !== 100 || (v.sx ?? 100) !== 100 || (v.sy ?? 100) !== 100)),
+    effects: fxGlobal || fxFromUI(),
+    glyphEffects: glyphFx
   });
   // Sin ajustes guardados: espaciado automático solo en las fuentes de OwnFonts
   // (todas sus letras miden lo mismo); una fuente subida ya trae su espaciado
@@ -638,8 +656,11 @@
     $('edVarOn').checked = s.variants?.enabled !== false;
     $('edAutoVar').checked = !!s.autoVariants?.enabled;
     setRange('autoVar', s.autoVariants?.amount);
-    for (const [k, key] of Object.entries(FX)) setRange(key, s.effects?.[k]);
-    setPenStyle(s.effects?.penStyle);
+    $('edFxScopeFont').checked = true;
+    fxToUI(s.effects);
+    fxGlobal = fxFromUI();
+    glyphFx = {};
+    for (const [k, v] of Object.entries(s.glyphEffects || {})) if (v && typeof v === 'object') glyphFx[k] = v;
     glyphAdj = {};
     for (const [k, v] of Object.entries(s.glyphs || {})) glyphAdj[k] = { ...NO_ADJ, ...Object.fromEntries(Object.keys(NO_ADJ).map(a => [a, +v[a] || NO_ADJ[a]])) };
     showGlyphAdj();
@@ -648,13 +669,51 @@
   $('edAutoKern').addEventListener('change', schedule);
   $('edAutoVar').addEventListener('change', schedule);
   $('edReset').addEventListener('click', () => { apply(null); schedule(); });
+  // Efectos por letra: con «Solo la letra…» los mismos controles editan los
+  // efectos propios de la letra elegida en «Letras» (glyphFx[glifo]), que
+  // sustituyen a los de la fuente en esa letra y sus acentuadas
+  let fxGlobal = null;      // efectos de la fuente (settings.effects)
+  let glyphFx = {};         // { glifo: efectos propios } (settings.glyphEffects)
+  function fxFromUI() {
+    return { ...Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value])), penStyle: $('edPenStyle').value };
+  }
+  function fxToUI(v) {
+    for (const [k, key] of Object.entries(FX)) setRange(key, v?.[k] ?? ranges[key].input.dataset.default);
+    setPenStyle(v?.penStyle);
+  }
+  const fxGlyph = () => (glyphUI && glyphName ? glyphName : null);
+  const fxScope = () => ($('edFxScopeGlyph').checked && fxGlyph() ? 'glyph' : 'font');
+  function fxStore() {
+    if (fxScope() === 'glyph') glyphFx[fxGlyph()] = fxFromUI();
+    else fxGlobal = fxFromUI();
+    fxScopeUI();
+  }
+  function fxScopeUI() {
+    const name = fxGlyph();
+    $('edFxScopeBox').hidden = !name;
+    if (!name) $('edFxScopeFont').checked = true;
+    const ch = name ? ($('edGlyph').selectedOptions[0]?.dataset.char || name) : '';
+    $('edFxScopeGlyphLbl').textContent = tf('fx_scope_glyph', { char: ch });
+    const others = Object.keys(glyphFx).length;
+    $('edFxScopeNote').textContent = fxScope() === 'glyph'
+      ? tf(glyphFx[name] ? 'fx_glyph_own' : 'fx_glyph_inherit', { char: ch })
+      : (others ? tf('fx_font_except', { n: others }) : '');
+    $('edFxReset').textContent = tf(fxScope() === 'glyph' ? 'fx_reset_glyph' : 'fx_reset');
+  }
+  function fxLoadUI() {
+    const name = fxGlyph();
+    fxToUI(fxScope() === 'glyph' ? (glyphFx[name] || fxGlobal) : fxGlobal);
+    fxScopeUI();
+  }
+  document.querySelectorAll('input[name="edFxScope"]').forEach(r => r.addEventListener('change', fxLoadUI));
   // Con efectos, la vista previa solo los aplica a las letras escritas: al
   // cambiar el texto hay que pedirla de nuevo
-  const fxActive = () => Object.values(FX).some(key => ranges[key].input.value !== ranges[key].input.dataset.default);
+  const fxActive = () => Object.keys(glyphFx).length > 0 || Object.values(FX).some(key => ranges[key].input.value !== ranges[key].input.dataset.default);
   $('edPreview').addEventListener('input', () => { if (fxActive() && showFx) schedule(true); });
   $('edFxReset').addEventListener('click', () => {
-    for (const key of Object.values(FX)) setRange(key, ranges[key].input.dataset.default);
-    setPenStyle();
+    if (fxScope() === 'glyph') delete glyphFx[glyphName];   // vuelve a los de la fuente
+    else { fxToUI(null); fxGlobal = fxFromUI(); }
+    fxLoadUI();
     schedule();
   });
   // Pluma: el ángulo solo cuenta con punta ancha; cada estilo dice qué hace
@@ -668,8 +727,10 @@
     setPenStyle($('edPenStyle').value);
     // Elegir un estilo con la intensidad en 0 no haría nada: se pone una media
     if (ranges.fxPen.input.value === '0') setRange('fxPen', 60);
+    fxStore();
     schedule();
   });
+  for (const key of Object.values(FX)) ranges[key].input.addEventListener('input', () => fxStore());
   setPenStyle();
   $('edSize').addEventListener('input', () => { $('edPreview').style.fontSize = `${$('edSize').value}px`; });
   $('edPreview').style.fontSize = `${$('edSize').value}px`;
@@ -1148,8 +1209,8 @@
   // Ajuste por letra: subir/bajar (dy), izquierda/derecha (dx), tamaño (%) y
   // ancho y alto (sx, sy: estirar o comprimir, %) y márgenes izquierdo/derecho
   // (lsb, rsb: se suman a su espacio a cada lado)
-  const NO_ADJ = { dy: 0, dx: 0, scale: 100, sx: 100, sy: 100, lsb: 0, rsb: 0 };
-  const ADJ_KEYS = { dy: 'gDy', dx: 'gDx', scale: 'gScale', sx: 'gSx', sy: 'gSy', lsb: 'gLsb', rsb: 'gRsb' };
+  const NO_ADJ = { dy: 0, dx: 0, scale: 100, sx: 100, sy: 100, rot: 0, lsb: 0, rsb: 0 };
+  const ADJ_KEYS = { dy: 'gDy', dx: 'gDx', scale: 'gScale', sx: 'gSx', sy: 'gSy', rot: 'gRot', lsb: 'gLsb', rsb: 'gRsb' };
   function showGlyphAdj() {
     const v = { ...NO_ADJ, ...glyphAdj[glyphName] };
     for (const [a, key] of Object.entries(ADJ_KEYS)) setRange(key, v[a]);
@@ -1163,6 +1224,7 @@
     if (v.dy || v.dx) parts.push(`${sg(v.dx)}, ${sg(v.dy)}`);
     if (v.scale !== 100) parts.push(`${v.scale} %`);
     if (v.sx !== 100 || v.sy !== 100) parts.push(`${v.sx}×${v.sy} %`);
+    if (v.rot) parts.push(`${v.rot}°`);
     if (v.lsb || v.rsb) parts.push(`|${sg(v.lsb)} ${sg(v.rsb)}|`);
     $('edPosVal').textContent = parts.join(' · ');
   }
@@ -1179,7 +1241,7 @@
   // Muestra el ajuste sobre la letra igual que lo aplica el servidor: escala desde
   // el centro horizontal de la letra y la línea base, y luego la mueve.
   // Las guías quedan fijas, así se ve el cambio respecto de la línea base.
-  let bboxCx = 250, bboxW = 0;
+  let bboxCx = 250, bboxW = 0, bboxCy = 250;
   function showAdjust() {
     const dy = +ranges.gDy.input.value, dx = +ranges.gDx.input.value, s = +ranges.gScale.input.value / 100;
     const sx = s * +ranges.gSx.input.value / 100, sy = s * +ranges.gSy.input.value / 100;
@@ -1189,7 +1251,10 @@
       el.style.transformOrigin = `${(bboxCx - box[0]) / w * 100}% ${box[3] / h * 100}%`;
       // Al estirar a lo ancho el servidor corre la letra media diferencia para conservar su margen izquierdo
       const tx = dx + bboxW * (sx - s) / 2;
-      el.style.transform = tx || dy || sx !== 1 || sy !== 1 ? `translate(${tx / w * 100}%, ${-dy / h * 100}%) scale(${sx}, ${sy})` : '';
+      // Giro en torno al centro de la letra ya escalada (a cy·sy sobre la línea base)
+      const rot = +ranges.gRot.input.value, c = bboxCy * sy / h * 100;
+      const turn = rot ? ` translate(0, ${-c}%) rotate(${-rot}deg) translate(0, ${c}%)` : '';
+      el.style.transform = tx || dy || rot || sx !== 1 || sy !== 1 ? `translate(${tx / w * 100}%, ${-dy / h * 100}%)${turn} scale(${sx}, ${sy})` : '';
     }
   }
 
@@ -1197,6 +1262,7 @@
   function showGlyphUI(on) {
     $('edGlyphBox').style.display = $('edGlyphBox2').style.display = $('edGlyphView').style.display = on ? '' : 'none';
     glyphUI = on;
+    fxScopeUI();
     $('edTab-glyphs').classList.toggle('is-off', !on);
     // «Letras» se recuerda aunque la fuente tarde en cargar sus letras
     showPane(ui.pane);
@@ -1225,6 +1291,7 @@
     $('edWork').classList.toggle('is-glyph', glyph);
     $('edWork').classList.toggle('is-both', showBoth);
     if (showBoth) fitSplit();
+    applyFloatUI();
   }
   function fitSplit() {
     const work = $('edWork');
@@ -1235,6 +1302,18 @@
     // El lienzo (cuadrado) cabe en el alto que le queda
     requestAnimationFrame(() => work.style.setProperty('--ed-glyph-max', `${Math.max(80, $('edStageGlyph').clientHeight - 4)}px`));
   }
+  // Dibujo sin aplicar visto desde otra pestaña (o en pantalla completa sin las
+  // herramientas de «Letras»): un «Aplicar dibujo» sobre el lienzo, si no se perdía
+  function applyFloatUI() {
+    $('edApplyFloat').hidden = !((penDirty || nodesDirty) && glyphName && active !== 'glyphs');
+  }
+  $('edApplyFloat').addEventListener('click', () => { $('edGlyphApply').click(); });
+  $('edGlyphFx').addEventListener('click', () => {
+    $('edFxScopeGlyph').checked = true;
+    showPane('fx');
+    fxLoadUI();
+  });
+  for (const ev of ['pointerup', 'click']) $('edWork').addEventListener(ev, () => requestAnimationFrame(applyFloatUI));
   $('edBoth').addEventListener('change', () => {
     both = $('edBoth').checked;
     try { localStorage.setItem(BOTH_KEY, both ? '1' : '0'); } catch (e) { /* sin localStorage */ }
@@ -1399,7 +1478,7 @@
     const on = tool() === 'nodes';
     nodesSvg.style.display = on ? '' : 'none';
     canvas.style.visibility = on ? 'hidden' : '';
-    $('edBrushBox').style.display = on ? 'none' : '';
+    $('edBrushBox').style.display = $('edPenUndoBox').style.display = on ? 'none' : '';
     $('edTipBox').style.display = tool() === 'pen' ? '' : 'none';
     $('edNodesBox').style.display = $('edNodesHelp').style.display = $('edNodesTip').style.display = on ? '' : 'none';
     $('edCanvasWrap').classList.toggle('is-nodes', on);
@@ -1432,6 +1511,8 @@
   async function showGlyph() {
     const opt = $('edGlyph').selectedOptions[0];
     glyphName = opt?.value || null;
+    resetUndo();
+    fxLoadUI();
     if (!opt?.dataset.new) newGlyph = newGlyph && newGlyph.name === glyphName ? newGlyph : null;
     showGlyphAdj();
     blank();
@@ -1443,7 +1524,7 @@
     if (newGlyph) {
       setRange('gWidth', ranges.gWidth.input.value === ranges.gWidth.input.dataset.default ? defaultWidth : ranges.gWidth.input.value);
       box = Object.assign([...(box || DEFAULT_BOX)], { width: +ranges.gWidth.input.value });
-      bboxCx = box.width / 2; bboxW = 0;
+      bboxCx = box.width / 2; bboxW = 0; bboxCy = 250;
       showAdjust();
       drawGuides();
       nodes.load([], box, box.width);
@@ -1462,6 +1543,7 @@
     if (isAdded(glyphName)) setRange('gWidth', g.width);
     bboxCx = g.bbox ? (g.bbox[0] + g.bbox[2]) / 2 : g.width / 2;
     bboxW = g.bbox ? g.bbox[2] - g.bbox[0] : 0;
+    bboxCy = g.bbox ? (g.bbox[1] + g.bbox[3]) / 2 : 250;
     showAdjust();
     const k = g.canvas / (box[2] - box[0]);
     ctx.save();
@@ -1650,12 +1732,48 @@
     }
     drawing = false; penStroke = penBefore = null;
   };
+  // Deshacer/rehacer trazos de lápiz y borrador (Ctrl+Z, Ctrl+Mayús+Z o Ctrl+Y):
+  // una copia del lienzo antes de cada trazo; al cambiar de letra se vacía
+  const UNDO_MAX = 40;
+  let undoStack = [], redoStack = [];
+  const snap = () => ctx.getImageData(0, 0, canvas.width, canvas.height);
+  function undoButtons() {
+    $('edPenUndo').disabled = !undoStack.length;
+    $('edPenRedo').disabled = !redoStack.length;
+  }
+  function pushUndo(img) {
+    undoStack.push(img || snap());
+    if (undoStack.length > UNDO_MAX) undoStack.shift();
+    redoStack = [];
+    undoButtons();
+  }
+  function resetUndo() { undoStack = []; redoStack = []; undoButtons(); }
+  function undoPen(redo) {
+    const from = redo ? redoStack : undoStack, to = redo ? undoStack : redoStack;
+    if (!from.length || drawing) return;
+    to.push(snap());
+    ctx.putImageData(from.pop(), 0, 0);
+    penDirty = true;
+    undoButtons();
+    applyFloatUI();
+  }
+  $('edPenUndo').addEventListener('click', () => undoPen(false));
+  $('edPenRedo').addEventListener('click', () => undoPen(true));
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || $('edStageGlyph').hidden || tool() === 'nodes') return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const k = e.key.toLowerCase();
+    if (k !== 'z' && k !== 'y') return;
+    e.preventDefault();
+    undoPen(k === 'y' || e.shiftKey);
+  });
   // Los botones encima del lienzo (pantalla completa) no dibujan ni capturan el puntero:
   // con setPointerCapture el clic iba al lienzo y el botón no respondía con ratón
   const onButton = e => e.target.closest?.('button');
   wrap.addEventListener('pointerdown', e => {
     if (!glyphName || tool() === 'nodes' || onButton(e)) return;
     drawing = true; last = pos(e); wrap.setPointerCapture(e.pointerId);
+    pushUndo();
     if (tool() === 'erase') return stroke(last, last);
     penStylus = false; penP = penXY = null;
     penBefore = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -1677,6 +1795,7 @@
   for (const ev of ['pointerup', 'pointercancel']) wrap.addEventListener(ev, endStroke);
   $('edGlyphClear').addEventListener('click', () => {
     if (tool() === 'nodes') return nodes.clear();
+    pushUndo();
     blank();
     penDirty = true;
   });
@@ -1710,6 +1829,7 @@
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.success) return gStatus(data.error || tf('st_file_fail'), true);
     penDirty = nodesDirty = false;
+    applyFloatUI();
     doc.drawn = data.drawn; doc.replaced = data.replaced; doc.added = data.added || [];
     gStatus(tf('gl_saved'));
     preview();

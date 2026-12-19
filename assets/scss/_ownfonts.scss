@@ -1763,3 +1763,13 @@ $fill-sq: #8e3bc4;
   #edWork.is-both:not(.is-full) .editor-stage { height: 62vh; }
   #edWork.is-both.is-full .editor-stage { height: 68vh; }
 }
+
+// «Aplicar dibujo» sobre el lienzo cuando hay trazos sin aplicar fuera de «Letras»
+.editor-apply-float {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 3;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}

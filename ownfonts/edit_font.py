@@ -24,7 +24,8 @@ Ajustes (todos opcionales; unidades de la fuente, em = 1000 en OwnFonts):
   "cursive": {"enabled": true, "overlap": 10},          # con cursiva.sfd
   "variants": {"enabled": true},                         # con variantes.sfd
   "autoVariants": {"enabled": true, "amount": 50},       # variantes sin plantilla (0-100)
-  "glyphs": {"g": {"dy": -20, "scale": 105, "sx": 90, "sy": 110, "dx": 0, "lsb": 10, "rsb": -5}},  # por glifo: subir/bajar, tamaño, ancho y alto (%), izq./der. y márgenes
+  "glyphs": {"g": {"dy": -20, "scale": 105, "sx": 90, "sy": 110, "rot": 5, "dx": 0, "lsb": 10, "rsb": -5}},  # por glifo: subir/bajar, tamaño, ancho y alto (%), giro, izq./der. y márgenes
+  "glyphEffects": {"g": {"weight": 10, "penStyle": "gota", "pen": 60}},  # efectos propios de una letra (en vez de los de la fuente)
   "effects": {"weight": 0, "width": 100, "slant": 0,     # efectos de estilo sobre toda la fuente
               "smooth": 0, "jitter": 0, "outline": 0, "grid": 0,
               "pen": 0, "penStyle": "pincel", "penAngle": 35},
@@ -59,7 +60,8 @@ Editor de nodos: drawn=<carpeta> también admite <glifo>.json con los contornos
 _added.json con las letras añadidas que la fuente no tenía ({glifo: {code, width}}).
 Las variantes (glifos a.alt1, a.alt2… de la plantilla de variantes) se alternan
 al escribir con la función calt: tras una letra normal va la versión 1, tras la
-1 la 2 y tras la 2 otra vez la normal, así una letra repetida no sale igual.
+1 la 2 y tras la 2 otra vez la normal, así una letra repetida no sale igual. Al
+empezar palabra la versión depende de la última letra de la palabra anterior.
 Las acentuadas reciben las mismas versiones (se componen con la letra nueva).
 Variantes automáticas (autoVariants): sin plantilla, cada letra latina, griega o
 cirílica recibe dos versiones con cambios pequeños (tamaño, giro y altura, según
@@ -402,6 +404,19 @@ def variants_feature(font, alts):
         fea.append(f'lookup ownfonts_alt2 {{ sub {cls(b for b, _ in two)} by {cls(a for _, a in two)}; }} ownfonts_alt2;')
         rules.append(f"  sub {cls(a for _, a in one)} {cls(b for b, _ in two)}' lookup ownfonts_alt2;")
     rules.append(f"  sub {cls(letters)} {cls(b for b, _ in one)}' lookup ownfonts_alt1;")
+    # Al empezar una palabra (tras un espacio) la versión depende de la última
+    # letra de la palabra anterior, repartidas en grupos (normal, 1 y 2):
+    # si no, una letra que casi siempre empieza palabra (las mayúsculas) no
+    # cambiaba nunca
+    space = font[0x20].glyphname if 0x20 in font else None
+    if space:
+        ends = sorted(set(letters) | {a for v in alts.values() for a in v if a in font})
+        # (con solo versiones 1, mitad normal y mitad versión 1)
+        g1, g2 = (ends[1::3], ends[2::3]) if two else (ends[1::2], [])
+        if two and g2:
+            rules.append(f"  sub {cls(g2)} \\{space} {cls(b for b, _ in two)}' lookup ownfonts_alt2;")
+        if g1:
+            rules.append(f"  sub {cls(g1)} \\{space} {cls(b for b, _ in one)}' lookup ownfonts_alt1;")
     fea += ['feature calt {', *rules, '} calt;']
     import os
     import tempfile
@@ -745,12 +760,15 @@ def _glyph_adjusts(font, cfg):
 def apply_glyph_adjust(font, cfg):
     """Sube/baja y escala glifos sueltos (la escala parte de la línea base y del
     centro de la letra)."""
+    import math
+    import psMat
     for g, v in _glyph_adjusts(font, cfg):
         scale = clamp(v.get('scale', 100), 25, 300) / 100
         sx = scale * clamp(v.get('sx', 100), 30, 250) / 100
         sy = scale * clamp(v.get('sy', 100), 30, 250) / 100
         dy = clamp(v.get('dy', 0), -600, 600)
-        if sx == 1 and sy == 1 and not dy:
+        rot = clamp(v.get('rot', 0), -180, 180)
+        if sx == 1 and sy == 1 and not dy and not rot:
             continue
         x0, _, x1, _ = g.boundingBox()
         cx = (x0 + x1) / 2
@@ -758,7 +776,16 @@ def apply_glyph_adjust(font, cfg):
         # que su dibujo (conserva sus márgenes); el tamaño general, como antes, no
         grow = (x1 - x0) * (sx - scale)
         width = g.width
-        g.transform((sx, 0, 0, sy, cx * (1 - sx) + grow / 2, dy))
+        if sx != 1 or sy != 1:
+            g.transform((sx, 0, 0, sy, cx * (1 - sx) + grow / 2, 0))
+        # Giro (grados, positivo = a la izquierda) en torno al centro de la letra
+        if rot:
+            bx0, by0, bx1, by1 = g.boundingBox()
+            rx, ry = (bx0 + bx1) / 2, (by0 + by1) / 2
+            g.transform(psMat.compose(psMat.compose(psMat.translate(-rx, -ry), psMat.rotate(math.radians(rot))),
+                                      psMat.translate(rx, ry)))
+        if dy:
+            g.transform((1, 0, 0, 1, 0, dy))
         g.width = max(0, int(round(width + grow)))
 
 
@@ -948,8 +975,13 @@ FX_MAX_POINTS = 600
 FX_TIME_BUDGET = 35  # segundos (el servidor corta edit_font.py a los 60)
 
 
-def apply_effects(font, cfg, only=None):
+def apply_effects(font, cfg, only=None, names=None, skip=(), whole_font=True, outer_slant=0):
     """Efectos de estilo sobre toda la fuente (ver «effects» arriba).
+
+    names: solo esas letras (y sus acentuadas), para los efectos propios de una
+    letra; skip: letras que no se tocan (tienen los suyos); whole_font: también
+    el ángulo de cursiva de la fuente; outer_slant: inclinación de la fuente,
+    que ya movió los acentos de las acentuadas de names (se devuelven a su sitio).
 
     Solo se tocan los glifos con dibujo propio: las acentuadas y demás compuestas
     apuntan a la letra base, así que heredan el efecto sin aplicarlo dos veces.
@@ -970,7 +1002,10 @@ def apply_effects(font, cfg, only=None):
         return
     pen_style = cfg.get('penStyle') if cfg.get('penStyle') in PEN_STYLES else 'pincel'
     keep = preview_glyphs(font, only) if only else None
-    glyphs = [g for g in font.glyphs() if g.isWorthOutputting() and (keep is None or g.glyphname in keep)]
+    base_of = lambda g: g.references[0][0] if g.references else None
+    pick = lambda g: ((names is None or g.glyphname in names or base_of(g) in names)
+                      and g.glyphname not in skip and base_of(g) not in skip)
+    glyphs = [g for g in font.glyphs() if g.isWorthOutputting() and (keep is None or g.glyphname in keep) and pick(g)]
     own = [g for g in glyphs if own_outline(g)]
     composite = [g for g in glyphs if g.references]
     composite_names = {g.glyphname for g in composite}
@@ -1026,6 +1061,9 @@ def apply_effects(font, cfg, only=None):
         for name, m, *rest in g.references:
             a, b, c, d, e, f = m
             e = e * sx + (math.tan(math.radians(v['slant'])) * f if v['slant'] else 0)
+            if outer_slant and name != base_of(g) and name in font:
+                ay0, ay1 = font[name].boundingBox()[1::2]
+                e -= math.tan(math.radians(outer_slant)) * ((ay0 + ay1) / 2 + f)
             refs.append((name, (a, b, c, d, e, f), *rest))
         g.references = tuple(refs)
         # Si medía como su letra base (lo normal: Á = A), toma el ancho nuevo de esa
@@ -1035,7 +1073,7 @@ def apply_effects(font, cfg, only=None):
         letters = [n for n in same if (font[n].unicode or -1) >= 0 and unicodedata.category(chr(font[n].unicode)).startswith('L')]
         base = (letters or same or [None])[0]
         g.width = font[base].width if base else max(0, int(round(w0 * sx + 2 * v['weight'])))
-    if v['slant']:
+    if v['slant'] and whole_font:
         font.italicangle = -v['slant']
 
 
@@ -1152,7 +1190,17 @@ def main():
     chars = [c for c in chars[:300] if isinstance(c, str)] if isinstance(chars, list) else None
     auto_alts = auto_variants(font, as_dict(s.get('autoVariants')), joined, alts, set(chars) if chars else None)
     alts.update(auto_alts)
-    apply_effects(font, as_dict(s.get('effects')), chars or None)
+    # Efectos de la fuente, salvo en las letras con efectos propios, y luego los de cada una
+    glyph_fx = {k: v for k, v in list(as_dict(s.get('glyphEffects')).items())[:300]
+                if isinstance(k, str) and k in font and isinstance(v, dict)}
+    effects = as_dict(s.get('effects'))
+    apply_effects(font, effects, chars or None, skip=set(glyph_fx))
+    try:
+        outer = clamp(float(effects.get('slant', 0) or 0), -25, 25)
+    except (TypeError, ValueError):
+        outer = 0
+    for name, fx in glyph_fx.items():
+        apply_effects(font, fx, chars or None, names={name}, whole_font=False, outer_slant=outer)
     drawn = [g for g in font.glyphs() if has_outline(g)]
     spaced = [g for g in drawn if g.glyphname not in joined]   # las enlazadas no se separan
 
