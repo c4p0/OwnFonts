@@ -24,7 +24,7 @@ Ajustes (todos opcionales; unidades de la fuente, em = 1000 en OwnFonts):
   "cursive": {"enabled": true, "overlap": 10},          # con cursiva.sfd
   "variants": {"enabled": true},                         # con variantes.sfd
   "autoVariants": {"enabled": true, "amount": 50},       # variantes sin plantilla (0-100)
-  "glyphs": {"g": {"dy": -20, "scale": 105, "dx": 0, "lsb": 10, "rsb": -5}},  # por glifo: subir/bajar, tamaño (%), izq./der. y márgenes
+  "glyphs": {"g": {"dy": -20, "scale": 105, "sx": 90, "sy": 110, "dx": 0, "lsb": 10, "rsb": -5}},  # por glifo: subir/bajar, tamaño, ancho y alto (%), izq./der. y márgenes
   "effects": {"weight": 0, "width": 100, "slant": 0,     # efectos de estilo sobre toda la fuente
               "smooth": 0, "jitter": 0, "outline": 0, "grid": 0,
               "pen": 0, "penStyle": "pincel", "penAngle": 35},
@@ -747,12 +747,19 @@ def apply_glyph_adjust(font, cfg):
     centro de la letra)."""
     for g, v in _glyph_adjusts(font, cfg):
         scale = clamp(v.get('scale', 100), 25, 300) / 100
+        sx = scale * clamp(v.get('sx', 100), 30, 250) / 100
+        sy = scale * clamp(v.get('sy', 100), 30, 250) / 100
         dy = clamp(v.get('dy', 0), -600, 600)
-        if scale == 1 and not dy:
+        if sx == 1 and sy == 1 and not dy:
             continue
         x0, _, x1, _ = g.boundingBox()
         cx = (x0 + x1) / 2
-        g.transform((scale, 0, 0, scale, cx * (1 - scale), dy))
+        # Estirar o comprimir a lo ancho cambia el ancho de la letra en lo mismo
+        # que su dibujo (conserva sus márgenes); el tamaño general, como antes, no
+        grow = (x1 - x0) * (sx - scale)
+        width = g.width
+        g.transform((sx, 0, 0, sy, cx * (1 - sx) + grow / 2, dy))
+        g.width = max(0, int(round(width + grow)))
 
 
 def apply_glyph_margins(font, cfg):
