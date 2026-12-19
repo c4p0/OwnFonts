@@ -249,8 +249,12 @@
                     <details class="editor-sec editor-sec-sm mt-2" data-sec="glyphpos" id="edPosBox">
                       <summary>{{ $t.gl_pos }} <span class="editor-sec-val" id="edPosVal"></span></summary>
                       <div class="editor-sec-body">
-                        <div class="editor-range editor-glyph-range" data-key="gDy" data-label="{{ $t.gl_up }}" data-min="-200" data-max="200" data-value="0"></div>
-                        <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="50" data-max="200" data-value="100"></div>
+                        <div class="editor-range editor-glyph-range" data-key="gDy" data-label="{{ $t.gl_up }}" data-min="-600" data-max="600" data-step="5" data-value="0"></div>
+                        <div class="editor-range editor-glyph-range" data-key="gDx" data-label="{{ $t.gl_dx }}" data-min="-400" data-max="400" data-step="5" data-value="0"></div>
+                        <div class="editor-range editor-glyph-range" data-key="gScale" data-label="{{ $t.gl_scale }}" data-min="25" data-max="300" data-value="100"></div>
+                        <p class="form-text mt-2 mb-1"><strong>{{ $t.gl_margins }}</strong> · {{ $t.gl_margins_help }}</p>
+                        <div class="editor-range editor-glyph-range" data-key="gLsb" data-label="{{ $t.gl_lsb }}" data-min="-300" data-max="300" data-step="5" data-value="0"></div>
+                        <div class="editor-range editor-glyph-range" data-key="gRsb" data-label="{{ $t.gl_rsb }}" data-min="-300" data-max="300" data-step="5" data-value="0"></div>
                       </div>
                     </details>
                     <details class="editor-sec editor-sec-sm mt-2" data-sec="nodeshelp" id="edNodesHelp" style="display:none">
@@ -596,7 +600,7 @@
     cursive: { enabled: $('edCurOn').checked, overlap: +ranges.overlap.input.value },
     variants: { enabled: $('edVarOn').checked },
     autoVariants: { enabled: $('edAutoVar').checked, amount: +ranges.autoVar.input.value },
-    glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.scale !== 100)),
+    glyphs: Object.fromEntries(Object.entries(glyphAdj).filter(([, v]) => v.dy || v.dx || v.lsb || v.rsb || v.scale !== 100)),
     effects: { ...Object.fromEntries(Object.entries(FX).map(([k, key]) => [k, +ranges[key].input.value])), penStyle: $('edPenStyle').value }
   });
   // Sin ajustes guardados: espaciado automático solo en las fuentes de OwnFonts
@@ -628,7 +632,7 @@
     for (const [k, key] of Object.entries(FX)) setRange(key, s.effects?.[k]);
     setPenStyle(s.effects?.penStyle);
     glyphAdj = {};
-    for (const [k, v] of Object.entries(s.glyphs || {})) glyphAdj[k] = { dy: +v.dy || 0, scale: +v.scale || 100 };
+    for (const [k, v] of Object.entries(s.glyphs || {})) glyphAdj[k] = { ...NO_ADJ, ...Object.fromEntries(Object.keys(NO_ADJ).map(a => [a, +v[a] || NO_ADJ[a]])) };
     showGlyphAdj();
   };
   $('edAuto').addEventListener('change', schedule);
@@ -1132,37 +1136,46 @@
     : `u${code.toString(16).toUpperCase().padStart(5, '0')}`);
   const canvasK = () => 600 / (box[2] - box[0]);
 
+  // Ajuste por letra: subir/bajar (dy), izquierda/derecha (dx), tamaño (%) y
+  // márgenes izquierdo/derecho (lsb, rsb: se suman a su espacio a cada lado)
+  const NO_ADJ = { dy: 0, dx: 0, scale: 100, lsb: 0, rsb: 0 };
+  const ADJ_KEYS = { dy: 'gDy', dx: 'gDx', scale: 'gScale', lsb: 'gLsb', rsb: 'gRsb' };
   function showGlyphAdj() {
-    const v = glyphAdj[glyphName] || { dy: 0, scale: 100 };
-    setRange('gDy', v.dy);
-    setRange('gScale', v.scale);
+    const v = { ...NO_ADJ, ...glyphAdj[glyphName] };
+    for (const [a, key] of Object.entries(ADJ_KEYS)) setRange(key, v[a]);
     posVal();
   }
   // Resumen en el título del desplegable cuando la letra está movida o escalada
   function posVal() {
-    const dy = +ranges.gDy.input.value, sc = +ranges.gScale.input.value;
-    $('edPosVal').textContent = dy || sc !== 100 ? `${dy > 0 ? '+' : ''}${dy} · ${sc} %` : '';
+    const v = Object.fromEntries(Object.entries(ADJ_KEYS).map(([a, key]) => [a, +ranges[key].input.value]));
+    const sg = n => `${n > 0 ? '+' : ''}${n}`;
+    const parts = [];
+    if (v.dy || v.dx) parts.push(`${sg(v.dx)}, ${sg(v.dy)}`);
+    if (v.scale !== 100) parts.push(`${v.scale} %`);
+    if (v.lsb || v.rsb) parts.push(`|${sg(v.lsb)} ${sg(v.rsb)}|`);
+    $('edPosVal').textContent = parts.join(' · ');
   }
-  for (const key of ['gDy', 'gScale']) {
+  for (const key of Object.values(ADJ_KEYS)) {
     ranges[key].input.addEventListener('input', () => {
       if (!glyphName) return;
-      glyphAdj[glyphName] = { dy: +ranges.gDy.input.value, scale: +ranges.gScale.input.value };
+      glyphAdj[glyphName] = Object.fromEntries(Object.entries(ADJ_KEYS).map(([a, k]) => [a, +ranges[k].input.value]));
       posVal();
       showAdjust();
+      drawGuides();
     });
   }
 
   // Muestra el ajuste sobre la letra igual que lo aplica el servidor: escala desde
-  // el centro horizontal de la letra y la línea base, y luego sube o baja.
+  // el centro horizontal de la letra y la línea base, y luego la mueve.
   // Las guías quedan fijas, así se ve el cambio respecto de la línea base.
   let bboxCx = 250;
   function showAdjust() {
-    const dy = +ranges.gDy.input.value, s = +ranges.gScale.input.value / 100;
+    const dy = +ranges.gDy.input.value, dx = +ranges.gDx.input.value, s = +ranges.gScale.input.value / 100;
     for (const el of [canvas, nodesSvg]) {
       if (!box) { el.style.transform = ''; continue; }
       const w = box[2] - box[0], h = box[3] - box[1];
       el.style.transformOrigin = `${(bboxCx - box[0]) / w * 100}% ${box[3] / h * 100}%`;
-      el.style.transform = dy || s !== 1 ? `translateY(${-dy / h * 100}%) scale(${s})` : '';
+      el.style.transform = dy || dx || s !== 1 ? `translate(${dx / w * 100}%, ${-dy / h * 100}%) scale(${s})` : '';
     }
   }
 
@@ -1308,7 +1321,16 @@
     g.setLineDash([]);
     g.lineWidth = 1;
     g.strokeStyle = '#c9c2e0';
-    for (const v of [0, box.width || 500]) { g.beginPath(); g.moveTo(x(v), 0); g.lineTo(x(v), 600); g.stroke(); }
+    const wd = box.width || 500;
+    for (const v of [0, wd]) { g.beginPath(); g.moveTo(x(v), 0); g.lineTo(x(v), 600); g.stroke(); }
+    // Márgenes cambiados: dónde quedan los bordes de la letra (la letra no se mueve)
+    const lsb = +ranges.gLsb.input.value, rsb = +ranges.gRsb.input.value;
+    if (lsb || rsb) {
+      g.strokeStyle = '#8a3ffc'; g.lineWidth = 2; g.setLineDash([3, 4]);
+      const edges = [...(lsb ? [-lsb] : []), ...(rsb ? [wd + rsb] : [])];
+      for (const v of edges) { g.beginPath(); g.moveTo(x(v), 0); g.lineTo(x(v), 600); g.stroke(); }
+      g.setLineDash([]);
+    }
   }
 
   // Herramienta activa: lápiz/borrador (lienzo) o nodos (svg encima)

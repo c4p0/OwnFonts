@@ -24,7 +24,7 @@ Ajustes (todos opcionales; unidades de la fuente, em = 1000 en OwnFonts):
   "cursive": {"enabled": true, "overlap": 10},          # con cursiva.sfd
   "variants": {"enabled": true},                         # con variantes.sfd
   "autoVariants": {"enabled": true, "amount": 50},       # variantes sin plantilla (0-100)
-  "glyphs": {"g": {"dy": -20, "scale": 105}},            # por glifo: subir/bajar y tamaño (%)
+  "glyphs": {"g": {"dy": -20, "scale": 105, "dx": 0, "lsb": 10, "rsb": -5}},  # por glifo: subir/bajar, tamaño (%), izq./der. y márgenes
   "effects": {"weight": 0, "width": 100, "slant": 0,     # efectos de estilo sobre toda la fuente
               "smooth": 0, "jitter": 0, "outline": 0, "grid": 0,
               "pen": 0, "penStyle": "pincel", "penAngle": 35},
@@ -736,19 +736,45 @@ def unmerge_replaced(rep_path, code):
         os.remove(rep_path)
 
 
-def apply_glyph_adjust(font, cfg):
-    """Sube/baja y escala glifos sueltos (la escala parte de la línea base)."""
+def _glyph_adjusts(font, cfg):
     for name, v in list(cfg.items())[:300]:
-        if not isinstance(name, str) or name not in font or not isinstance(v, dict):
-            continue
-        g = font[name]
-        scale = clamp(v.get('scale', 100), 50, 200) / 100
-        dy = clamp(v.get('dy', 0), -400, 400)
-        if scale == 1 and not dy or not has_outline(g):
+        if isinstance(name, str) and name in font and isinstance(v, dict) and has_outline(font[name]):
+            yield font[name], v
+
+
+def apply_glyph_adjust(font, cfg):
+    """Sube/baja y escala glifos sueltos (la escala parte de la línea base y del
+    centro de la letra)."""
+    for g, v in _glyph_adjusts(font, cfg):
+        scale = clamp(v.get('scale', 100), 25, 300) / 100
+        dy = clamp(v.get('dy', 0), -600, 600)
+        if scale == 1 and not dy:
             continue
         x0, _, x1, _ = g.boundingBox()
         cx = (x0 + x1) / 2
         g.transform((scale, 0, 0, scale, cx * (1 - scale), dy))
+
+
+def apply_glyph_margins(font, cfg):
+    """Después del espaciado (que si no los desharía): mueve la letra a izquierda
+    o derecha dentro de su ancho (dx) y suma lsb/rsb a su margen izquierdo/derecho."""
+    for g, v in _glyph_adjusts(font, cfg):
+        dx = clamp(v.get('dx', 0), -400, 400)
+        lsb = clamp(v.get('lsb', 0), -300, 300)
+        rsb = clamp(v.get('rsb', 0), -300, 300)
+        if not (dx or lsb or rsb):
+            continue
+        # Las acentuadas hechas con esta letra (FontForge ya mueve sus acentos con
+        # ella) se ensanchan igual. Los anchos se guardan antes: transform y las
+        # referencias con «usar mis medidas» los cambian por su cuenta.
+        comps = [(c, c.width) for c in font.glyphs() if c is not g and c.glyphname not in cfg
+                 and not len(c.foreground) and c.references and c.references[0][0] == g.glyphname]
+        width = g.width
+        if dx + lsb:
+            g.transform((1, 0, 0, 1, dx + lsb, 0))
+        g.width = max(0, int(round(width + lsb + rsb)))
+        for c, w in comps:
+            c.width = max(0, int(round(w + lsb + rsb)))
 
 
 # Límites probados con letra manuscrita de trazo fino: adelgazar más o una rejilla
@@ -1136,6 +1162,9 @@ def main():
     groups = as_dict(s.get('groups'))
     for g in spaced:
         shift(g, tracking + clamp(groups.get(group_of(g), 0), -300, 300))
+
+    # 2b. Ajustes de cada letra: posición horizontal y márgenes
+    apply_glyph_margins(font, as_dict(s.get('glyphs')))
 
     # 3. Espacio entre palabras
     if isinstance(s.get('spaceWidth'), (int, float)):
