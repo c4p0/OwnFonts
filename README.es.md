@@ -64,7 +64,7 @@ necesita las mismas dependencias de Linux que la versión para terminal.
 
 ## Licencia
 
-[AGPL-3.0-only](LICENSE), sin licencia comercial ni privativa. Hay que
+[AGPL-3.0-or-later](LICENSE), sin licencia comercial ni privativa. Hay que
 conservar los avisos de autoría (pie «Hecho con OwnFonts», marca de las fuentes
 generadas y huella de la obra): ver «Términos adicionales» en LICENSING.md. Detalles y
 componentes de terceros en [LICENSING.md](LICENSING.md).

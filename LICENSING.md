@@ -4,8 +4,9 @@ Copyright © 2025-2026 c4p0 (https://github.com/c4p0)
 
 Código fuente: https://github.com/c4p0/OwnFonts
 
-OwnFonts se publica bajo la **GNU Affero General Public License v3.0**
-(`AGPL-3.0-only`, texto completo en [LICENSE](LICENSE)). Es software libre: puedes
+OwnFonts se publica bajo la **GNU Affero General Public License**, versión 3 o, a tu
+elección, cualquier versión posterior (`AGPL-3.0-or-later`, texto completo de la
+versión 3 en [LICENSE](LICENSE)). Es software libre: puedes
 usarlo, estudiarlo, modificarlo y redistribuirlo, también con fines comerciales,
 siempre que cumplas la AGPL. En particular, si ofreces OwnFonts (o una versión
 modificada) como servicio a través de una red, debes ofrecer a sus usuarios el código
@@ -43,7 +44,7 @@ nombrando OwnFonts para describir el origen, por ejemplo «basado en OwnFonts».
 ## Contribuciones
 
 Al enviar una contribución (pull request, parche, etc.) aceptas que se publique bajo
-la AGPL-3.0-only, igual que el resto del código.
+la AGPL-3.0-or-later, igual que el resto del código.
 
 ## Componentes de terceros
 

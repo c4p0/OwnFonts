@@ -89,7 +89,7 @@ Main environment variables (see the top of `server.js` and `auth.js`):
 
 ## License
 
-[AGPL-3.0-only](LICENSE), with no commercial or proprietary license. The
+[AGPL-3.0-or-later](LICENSE), with no commercial or proprietary license. The
 authorship notices must be kept (the "Made with OwnFonts" footer, the mark in
 generated fonts and the work's fingerprint): see the "Términos adicionales"
 section (additional terms under AGPL-3.0 section 7) in
