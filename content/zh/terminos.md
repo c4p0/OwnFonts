@@ -2,7 +2,7 @@
 title: "条款与条件"
 description: "OwnFonts 的使用条款、隐私和许可。"
 layout: "legal"
-updated: "2026年12月17日"
+updated: "2026年12月23日"
 ---
 
 OwnFonts（https://ownfonts.org）是一项免费的实验性服务，100% 自由软件（[AGPLv3](#licencia)），用于根据你的手写字体制作字体。使用本服务即表示你接受这些条款。如果你不同意，请不要使用。
@@ -81,7 +81,7 @@ GitHub 上的问题（issue）是**公开**的：请不要在其中填写电子�
 
 ## 9. 源代码与许可 {#licencia}
 
-OwnFonts 的代码是自由软件，采用 **[GNU Affero 通用公共许可证 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**。网站主题（Themefisher 的 Kross）采用 MIT 许可证。
+OwnFonts 的代码是自由软件，采用 **[GNU Affero 通用公共许可证 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** 或任何后续版本。网站主题（Themefisher 的 Kross）采用 MIT 许可证。
 
 **第三方软件。** OwnFonts 使用以下自由软件项目，各自遵循其许可证。服务器端：Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick 许可证), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL)。浏览器端：Bootstrap, Swiper, Shuffle, opentype.js（MIT 许可证）。
 

@@ -2,7 +2,7 @@
 title: "이용 약관"
 description: "OwnFonts의 이용 조건, 개인정보 보호 및 라이선스."
 layout: "legal"
-updated: "2026년 12월 17일"
+updated: "2026년 12월 23일"
 ---
 
 OwnFonts(https://ownfonts.org)는 손글씨로 글꼴을 만드는 무료 실험 서비스이며, 100% 자유 소프트웨어([AGPLv3](#licencia))입니다. 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않으면 이용하지 마세요.
@@ -81,7 +81,7 @@ GitHub 이슈는 **공개**됩니다. 이메일이나 다른 개인 정보를 �
 
 ## 9. 소스 코드와 라이선스 {#licencia}
 
-OwnFonts의 코드는 **[GNU Affero 일반 공중 사용 허가서 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**에 따른 자유 소프트웨어입니다. 사이트 테마(Themefisher의 Kross)는 MIT 라이선스입니다.
+OwnFonts의 코드는 **[GNU Affero 일반 공중 사용 허가서 v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** 또는 그 이후 버전에 따른 자유 소프트웨어입니다. 사이트 테마(Themefisher의 Kross)는 MIT 라이선스입니다.
 
 **서드파티 소프트웨어.** OwnFonts는 다음 자유 소프트웨어 프로젝트를 사용하며, 각각 고유한 라이선스를 따릅니다. 서버: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick 라이선스), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). 브라우저: Bootstrap, Swiper, Shuffle, opentype.js(MIT 라이선스).
 

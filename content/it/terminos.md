@@ -2,7 +2,7 @@
 title: "Termini e condizioni"
 description: "Condizioni d’uso, privacy e licenze di OwnFonts."
 layout: "legal"
-updated: "17 dicembre 2026"
+updated: "23 dicembre 2026"
 ---
 
 OwnFonts (https://ownfonts.org) è un servizio gratuito e sperimentale, 100% software libero ([AGPLv3](#licencia)), per creare font a partire dalla tua scrittura. Usandolo accetti queste condizioni. Se non sei d’accordo, non usarlo.
@@ -81,7 +81,7 @@ Trattiamo solo i dati necessari al funzionamento del servizio:
 
 ## 9. Codice sorgente e licenza {#licencia}
 
-Il codice di OwnFonts è software libero con licenza **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Il tema del sito (Kross, di Themefisher) ha licenza MIT.
+Il codice di OwnFonts è software libero con licenza **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** o qualsiasi versione successiva. Il tema del sito (Kross, di Themefisher) ha licenza MIT.
 
 **Software di terze parti.** OwnFonts si basa su questi progetti liberi, ciascuno con la propria licenza. Sul server: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licenza ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Nel browser: Bootstrap, Swiper, Shuffle, opentype.js (licenza MIT).
 

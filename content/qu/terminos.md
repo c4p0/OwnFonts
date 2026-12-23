@@ -2,7 +2,7 @@
 title: "Kamachikuykuna"
 description: "OwnFontspa llamk'achina kamachikuyninkuna, pakasqa kay, licenciakunapas."
 layout: "legal"
-updated: "17 diciembre 2026"
+updated: "23 diciembre 2026"
 ---
 
 OwnFonts (https://ownfonts.org) mana qullqiyuq, mallinapaq servicio, 100% qispi software ([AGPLv3](#licencia)), makiykiwan qillqasqaykimanta qillqa layakunata ruwanapaq. Llamk'achispaqa kay kamachikuykunata chaskinki. Mana munaspaykiqa, ama llamk'achiychu.
@@ -81,7 +81,7 @@ Servicio llamk'ananpaq necesario willakuykunallatam ruwayku:
 
 ## 9. Código fuente, licenciapas {#licencia}
 
-OwnFontspa códigonqa qispi softwaremi **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** licenciawan. Web raphipa temanqa (Kross, Themefisherpa) MIT licenciayuqmi.
+OwnFontspa códigonqa qispi softwaremi **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** utaq aswan qhipa versionnin licenciawan. Web raphipa temanqa (Kross, Themefisherpa) MIT licenciayuqmi.
 
 **Hawa runakunapa softwarenkuna.** OwnFontsqa kay qispi software proyectokunapim tiyan, sapankataq kikin licenciayuq. Servidorpi: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick License), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Navegadorpi: Bootstrap, Swiper, Shuffle, opentype.js (MIT licencia).
 

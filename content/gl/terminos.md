@@ -2,7 +2,7 @@
 title: "Termos e condicións"
 description: "Condicións de uso, privacidade e licenzas de OwnFonts."
 layout: "legal"
-updated: "17 de decembro de 2026"
+updated: "23 de decembro de 2026"
 ---
 
 OwnFonts (https://ownfonts.org) é un servizo gratuíto e experimental, 100 % software libre ([AGPLv3](#licencia)), para crear fontes tipográficas a partir da túa letra. Ao usalo aceptas estas condicións. Se non estás de acordo, non o uses.
@@ -81,7 +81,7 @@ Tratamos só os datos necesarios para que o servizo funcione:
 
 ## 9. Código fonte e licenza {#licencia}
 
-O código de OwnFonts é software libre baixo a **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. O tema do sitio (Kross, de Themefisher) ten licenza MIT.
+O código de OwnFonts é software libre baixo a **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** ou calquera versión posterior. O tema do sitio (Kross, de Themefisher) ten licenza MIT.
 
 **Software de terceiros.** OwnFonts apóiase nestes proxectos libres, cada un coa súa licenza. No servidor: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licenza ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). No navegador: Bootstrap, Swiper, Shuffle, opentype.js (licenza MIT).
 

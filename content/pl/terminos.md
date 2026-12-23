@@ -2,7 +2,7 @@
 title: "Regulamin"
 description: "Warunki korzystania, prywatność i licencje OwnFonts."
 layout: "legal"
-updated: "17 grudnia 2026"
+updated: "23 grudnia 2026"
 ---
 
 OwnFonts (https://ownfonts.org) to bezpłatna i eksperymentalna usługa, w 100% wolne oprogramowanie ([AGPLv3](#licencia)), do tworzenia krojów pisma z twojego pisma odręcznego. Korzystając z niej, akceptujesz niniejszy regulamin. Jeśli się z nim nie zgadzasz, nie korzystaj z usługi.
@@ -81,7 +81,7 @@ Przetwarzamy tylko dane potrzebne do działania usługi:
 
 ## 9. Kod źródłowy i licencja {#licencia}
 
-Kod OwnFonts jest wolnym oprogramowaniem na licencji **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Motyw strony (Kross, autorstwa Themefisher) jest na licencji MIT.
+Kod OwnFonts jest wolnym oprogramowaniem na licencji **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** lub dowolnej późniejszej wersji. Motyw strony (Kross, autorstwa Themefisher) jest na licencji MIT.
 
 **Oprogramowanie podmiotów trzecich.** OwnFonts opiera się na tych projektach wolnego oprogramowania, każdy na własnej licencji. Na serwerze: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick License), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). W przeglądarce: Bootstrap, Swiper, Shuffle, opentype.js (licencja MIT).
 

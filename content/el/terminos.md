@@ -2,7 +2,7 @@
 title: "Όροι χρήσης"
 description: "Όροι χρήσης, απόρρητο και άδειες του OwnFonts."
 layout: "legal"
-updated: "17 Δεκεμβρίου 2026"
+updated: "23 Δεκεμβρίου 2026"
 ---
 
 Το OwnFonts (https://ownfonts.org) είναι μια δωρεάν και πειραματική υπηρεσία, 100% ελεύθερο λογισμικό ([AGPLv3](#licencia)), για τη δημιουργία γραμματοσειρών από τον γραφικό σας χαρακτήρα. Χρησιμοποιώντας την αποδέχεστε αυτούς τους όρους. Αν δεν συμφωνείτε, μην τη χρησιμοποιείτε.
@@ -81,7 +81,7 @@ updated: "17 Δεκεμβρίου 2026"
 
 ## 9. Πηγαίος κώδικας και άδεια {#licencia}
 
-Ο κώδικας του OwnFonts είναι ελεύθερο λογισμικό με την άδεια **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Το θέμα του ιστότοπου (Kross, της Themefisher) έχει άδεια MIT.
+Ο κώδικας του OwnFonts είναι ελεύθερο λογισμικό με την άδεια **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** ή οποιαδήποτε μεταγενέστερη έκδοση. Το θέμα του ιστότοπου (Kross, της Themefisher) έχει άδεια MIT.
 
 **Λογισμικό τρίτων.** Το OwnFonts βασίζεται σε αυτά τα έργα ελεύθερου λογισμικού, το καθένα με τη δική του άδεια. Στον διακομιστή: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (άδεια ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Στο πρόγραμμα περιήγησης: Bootstrap, Swiper, Shuffle, opentype.js (άδεια MIT).
 

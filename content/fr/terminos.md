@@ -2,7 +2,7 @@
 title: "Conditions générales"
 description: "Conditions d’utilisation, confidentialité et licences d’OwnFonts."
 layout: "legal"
-updated: "17 décembre 2026"
+updated: "23 décembre 2026"
 ---
 
 OwnFonts (https://ownfonts.org) est un service gratuit et expérimental, 100 % logiciel libre ([AGPLv3](#licencia)), pour créer des polices à partir de votre écriture. En l’utilisant, vous acceptez ces conditions. Si vous n’êtes pas d’accord, ne l’utilisez pas.
@@ -81,7 +81,7 @@ Nous ne traitons que les données nécessaires au fonctionnement du service :
 
 ## 9. Code source et licence {#licencia}
 
-Le code d’OwnFonts est un logiciel libre sous **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Le thème du site (Kross, de Themefisher) est sous licence MIT.
+Le code d’OwnFonts est un logiciel libre sous **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** ou toute version ultérieure. Le thème du site (Kross, de Themefisher) est sous licence MIT.
 
 **Logiciels tiers.** OwnFonts s'appuie sur ces projets libres, chacun sous sa propre licence. Sur le serveur : Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (licence ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Dans le navigateur : Bootstrap, Swiper, Shuffle, opentype.js (licence MIT).
 

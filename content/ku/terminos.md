@@ -2,7 +2,7 @@
 title: "Merc û şert"
 description: "Mercên bikaranînê, nihênî û lîsansên OwnFonts."
 layout: "legal"
-updated: "17ê kanûna pêşîn 2026"
+updated: "23ê kanûna pêşîn 2026"
 ---
 
 OwnFonts (https://ownfonts.org) xizmeteke belaş û ceribandinî ye, 100% nermalava azad ([AGPLv3](#licencia)), ji bo çêkirina fontan ji destxeta te. Bi bikaranîna wê tu van mercan qebûl dikî. Ger tu ne razî yî, wê bi kar neyne.
@@ -81,7 +81,7 @@ Em tenê daneyên ku ji bo xebitîna xizmetê pêwîst in dixebitînin:
 
 ## 9. Koda çavkanî û lîsans {#licencia}
 
-Koda OwnFonts nermalava azad e bi lîsansa **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Rûkara malperê (Kross, ji aliyê Themefisher) bi lîsansa MIT e.
+Koda OwnFonts nermalava azad e bi lîsansa **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** an jî her guhertoya paşîn. Rûkara malperê (Kross, ji aliyê Themefisher) bi lîsansa MIT e.
 
 **Nermalava aliyên sêyem.** OwnFonts xwe dispêre van projeyên nermalava azad, her yek bi lîsansa xwe. Li ser serverê: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick License), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Di gerokê de: Bootstrap, Swiper, Shuffle, opentype.js (lîsansa MIT).
 

@@ -2,7 +2,7 @@
 title: "利用規約"
 description: "OwnFonts の利用条件、プライバシー、ライセンス。"
 layout: "legal"
-updated: "2026年12月17日"
+updated: "2026年12月23日"
 ---
 
 OwnFonts（https://ownfonts.org）は、手書き文字からフォントを作成できる無料の試験的なサービスで、100% フリーソフトウェア（[AGPLv3](#licencia)）です。本サービスを利用することで、本規約に同意したものとみなされます。同意できない場合は利用しないでください。
@@ -81,7 +81,7 @@ GitHub の issue は**公開**されます。メールアドレスなどの個�
 
 ## 9. ソースコードとライセンス {#licencia}
 
-OwnFonts のコードは **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** のフリーソフトウェアです。サイトのテーマ（Themefisher の Kross）は MIT ライセンスです。
+OwnFonts のコードは **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** またはそれ以降の任意のバージョンのもとで公開されているフリーソフトウェアです。サイトのテーマ（Themefisher の Kross）は MIT ライセンスです。
 
 **サードパーティ製ソフトウェア。** OwnFonts は次の自由ソフトウェアを利用しています（それぞれ独自のライセンス）。サーバー：Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick ライセンス), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL)。ブラウザー：Bootstrap, Swiper, Shuffle, opentype.js（MIT ライセンス）。
 

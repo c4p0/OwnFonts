@@ -2,7 +2,7 @@
 title: "Voorwaarden"
 description: "Gebruiksvoorwaarden, privacy en licenties van OwnFonts."
 layout: "legal"
-updated: "17 december 2026"
+updated: "23 december 2026"
 ---
 
 OwnFonts (https://ownfonts.org) is een gratis en experimentele dienst, 100% vrije software ([AGPLv3](#licencia)), om lettertypen te maken van je handschrift. Door de dienst te gebruiken aanvaard je deze voorwaarden. Ben je het er niet mee eens, gebruik de dienst dan niet.
@@ -81,7 +81,7 @@ We verwerken alleen de gegevens die nodig zijn om de dienst te laten werken:
 
 ## 9. Broncode en licentie {#licencia}
 
-De code van OwnFonts is vrije software onder de **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Het thema van de site (Kross, van Themefisher) valt onder de MIT-licentie.
+De code van OwnFonts is vrije software onder de **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** of elke latere versie. Het thema van de site (Kross, van Themefisher) valt onder de MIT-licentie.
 
 **Software van derden.** OwnFonts steunt op deze vrije-softwareprojecten, elk onder een eigen licentie. Op de server: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick License), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). In de browser: Bootstrap, Swiper, Shuffle, opentype.js (MIT-licentie).
 

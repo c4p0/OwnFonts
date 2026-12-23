@@ -2,7 +2,7 @@
 title: "Baldintzak"
 description: "OwnFontsen erabilera-baldintzak, pribatutasuna eta lizentziak."
 layout: "legal"
-updated: "2026ko abenduaren 17a"
+updated: "2026ko abenduaren 23a"
 ---
 
 OwnFonts (https://ownfonts.org) zerbitzu doakoa eta esperimentala da, % 100 software librea ([AGPLv3](#licencia)), zure letratik letra-tipoak sortzeko. Erabiltzean baldintza hauek onartzen dituzu. Ados ez bazaude, ez erabili.
@@ -81,7 +81,7 @@ Zerbitzuak funtzionatzeko beharrezkoak diren datuak bakarrik tratatzen ditugu:
 
 ## 9. Iturburu-kodea eta lizentzia {#licencia}
 
-OwnFontsen kodea software librea da, **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** lizentziarekin. Gunearen gaiak (Kross, Themefisherrena) MIT lizentzia du.
+OwnFontsen kodea software librea da, **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** edo ondorengo edozein bertsioren lizentziarekin. Gunearen gaiak (Kross, Themefisherrena) MIT lizentzia du.
 
 **Hirugarrenen softwarea.** OwnFonts proiektu libre hauetan oinarritzen da, bakoitza bere lizentziarekin. Zerbitzarian: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (ImageMagick lizentzia), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). Nabigatzailean: Bootstrap, Swiper, Shuffle, opentype.js (MIT lizentzia).
 

@@ -2,7 +2,7 @@
 title: "Условия использования"
 description: "Условия использования, конфиденциальность и лицензии OwnFonts."
 layout: "legal"
-updated: "17 декабря 2026 г."
+updated: "23 декабря 2026 г."
 ---
 
 OwnFonts (https://ownfonts.org) — бесплатный экспериментальный сервис, на 100 % свободное ПО ([AGPLv3](#licencia)), для создания шрифтов из вашего почерка. Пользуясь им, вы принимаете эти условия. Если вы не согласны, не пользуйтесь им.
@@ -81,7 +81,7 @@ OwnFonts поддерживает **c4p0** (https://github.com/c4p0). С люб�
 
 ## 9. Исходный код и лицензия {#licencia}
 
-Код OwnFonts — свободное ПО по лицензии **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)**. Тема сайта (Kross от Themefisher) распространяется по лицензии MIT.
+Код OwnFonts — свободное ПО по лицензии **[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)** или любой более поздней версии. Тема сайта (Kross от Themefisher) распространяется по лицензии MIT.
 
 **Стороннее программное обеспечение.** OwnFonts работает на основе этих свободных проектов, у каждого своя лицензия. На сервере: Hugo (Apache 2.0), Node.js (MIT), Express (MIT), Python (PSF), FontForge (GPL), Potrace (GPL), ImageMagick (лицензия ImageMagick), OpenCV (Apache 2.0), NumPy (BSD), Poppler (GPL), Bash (GPL). В браузере: Bootstrap, Swiper, Shuffle, opentype.js (лицензия MIT).
 
