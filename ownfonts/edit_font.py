@@ -54,6 +54,7 @@ Modos auxiliares del editor (mismos complementos que una edición):
   edit_font.py --glyph=<nombre> <fuente> <ajustes.json> [...]    contorno SVG y nodos de uno
   edit_font.py --trace=<dibujo.svg> <fuente> <ajustes.json>     nodos de un dibujo del lienzo
   edit_font.py --compose=<código> <fuente> <ajustes.json> [...]  nodos de una acentuada nueva
+  edit_font.py --glyphfx=<glifo> <fuente> <ajustes.json> [...]  la letra con sus ajustes y efectos
   edit_font.py --simplify=<tolerancia> <fuente> <{"contours": ...}>  los mismos contornos con menos nodos
 Editor de nodos: drawn=<carpeta> también admite <glifo>.json con los contornos
 ({"contours": [[[x, y, on, smooth], ...], ...]}, cúbicos, unidades de la fuente) y
@@ -1137,7 +1138,7 @@ def main():
         print(json.dumps(out))
         return
     mode = None
-    if sys.argv[1] == '--glyphs' or sys.argv[1].startswith(('--glyph=', '--trace=', '--compose=', '--simplify=')):
+    if sys.argv[1] == '--glyphs' or sys.argv[1].startswith(('--glyph=', '--glyphfx=', '--trace=', '--compose=', '--simplify=')):
         mode = sys.argv.pop(1)
         sys.argv.insert(3, '-')
         sys.argv.insert(4, '-')
@@ -1172,6 +1173,13 @@ def main():
     if mode and mode.startswith('--compose='):
         print(json.dumps(compose_contours(font, int(mode.split('=', 1)[1]))))
         return
+    # Una letra con los ajustes y efectos ya aplicados (visor de la letra)
+    fx_name = None
+    if mode and mode.startswith('--glyphfx='):
+        fx_name, mode = mode.split('=', 1)[1], None
+        if fx_name not in font or not has_outline(font[fx_name]):
+            print(json.dumps({'error': 'glyph'}))
+            return
     if mode:
         import specimen
         name = mode.split('=', 1)[1]
@@ -1188,6 +1196,9 @@ def main():
     apply_glyph_adjust(font, as_dict(s.get('glyphs')))
     chars = s.get('previewChars')
     chars = [c for c in chars[:300] if isinstance(c, str)] if isinstance(chars, list) else None
+    if fx_name:
+        u = base_unicode(font[fx_name])
+        chars = [chr(u)] if u is not None and u >= 0 else chars
     auto_alts = auto_variants(font, as_dict(s.get('autoVariants')), joined, alts, set(chars) if chars else None)
     alts.update(auto_alts)
     # Efectos de la fuente, salvo en las letras con efectos propios, y luego los de cada una
@@ -1201,6 +1212,11 @@ def main():
         outer = 0
     for name, fx in glyph_fx.items():
         apply_effects(font, fx, chars or None, names={name}, whole_font=False, outer_slant=outer)
+    if fx_name:
+        import specimen
+        g = font[fx_name]
+        print(json.dumps({'name': fx_name, 'width': g.width, 'path': specimen.svg_path(g)}))
+        return
     drawn = [g for g in font.glyphs() if has_outline(g)]
     spaced = [g for g in drawn if g.glyphname not in joined]   # las enlazadas no se separan
 

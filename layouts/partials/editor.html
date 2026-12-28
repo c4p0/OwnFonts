@@ -70,6 +70,7 @@
                   <div class="editor-stage-glyph" id="edStageGlyph" hidden>
                   <div class="editor-canvas-wrap" id="edCanvasWrap">
                     <canvas id="edCanvas" width="600" height="600" aria-label="{{ $t.gl_char }}"></canvas>
+                    <canvas id="edFxCanvas" class="editor-fx-layer" width="600" height="600" aria-hidden="true"></canvas>
                     <canvas id="edGuides" width="600" height="600" aria-hidden="true"></canvas>
                     <svg id="edNodes" class="editor-nodes" aria-label="{{ $t.gl_nodes }}" style="display:none"></svg>
                     <button type="button" class="btn btn-sm btn-primary editor-apply-float" id="edApplyFloat" hidden>{{ $t.gl_apply }}</button>
@@ -765,6 +766,7 @@
   };
   function setShowFx(on) {
     showFx = on;
+    fxLayerSoon();
     $('edShowFx').checked = on;
     $('edPreview').classList.toggle('is-original', !on);
     const face = faces[on ? 'fx' : 'orig'];
@@ -782,7 +784,33 @@
   // en una sola petición al terminar (antes se acumulaban en el servidor y el
   // estado podía quedarse en «Actualizando…»)
   let busy = false, again = false;
+  // Capa de efectos del visor de la letra: la letra guardada con sus ajustes y
+  // efectos (de la fuente o propios), en color translúcido sobre el dibujo
+  let fxLayerTimer = null, fxLayerSeq = 0;
+  const FX_NEUTRAL = v => !v || Object.entries(FX).every(([k, key]) => k === 'penAngle' || +v[k] === +ranges[key].input.dataset.default);
+  function fxLayerSoon() { clearTimeout(fxLayerTimer); fxLayerTimer = setTimeout(fxLayer, 500); }
+  async function fxLayer() {
+    const layer = $('edFxCanvas'), lctx = layer.getContext('2d');
+    const name = glyphUI ? glyphName : null;
+    const want = doc && name && !newGlyph && showFx && !FX_NEUTRAL(glyphFx[name] || fxGlobal);
+    const mine = ++fxLayerSeq;
+    if (!want) { lctx.clearRect(0, 0, 600, 600); layer.hidden = true; return; }
+    const r = await jsonCall(`/${doc.id}/glyph-view`, collect(), { name, fx: true }).catch(() => null);
+    const data = await r?.json().catch(() => ({}));
+    if (mine !== fxLayerSeq || name !== glyphName || !box) return;
+    lctx.clearRect(0, 0, 600, 600);
+    if (!r?.ok || !data?.success) { layer.hidden = true; return; }
+    const k = 600 / (box[2] - box[0]);
+    lctx.save();
+    lctx.setTransform(k, 0, 0, -k, -box[0] * k, box[3] * k);
+    lctx.fillStyle = 'rgba(124, 58, 237, 0.5)';
+    lctx.fill(new Path2D(data.glyph.path), 'nonzero');
+    lctx.restore();
+    layer.hidden = false;
+    showAdjust();
+  }
   async function preview() {
+    fxLayerSoon();
     if (!doc) return;
     if (busy) { again = true; return; }
     busy = true;
@@ -1245,6 +1273,8 @@
   function showAdjust() {
     const dy = +ranges.gDy.input.value, dx = +ranges.gDx.input.value, s = +ranges.gScale.input.value / 100;
     const sx = s * +ranges.gSx.input.value / 100, sy = s * +ranges.gSy.input.value / 100;
+    const fxl = $('edFxCanvas');
+    fxl.style.transform = box && dx ? `translateX(${dx / (box[2] - box[0]) * 100}%)` : '';
     for (const el of [canvas, nodesSvg]) {
       if (!box) { el.style.transform = ''; continue; }
       const w = box[2] - box[0], h = box[3] - box[1];
@@ -1555,6 +1585,7 @@
     nodes.load(g.contours || [], box, g.width);
     nodesButtons();
     gStatus(data.drawn ? tf('gl_saved') : (doc.replaced || []).includes(glyphName) ? tf('gl_replaced') : '');
+    fxLayerSoon();
   }
   $('edGlyph').addEventListener('change', () => { showGlyph(); rtPlan(); });
 

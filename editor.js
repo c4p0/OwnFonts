@@ -549,7 +549,8 @@ module.exports = ({ fonts, community, privateDir, fontExists, isShared, keepFont
     const name = String(req.body?.name || '');
     if (!validGlyph(name)) return res.status(400).json({ success: false, error: msg('glyph_unknown') });
     try {
-      const glyph = await runQuery(req.doc.id, pickSettings(req.body), `--glyph=${name}`);
+      // fx: la letra con sus ajustes y efectos (capa del visor), si no la del lienzo
+      const glyph = await runQuery(req.doc.id, pickSettings(req.body), `${req.body?.fx ? '--glyphfx' : '--glyph'}=${name}`);
       if (glyph.error) return res.status(404).json({ success: false, error: msg('glyph_unknown') });
       res.json({ success: true, glyph, drawn: drawnList(req.doc.id).includes(name) });
     } catch (err) {

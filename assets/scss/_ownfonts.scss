@@ -565,9 +565,12 @@ h1, h2, h3, h4, h5, h6,
     touch-action: none;
   }
 
-  #edGuides {
+  #edGuides, .editor-fx-layer {
     pointer-events: none;
   }
+
+  // Capa de efectos (la letra con sus efectos, translúcida): no en el editor de nodos
+  .editor-fx-layer[hidden], &.is-nodes .editor-fx-layer { display: none; }
 
   // Editor de nodos (Bézier): relleno, contorno, tiradores y nodos
   .editor-nodes {
