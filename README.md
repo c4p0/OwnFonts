@@ -67,6 +67,34 @@ The [user guide](https://ownfonts.org/en/manual/) covers each step.
 
 ## Self-hosting
 
+### Docker
+
+With [Docker](https://docs.docker.com/get-docker/) you don't need to install
+anything else. The image has the website and the command line:
+
+```bash
+git clone --recurse-submodules https://github.com/c4p0/OwnFonts.git
+cd OwnFonts
+docker build -t ownfonts .
+docker run -d --init --name ownfonts --shm-size=1g -p 127.0.0.1:3000:3000 \
+  -e PUBLIC_URL=http://localhost:3000 \
+  -v ownfonts-data:/data -v ownfonts-fonts:/opt/ownfonts/public/fonts ownfonts
+```
+
+Open <http://localhost:3000>. Accounts and fonts are kept in the two volumes, so
+you can recreate the container without losing them. To open it from other
+devices, put it behind a proxy with HTTPS: browsers don't run the form's anti-bot
+check over plain HTTP, except on `localhost`.
+
+To build a font from the command line, run this in the folder with your scans:
+
+```bash
+docker run --rm --shm-size=1g --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ownfonts \
+  ownfonts-cli generar -t basica -n MyFont page1.png
+```
+
+### Without Docker
+
 Requirements: Node.js 20+, Hugo extended 0.145+ (with Go and PostCSS to build the
 site), Python 3 with OpenCV, NumPy and fontTools, FontForge (with its Python
 module), potrace, ImageMagick and poppler-utils (`pdftoppm`).

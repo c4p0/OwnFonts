@@ -31,6 +31,34 @@ O corrige una sola letra dibujando sobre ella o moviendo sus nodos:
 
 ## Instalación
 
+### Docker
+
+Con [Docker](https://docs.docker.com/get-docker/) no hace falta instalar nada más.
+La imagen trae la web y la versión para terminal:
+
+```bash
+git clone --recurse-submodules https://github.com/c4p0/OwnFonts.git
+cd OwnFonts
+docker build -t ownfonts .
+docker run -d --init --name ownfonts --shm-size=1g -p 127.0.0.1:3000:3000 \
+  -e PUBLIC_URL=http://localhost:3000 \
+  -v ownfonts-data:/data -v ownfonts-fonts:/opt/ownfonts/public/fonts ownfonts
+```
+
+Abre <http://localhost:3000>. Las cuentas y las fuentes se guardan en los dos
+volúmenes, así que puedes recrear el contenedor sin perderlas. Para abrirla desde
+otros dispositivos, ponla detrás de un proxy con HTTPS: los navegadores no ejecutan
+la comprobación anti-bots del formulario por HTTP, salvo en `localhost`.
+
+Para crear una fuente desde la terminal, ejecuta esto en la carpeta de tus escaneos:
+
+```bash
+docker run --rm --shm-size=1g --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ownfonts \
+  ownfonts-cli generar -t basica -n MiLetra pagina1.png
+```
+
+### Sin Docker
+
 Requisitos: Node.js 20+, Hugo extended 0.145+ (con Go y PostCSS para compilar el sitio),
 Python 3 con OpenCV, NumPy y fontTools, FontForge (con su módulo de Python), potrace,
 ImageMagick y poppler-utils (`pdftoppm`).

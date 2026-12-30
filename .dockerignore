@@ -1,0 +1,23 @@
+# Generated in the image, or data that must not get into it
+.git
+.cache
+.npm
+dist
+hugo_stats.json
+node_modules
+public
+resources
+storage
+temp_tiles
+uploads
+
+# Secrets
+.env*
+client_secret*.json
+
+# Not needed to run OwnFonts
+.vscode
+.history
+docs
+**/__pycache__
+**/*.log
