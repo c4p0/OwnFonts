@@ -152,13 +152,13 @@ PY
 generate() {
   local tpl="" name="" out="$PWD"
   (( ES )) || OPTERR=0
-  while getopts "t:n:o:h" opt; do
+  while getopts ":t:n:o:h" opt; do
     case $opt in
       t) tpl=$OPTARG ;;
       n) name=$OPTARG ;;
       o) out=$OPTARG ;;
       h) usage; exit 0 ;;
-      *) die "$(msg "opción no válida (mira: ownfonts-cli --help)" "invalid option (see: ownfonts-cli --help)")" ;;
+      :) die "$(msg "la opción -$OPTARG necesita un valor (mira: ownfonts-cli --help)" "option -$OPTARG requires a value (see: ownfonts-cli --help)")" ;; ?) die "$(msg "opción no válida: -$OPTARG (mira: ownfonts-cli --help)" "invalid option: -$OPTARG (see: ownfonts-cli --help)")" ;;
     esac
   done
   shift $((OPTIND - 1))
