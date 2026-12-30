@@ -124,6 +124,31 @@ check_deps() {
   echo "$(msg "Todo listo." "All set.")"
 }
 
+# Error del motor en inglés: OwnFonts-node.sh ya lo da traducido con
+# OWNFONTS_LANG=en, salvo los códigos que también lee la web
+engine_error_en() {
+  case $1 in
+    PLANTILLA_NO_COINCIDE\|*)
+      python3 - "$TEMPLATES" "$1" <<'PY'
+import glob, json, sys
+_, page, *hint = sys.argv[2].split("|")
+text = f"page {page} does not match that page of the template"
+if len(hint) == 2:
+    name = hint[0]
+    for path in glob.glob(sys.argv[1] + "/*/template.json"):
+        m = json.load(open(path, encoding="utf-8"))
+        if m["name"] == name:
+            name = f'{m.get("name_en", name)} ({m["id"]})'
+            break
+    text += f"; it looks like page {hint[1]} of {name}"
+print(text)
+PY
+      ;;
+    SIN_DIBUJOS) echo "no drawings found on the scanned pages" ;;
+    *) echo "$1" ;;
+  esac
+}
+
 generate() {
   local tpl="" name="" out="$PWD"
   (( ES )) || OPTERR=0
@@ -193,9 +218,11 @@ generate() {
     "Generando «$name» con la plantilla $tpl ($pages_needed página(s))... puede tardar 1-2 min." \
     "Generating \"$name\" with template $tpl ($pages_needed page(s))... this may take 1-2 min.")"
   local result
-  result=$(OWNFONTS_OUTPUT_DIR="$out" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
+  result=$(OWNFONTS_LANG=$(msg es en) OWNFONTS_OUTPUT_DIR="$out" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
   if [[ -z $result || $result == ERROR:* ]]; then
-    echo "$(msg "No se pudo generar la fuente: ${result#ERROR:}" "Could not generate font: ${result#ERROR:}")" >&2
+    local reason=${result#ERROR:}
+    (( ES )) || reason=$(engine_error_en "$reason")
+    echo "$(msg "No se pudo generar la fuente: $reason" "Could not generate font: $reason")" >&2
     local log
     log=$(ls -t /tmp/ownfonts_*.log 2>/dev/null | head -1 || true)
     [[ -n $log ]] && echo "$(msg "Registro completo: $log" "Full log: $log")" >&2

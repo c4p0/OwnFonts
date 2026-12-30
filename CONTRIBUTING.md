@@ -13,6 +13,13 @@ Open an [issue](https://github.com/c4p0/OwnFonts/issues) and include:
 Issues are public: only attach pages with your handwriting if you are happy for
 anyone to see them.
 
+## Where to start
+
+Issues labelled [good first issue](https://github.com/c4p0/OwnFonts/labels/good%20first%20issue)
+are small and say when they are done; many don't need FontForge. Comment on one
+before you start, so that two people don't do the same work. Questions are
+welcome there too.
+
 ## Send a change
 
 1. Fork the repository and follow [Self-hosting](README.md#self-hosting) to run
@@ -23,6 +30,9 @@ anyone to see them.
    the website.
 4. Interface texts are in `data/ui/`, one file per language. If you can't
    translate a new text, say so in the pull request.
+
+If a pull request needs a small change, I may push it to your branch instead of
+asking you, when you allow edits from maintainers. You keep the authorship.
 
 This repository is published from a private one, so an accepted change may also
 reach `main` as part of a later publication.
@@ -48,6 +58,13 @@ Abre un [issue](https://github.com/c4p0/OwnFonts/issues) e indica:
 Los issues son públicos: adjunta páginas con tu letra solo si no te importa que
 las vea cualquiera.
 
+## Por dónde empezar
+
+Los issues con la etiqueta [good first issue](https://github.com/c4p0/OwnFonts/labels/good%20first%20issue)
+son pequeños e indican cuándo están terminados; muchos no necesitan FontForge.
+Coméntalo en el issue antes de empezar, para que dos personas no hagan lo mismo.
+Allí también puedes preguntar.
+
 ## Enviar un cambio
 
 1. Haz un fork del repositorio y sigue [README.es.md](README.es.md) para ejecutar
@@ -58,6 +75,9 @@ las vea cualquiera.
    hacerlo sin la web.
 4. Los textos de la interfaz están en `data/ui/`, un archivo por idioma. Si no
    puedes traducir un texto nuevo, dilo en el pull request.
+
+Si un pull request necesita un cambio pequeño, puede que lo suba yo a tu rama en
+vez de pedírtelo, si permites que los mantenedores la editen. Conservas la autoría.
 
 Este repositorio se publica desde uno privado, así que un cambio aceptado también
 puede llegar a `main` dentro de una publicación posterior.

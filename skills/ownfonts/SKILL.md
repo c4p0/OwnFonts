@@ -80,9 +80,9 @@ The error line says why; the full log path is printed after it.
 
 | Message | Meaning and what to tell the user |
 |---|---|
-| `PLANTILLA_NO_COINCIDE\|<page>[\|<template name>\|<page>]` | Page `<page>` does not look like that template page. If a template name and page follow, the scan matches that one instead: check the template id (`$OF templates` lists names and ids) and the page order. |
-| `Falló el comando: pbm_align página <n>` | Page `<n>` could not be aligned: the sheet is cropped, blurred, too dark or not fully in the picture. Rescan it whole. |
-| `SIN_DIBUJOS` | Only with the editor templates (`ligaduras`, `variantes`, `cursiva`): nothing drawn was found. Use a black pen with a firm stroke. |
+| `page <n> does not match that page of the template[; it looks like page <m> of <name> (<id>)]` / `PLANTILLA_NO_COINCIDE\|<n>[\|<template name>\|<m>]` | Page `<n>` does not look like that template page. If another template and page follow, the scan matches that one instead: check the template id (`$OF templates` lists names and ids) and the page order. |
+| `Command failed: pbm_align page <n>` / `Falló el comando: pbm_align página <n>` | Page `<n>` could not be aligned: the sheet is cropped, blurred, too dark or not fully in the picture. Rescan it whole. |
+| `no drawings found on the scanned pages` / `SIN_DIBUJOS` | Only with the editor templates (`ligaduras`, `variantes`, `cursiva`): nothing drawn was found. Use a black pen with a firm stroke. |
 | `template <id> has N page(s) and you gave M` / `la plantilla <id> tiene N página(s) y diste M` | Wrong number of pages for that template. |
 | `invalid name` / `nombre no válido` | Fix the `-n` name. |
 

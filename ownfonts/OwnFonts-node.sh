@@ -23,10 +23,15 @@ output_result() {
   echo "$1" >&3
 }
 
-# Manejo de errores
+# Manejo de errores: error_exit <mensaje> [mensaje en inglés]
+# En español salvo con OWNFONTS_LANG=en, que solo pone ownfonts-cli: server.js
+# reconoce algunos de estos textos en español. Los códigos que también leen
+# server.js y editor.js (PLANTILLA_NO_COINCIDE, SIN_DIBUJOS) no se traducen
 error_exit() {
-  log "❌ ERROR: $1"
-  output_result "ERROR:$1"  # Formato especial para Node.js
+  local text=$1
+  [[ ${OWNFONTS_LANG:-es} == en ]] && text=${2:-$1}
+  log "❌ ERROR: $text"
+  output_result "ERROR:$text"  # Formato especial para Node.js
   exit 1
 }
 
@@ -40,7 +45,7 @@ FONT_NAME="${2:-}"
 shift 2 || true
 PAGES=()
 for f in "$@"; do
-  page=$(realpath -e "$f") || error_exit "Archivo no encontrado: $f"
+  page=$(realpath -e "$f") || error_exit "Archivo no encontrado: $f" "File not found: $f"
   PAGES+=("$page")
 done
 FONT_FILE="${FONT_NAME}.ttf"
@@ -51,28 +56,30 @@ BASE_DIR=$(cd "$(dirname "$0")" && pwd)
 # Destino: public/fonts, o el que indique OWNFONTS_OUTPUT_DIR (ligaduras del editor)
 OUTPUT_DIR="${OWNFONTS_OUTPUT_DIR:-$BASE_DIR/../public/fonts}"
 
-[[ $TEMPLATE_ID =~ ^[a-z0-9-]+$ ]] || error_exit "Plantilla inválida: $TEMPLATE_ID"
+[[ $TEMPLATE_ID =~ ^[a-z0-9-]+$ ]] || error_exit "Plantilla inválida: $TEMPLATE_ID" "Invalid template: $TEMPLATE_ID"
 TEMPLATE_DIR="$BASE_DIR/templates/$TEMPLATE_ID"
 MANIFEST="$TEMPLATE_DIR/template.json"
-[[ -f $MANIFEST ]] || error_exit "Plantilla desconocida: $TEMPLATE_ID"
-[[ $FONT_NAME =~ ^[A-Za-z0-9_-]{1,64}$ ]] || error_exit "Nombre de fuente inválido"
+[[ -f $MANIFEST ]] || error_exit "Plantilla desconocida: $TEMPLATE_ID" "Unknown template: $TEMPLATE_ID"
+[[ $FONT_NAME =~ ^[A-Za-z0-9_-]{1,64}$ ]] || error_exit "Nombre de fuente inválido" "Invalid font name"
 mapfile -t REFS < <(python3 -c 'import json,sys; [print(p["reference"]) for p in json.load(open(sys.argv[1]))["pages"]]' "$MANIFEST")
 mapfile -t SPANS < <(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); [print(m.get("span", 1)) for p in m["pages"]]' "$MANIFEST")
 KIND=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("kind", "font"))' "$MANIFEST")
 if [[ -n ${OWNFONTS_PAGES:-} ]]; then
-  [[ $OWNFONTS_PAGES =~ ^[0-9]+(,[0-9]+)*$ ]] || error_exit "OWNFONTS_PAGES inválido"
+  [[ $OWNFONTS_PAGES =~ ^[0-9]+(,[0-9]+)*$ ]] || error_exit "OWNFONTS_PAGES inválido" "Invalid OWNFONTS_PAGES"
   IFS=, read -ra PAGE_NUMS <<< "$OWNFONTS_PAGES"
   for p in "${PAGE_NUMS[@]}"; do
-    (( p >= 1 && p <= ${#REFS[@]} )) || error_exit "La plantilla $TEMPLATE_ID no tiene página $p"
+    (( p >= 1 && p <= ${#REFS[@]} )) || error_exit "La plantilla $TEMPLATE_ID no tiene página $p" \
+      "Template $TEMPLATE_ID has no page $p"
   done
 else
   PAGE_NUMS=($(seq 1 ${#REFS[@]}))
 fi
 EXPECTED_CELLS=$(python3 -c 'import json,sys; pg=json.load(open(sys.argv[1]))["pages"]; print(sum(c is not None for n in sys.argv[2].split(",") for c in pg[int(n)-1]["cells"]))' "$MANIFEST" "$(IFS=,; echo "${PAGE_NUMS[*]}")")
-[[ ${#PAGES[@]} -eq ${#PAGE_NUMS[@]} ]] || error_exit "La plantilla $TEMPLATE_ID tiene ${#PAGE_NUMS[@]} página(s) y se recibieron ${#PAGES[@]}"
+[[ ${#PAGES[@]} -eq ${#PAGE_NUMS[@]} ]] || error_exit "La plantilla $TEMPLATE_ID tiene ${#PAGE_NUMS[@]} página(s) y se recibieron ${#PAGES[@]}" \
+    "Template $TEMPLATE_ID has ${#PAGE_NUMS[@]} page(s) and ${#PAGES[@]} were given"
 
 # Verificar directorio de salida
-mkdir -p "$OUTPUT_DIR" || error_exit "No se pudo crear directorio de salida"
+mkdir -p "$OUTPUT_DIR" || error_exit "No se pudo crear directorio de salida" "Could not create the output folder"
 
 # Directorio temporal
 UNIQUE_ID=$(uuidgen)
@@ -81,12 +88,13 @@ TMP_DIR="/dev/shm/ownFont_temp/$UNIQUE_ID"
 SVG_SUBDIR="$TMP_DIR/svg"
 
 log "Creando directorios temporales..."
-mkdir -p "$TMP_DIR" "$SVG_SUBDIR" || error_exit "Error creando directorios temporales"
+mkdir -p "$TMP_DIR" "$SVG_SUBDIR" || error_exit "Error creando directorios temporales" \
+    "Could not create the temporary folders"
 trap 'rm -rf "$TMP_DIR" "$SVG_SUBDIR"' EXIT
 
 # Procesamiento principal
 try() {
-  "$@" || error_exit "Falló el comando: $*"
+  "$@" || error_exit "Falló el comando: $*" "Command failed: $*"
 }
 
 cd "$TMP_DIR"
@@ -111,7 +119,7 @@ for i in "${!PAGES[@]}"; do
   ref_file="$TEMPLATE_DIR/${REFS[$((n - 1))]}"
 
   span=${SPANS[$((n - 1))]}
-  [[ $span =~ ^[1248]$ ]] || error_exit "span inválido en la plantilla"
+  [[ $span =~ ^[1248]$ ]] || error_exit "span inválido en la plantilla" "Invalid span in the template"
 
   log "Alineando página $n con $(basename "$ref_file")"
   # pbm_align.py también recorta la rejilla en celdas (tile_<n>_<i>.pbm): con
@@ -129,10 +137,10 @@ for i in "${!PAGES[@]}"; do
     hint=$(sed -n 's/^PLANTILLA_NO_COINCIDE|//p' "$TMP_DIR/align.log" | head -1)
     error_exit "PLANTILLA_NO_COINCIDE|$n${hint:+|$hint}"
   fi
-  [[ $rc -eq 0 ]] || error_exit "Falló el comando: pbm_align página $n"
+  [[ $rc -eq 0 ]] || error_exit "Falló el comando: pbm_align página $n" "Command failed: pbm_align page $n"
 
   result="resultado_pagina${n}.pbm"
-  [[ -f $result ]] || error_exit "No se generaron archivos PBM"
+  [[ -f $result ]] || error_exit "No se generaron archivos PBM" "No PBM files were generated"
 
   log "Vectorizando página $n..."
   # potrace en paralelo, una celda por proceso
@@ -140,12 +148,12 @@ for i in "${!PAGES[@]}"; do
   export PAGE_N
   printf '%s\0' "$TMP_DIR"/tile_${n}_*.pbm \
     | xargs -0 -n 1 -P "$JOBS" bash -c 'vectorize_tile "$1"' _ \
-    || error_exit "Falló el comando: potrace página $n"
+    || error_exit "Falló el comando: potrace página $n" "Command failed: potrace page $n"
 done
 
 # Verificar SVGs generados
 if [[ $(find "$SVG_SUBDIR" -name '*.svg' | wc -l) -lt $EXPECTED_CELLS ]]; then
-  error_exit "Insuficientes archivos SVG generados"
+  error_exit "Insuficientes archivos SVG generados" "Not enough SVG files were generated"
 fi
 
 # Generar fuente
@@ -156,7 +164,7 @@ python3 "$BASE_DIR/svg_to_fongorge.py" "$FONT_NAME" "$SVG_SUBDIR" "$MANIFEST"
 rc=$?
 set -e
 [[ $rc -eq 4 ]] && error_exit "SIN_DIBUJOS"
-[[ $rc -eq 0 ]] || error_exit "Falló el comando: svg_to_fongorge.py"
+[[ $rc -eq 0 ]] || error_exit "Falló el comando: svg_to_fongorge.py" "Command failed: svg_to_fongorge.py"
 
 # Mover archivos finales (ligaduras y cursiva son solo un .sfd con sus glifos)
 if [[ $KIND != font && -f "$FONT_SFD" ]]; then
@@ -167,7 +175,7 @@ elif [[ -f "$FONT_FILE" && -f "$FONT_SFD" && -f "${FONT_NAME}.otf" && -f "${FONT
   # Informe de caracteres sin dibujar (archivo oculto: no lo sirve express.static)
   [[ -f "${FONT_NAME}.report.json" ]] && mv "${FONT_NAME}.report.json" "$OUTPUT_DIR/.${FONT_NAME}.report.json"
 else
-  error_exit "Archivos de fuente no generados"
+  error_exit "Archivos de fuente no generados" "The font files were not generated"
 fi
 
 # Limpieza
