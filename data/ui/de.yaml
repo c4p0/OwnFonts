@@ -168,6 +168,7 @@ processing_sr: "Wird verarbeitet …"
 processing: "Deine Dateien werden verarbeitet, das kann 1–2 Minuten dauern. Schließe dieses Fenster nicht …"
 dl_title: "Lade deine Schrift herunter:"
 dl_formats_help: "TTF oder OTF zum Installieren auf deinem Computer; WOFF2 für Websites."
+dl_star: 'War es nützlich? <a href="{url}" target="_blank" rel="noopener">Gib OwnFonts einen Stern auf GitHub</a> und hilf anderen, es zu finden.'
 dl_edit: "Abstände und Kerning anpassen (experimentell)"
 dl_format: "{format} herunterladen"
 err_types: "Nur PNG-, JPEG- oder PDF-Dateien sind erlaubt."

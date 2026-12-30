@@ -168,6 +168,7 @@ processing_sr: "Przetwarzanie…"
 processing: "Przetwarzamy twoje pliki, to może potrwać 1–2 minuty. Nie zamykaj tego okna…"
 dl_title: "Pobierz swój krój:"
 dl_formats_help: "TTF lub OTF do instalacji na komputerze; WOFF2 do użycia na stronie internetowej."
+dl_star: 'Przydało się? <a href="{url}" target="_blank" rel="noopener">Daj gwiazdkę na GitHubie</a> i pomóż innym znaleźć OwnFonts.'
 dl_edit: "Dostosuj odstępy i kerning (eksperymentalne)"
 dl_format: "Pobierz {format}"
 err_types: "Akceptowane są tylko pliki PNG, JPEG lub PDF."

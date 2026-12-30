@@ -168,6 +168,7 @@ processing_sr: "Processing…"
 processing: "Processing your files, this may take 1–2 minutes. Don't close this window…"
 dl_title: "Download your font:"
 dl_formats_help: "TTF or OTF to install it on your computer; WOFF2 to use it on a website."
+dl_star: 'Was it useful? <a href="{url}" target="_blank" rel="noopener">Star OwnFonts on GitHub</a> to help other people find it.'
 dl_edit: "Adjust spacing and kerning (experimental)"
 dl_format: "Download {format}"
 err_types: "Only PNG, JPEG or PDF files are accepted."

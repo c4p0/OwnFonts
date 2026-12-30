@@ -176,6 +176,7 @@ processing_sr: "Prozesatzen…"
 processing: "Zure fitxategiak prozesatzen; 1-2 minutu iraun dezake. Ez itxi leiho hau…"
 dl_title: "Deskargatu zure letra-tipoa:"
 dl_formats_help: "TTF edo OTF zure ordenagailuan instalatzeko; WOFF2 webgune batean erabiltzeko."
+dl_star: 'Erabilgarria izan zaizu? <a href="{url}" target="_blank" rel="noopener">Eman izar bat GitHub-en</a> eta lagundu besteei OwnFonts aurkitzen.'
 dl_edit: "Doitu tartea eta kerninga (esperimentala)"
 dl_format: "Deskargatu {format}"
 err_types: "PNG, JPEG edo PDF fitxategiak bakarrik onartzen dira."

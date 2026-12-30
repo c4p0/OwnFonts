@@ -168,6 +168,7 @@ processing_sr: "S’està processant…"
 processing: "S’estan processant els teus fitxers, pot trigar 1-2 minuts. No tanquis aquesta finestra…"
 dl_title: "Baixa la teva font:"
 dl_formats_help: "TTF o OTF per instal·lar-la a l’ordinador; WOFF2 per fer-la servir en un web."
+dl_star: 'T''ha estat útil? <a href="{url}" target="_blank" rel="noopener">Posa-li una estrella a GitHub</a> i ajuda altres persones a trobar OwnFonts.'
 dl_edit: "Ajusta l’espaiat i el kerning (experimental)"
 dl_format: "Baixa {format}"
 err_types: "Només s’accepten fitxers PNG, JPEG o PDF."

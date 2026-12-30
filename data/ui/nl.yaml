@@ -168,6 +168,7 @@ processing_sr: "Bezig met verwerken…"
 processing: "Je bestanden worden verwerkt, dit kan 1–2 minuten duren. Sluit dit venster niet…"
 dl_title: "Download je lettertype:"
 dl_formats_help: "TTF of OTF om het op je computer te installeren; WOFF2 om het op een website te gebruiken."
+dl_star: 'Was het nuttig? <a href="{url}" target="_blank" rel="noopener">Geef OwnFonts een ster op GitHub</a> en help anderen het te vinden.'
 dl_edit: "Spatiëring en kerning aanpassen (experimenteel)"
 dl_format: "{format} downloaden"
 err_types: "Alleen PNG-, JPEG- of PDF-bestanden worden geaccepteerd."

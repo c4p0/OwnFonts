@@ -168,6 +168,7 @@ processing_sr: "Elaborazione…"
 processing: "Stiamo elaborando i tuoi file, può richiedere 1-2 minuti. Non chiudere questa finestra…"
 dl_title: "Scarica il tuo font:"
 dl_formats_help: "TTF o OTF per installarlo sul computer; WOFF2 per usarlo in un sito web."
+dl_star: 'Ti è stato utile? <a href="{url}" target="_blank" rel="noopener">Metti una stella su GitHub</a> e aiuta altre persone a trovare OwnFonts.'
 dl_edit: "Regola spaziatura e crenatura (sperimentale)"
 dl_format: "Scarica {format}"
 err_types: "Sono accettati solo file PNG, JPEG o PDF."

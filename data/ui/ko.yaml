@@ -176,6 +176,7 @@ processing_sr: "처리 중…"
 processing: "파일을 처리하고 있습니다. 1~2분 걸릴 수 있습니다. 이 창을 닫지 마세요…"
 dl_title: "글꼴 내려받기:"
 dl_formats_help: "TTF나 OTF는 컴퓨터에 설치용, WOFF2는 웹사이트용입니다."
+dl_star: '도움이 되셨나요? <a href="{url}" target="_blank" rel="noopener">GitHub에서 스타를 눌러</a> 다른 사람들도 OwnFonts를 찾을 수 있게 도와주세요.'
 dl_edit: "자간과 커닝 조정(실험 기능)"
 dl_format: "{format} 내려받기"
 err_types: "PNG, JPEG, PDF 파일만 올릴 수 있습니다."

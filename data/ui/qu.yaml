@@ -168,6 +168,7 @@ processing_sr: "Ruwakuchkan…"
 processing: "Archivoykikuna ruwakuchkan, 1–2 minutokunata unayanman. Ama kay ventanata wichqaychu…"
 dl_title: "Qillqa layaykita uraykachiy:"
 dl_formats_help: "TTF utaq OTF computadoraykipi churanaykipaq; WOFF2 web raphipi llamk'achinaykipaq."
+dl_star: 'Yanapasurqankichu? <a href="{url}" target="_blank" rel="noopener">GitHubpi huk quyllurta quy</a>, huk runakunapas OwnFontsta tarinankupaq.'
 dl_edit: "Ch'usaqkunata kerningtapas allichay (mallinapaq)"
 dl_format: "{format} uraykachiy"
 err_types: "PNG, JPEG utaq PDF archivokunallam chaskikun."

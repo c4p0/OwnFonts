@@ -176,6 +176,7 @@ processing_sr: "Traitement…"
 processing: "Traitement de vos fichiers, cela peut prendre 1 à 2 minutes. Ne fermez pas cette fenêtre…"
 dl_title: "Téléchargez votre police :"
 dl_formats_help: "TTF ou OTF pour l’installer sur votre ordinateur ; WOFF2 pour l’utiliser sur un site web."
+dl_star: 'Cela vous a été utile ? <a href="{url}" target="_blank" rel="noopener">Mettez une étoile sur GitHub</a> pour aider d’autres personnes à découvrir OwnFonts.'
 dl_edit: "Ajuster l’espacement et le crénage (expérimental)"
 dl_format: "Télécharger {format}"
 err_types: "Seuls les fichiers PNG, JPEG ou PDF sont acceptés."

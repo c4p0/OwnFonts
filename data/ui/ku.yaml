@@ -168,6 +168,7 @@ processing_sr: "Tê xebitandin…"
 processing: "Pelên te têne xebitandin, dibe ku 1–2 deqîqe bikişîne. Vê pencereyê negire…"
 dl_title: "Fonta xwe daxe:"
 dl_formats_help: "TTF an OTF ji bo sazkirina li ser komputera xwe; WOFF2 ji bo bikaranîna li ser malperekê."
+dl_star: 'Bi kêrî te hat? <a href="{url}" target="_blank" rel="noopener">Li GitHubê stêrkekê bide</a> û alîkariya kesên din bike ku OwnFonts bibînin.'
 dl_edit: "Valahî û kerning eyar bike (ceribandinî)"
 dl_format: "{format} daxe"
 err_types: "Tenê pelên PNG, JPEG an PDF têne qebûlkirin."

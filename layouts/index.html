@@ -844,6 +844,7 @@
             <button type="button" class="btn btn-outline-success" id="keepGenerated" style="display:none">{{ $t.dl_keep }}</button>
             <button type="button" class="btn btn-outline-primary" id="editGenerated" style="display:none">{{ $t.dl_edit }}</button>
           </div>
+          <p class="form-text mt-3 mb-0"><i class="bi bi-star" aria-hidden="true"></i> {{ replace $t.dl_star "{url}" site.Params.ownfonts_source | safeHTML }}</p>
         </div>
       </div>
     </div>

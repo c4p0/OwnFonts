@@ -168,6 +168,7 @@ processing_sr: "A processar…"
 processing: "A processar os seus ficheiros, pode demorar 1-2 minutos. Não feche esta janela…"
 dl_title: "Descarregue a sua fonte:"
 dl_formats_help: "TTF ou OTF para a instalar no computador; WOFF2 para a usar num site."
+dl_star: 'Foi útil? <a href="{url}" target="_blank" rel="noopener">Dê uma estrela no GitHub</a> e ajude outras pessoas a encontrar o OwnFonts.'
 dl_edit: "Ajustar espaçamento e kerning (experimental)"
 dl_format: "Descarregar {format}"
 err_types: "Só são aceites ficheiros PNG, JPEG ou PDF."

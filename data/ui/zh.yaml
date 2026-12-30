@@ -176,6 +176,7 @@ processing_sr: "处理中…"
 processing: "正在处理你的文件，可能需要 1-2 分钟。请不要关闭此窗口…"
 dl_title: "下载你的字体："
 dl_formats_help: "TTF 或 OTF 用于安装到电脑；WOFF2 用于网页。"
+dl_star: '觉得有用吗？<a href="{url}" target="_blank" rel="noopener">在 GitHub 上点个星标</a>，让更多人发现 OwnFonts。'
 dl_edit: "调整间距和字距（实验功能）"
 dl_format: "下载 {format}"
 err_types: "只接受 PNG、JPEG 或 PDF 文件。"

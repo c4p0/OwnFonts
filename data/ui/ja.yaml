@@ -168,6 +168,7 @@ processing_sr: "処理中…"
 processing: "ファイルを処理しています。1〜2 分かかることがあります。このウィンドウは閉じないでください…"
 dl_title: "フォントをダウンロード："
 dl_formats_help: "パソコンにインストールするなら TTF か OTF、ウェブサイトで使うなら WOFF2。"
+dl_star: 'お役に立ちましたか？<a href="{url}" target="_blank" rel="noopener">GitHub でスターを付ける</a>と、ほかの人が OwnFonts を見つけやすくなります。'
 dl_edit: "字間とカーニングを調整（試験運用）"
 dl_format: "{format} をダウンロード"
 err_types: "PNG・JPEG・PDF ファイルのみ使用できます。"
