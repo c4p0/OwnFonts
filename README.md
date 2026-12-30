@@ -28,7 +28,7 @@ handwriting stays yours.
   ligatures, joined script and letter variants that alternate as you type.
 - **Interface in 18 languages.**
 - **Command-line version** (beta, Linux): the same engine without a server or
-  browser, see [ownfonts/README-CLI.md](ownfonts/README-CLI.md) (in Spanish).
+  browser, see [ownfonts/README-CLI.md](ownfonts/README-CLI.md).
 
 ## Screenshots
 

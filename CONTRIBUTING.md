@@ -71,7 +71,7 @@ Allí también puedes preguntar.
    OwnFonts en tu ordenador.
 2. Haz un solo cambio por pull request y explica qué corrige y cómo lo probaste.
 3. Si cambias la generación de fuentes (`ownfonts/`), crea una fuente y revisa el
-   resultado. [ownfonts/README-CLI.md](ownfonts/README-CLI.md) explica cómo
+   resultado. [ownfonts/README-CLI.es.md](ownfonts/README-CLI.es.md) explica cómo
    hacerlo sin la web.
 4. Los textos de la interfaz están en `data/ui/`, un archivo por idioma. Si no
    puedes traducir un texto nuevo, dilo en el pull request.

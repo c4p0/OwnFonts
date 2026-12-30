@@ -11,7 +11,7 @@
 # Licencia: AGPL-3.0-or-later (ver LICENSING.md). https://github.com/c4p0/OwnFonts
 set -euo pipefail
 
-VERSION="1.0.0-beta.1"
+VERSION="1.0.0-beta.2"
 SELF=$(readlink -f "$0" 2>/dev/null || python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$0")
 BASE_DIR=$(cd "$(dirname "$SELF")" && pwd)
 TEMPLATES="$BASE_DIR/templates"

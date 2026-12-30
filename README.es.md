@@ -86,7 +86,7 @@ Variables de entorno principales (ver el comienzo de `server.js` y `auth.js`):
 ## Versión para terminal
 
 `ownfonts/ownfonts-cli` genera fuentes sin servidor ni navegador con el mismo
-motor (ver [ownfonts/README-CLI.md](ownfonts/README-CLI.md)). Las versiones
+motor (ver [ownfonts/README-CLI.es.md](ownfonts/README-CLI.es.md)). Las versiones
 empaquetadas (beta) están en las *releases* del repositorio, generadas con
 `scripts/make-release.sh`.
 

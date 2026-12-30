@@ -28,9 +28,11 @@ echo "==> Terminal ($SHA)"
 CLI="ownfonts-cli-$VERSION"
 mkdir -p "$WORK/$CLI/static"
 rsync -a --exclude 'OwnFonts.sh' --exclude 'OwnFonts-original_OK.sh' --exclude 'public' \
-  --exclude '__pycache__' --exclude 'README-CLI.md' "$WORK/src/ownfonts/" "$WORK/$CLI/ownfonts/"
+  --exclude '__pycache__' --exclude 'README-CLI*.md' "$WORK/src/ownfonts/" "$WORK/$CLI/ownfonts/"
 cp -r "$WORK/src/static/plantillas" "$WORK/$CLI/static/"
-cp "$WORK/src/ownfonts/README-CLI.md" "$WORK/$CLI/README.md"
+# Los dos se enlazan entre sí con su nombre en el paquete
+sed 's/README-CLI/README/g' "$WORK/src/ownfonts/README-CLI.md" > "$WORK/$CLI/README.md"
+sed 's/README-CLI/README/g' "$WORK/src/ownfonts/README-CLI.es.md" > "$WORK/$CLI/README.es.md"
 cp "$WORK/src/LICENSE" "$WORK/src/LICENSING.md" "$WORK/$CLI/"
 ln -s ownfonts/ownfonts-cli "$WORK/$CLI/ownfonts-cli"
 tar -C "$WORK" -czf "$DIST/$CLI.tar.gz" "$CLI"
