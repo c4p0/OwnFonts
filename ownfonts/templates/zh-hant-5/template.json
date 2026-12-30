@@ -1,6 +1,7 @@
 {
  "id": "zh-hant-5",
  "name": "Tradicional · amplio",
+ "name_en": "Traditional · large",
  "pdf": "Plantilla-zh-hant-5.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

@@ -1,6 +1,7 @@
 {
  "id": "ruso",
  "name": "Ruso",
+ "name_en": "Russian",
  "pdf": "Plantilla-ruso.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

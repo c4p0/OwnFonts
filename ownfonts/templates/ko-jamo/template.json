@@ -1,6 +1,7 @@
 {
  "id": "ko-jamo",
  "name": "Jamo",
+ "name_en": "Jamo",
  "pdf": "Plantilla-ko-jamo.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

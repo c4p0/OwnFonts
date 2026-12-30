@@ -1,6 +1,7 @@
 {
  "id": "basica-simbolos",
  "name": "Básica + símbolos",
+ "name_en": "Basic + symbols",
  "pdf": "Plantilla-basica-simbolos.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

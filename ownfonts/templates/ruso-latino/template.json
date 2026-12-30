@@ -1,6 +1,7 @@
 {
  "id": "ruso-latino",
  "name": "Ruso + latino",
+ "name_en": "Russian + Latin",
  "pdf": "Plantilla-ruso-latino.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

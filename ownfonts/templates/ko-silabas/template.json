@@ -1,6 +1,7 @@
 {
  "id": "ko-silabas",
  "name": "Jamo + 240 sílabas",
+ "name_en": "Jamo + 240 syllables",
  "pdf": "Plantilla-ko-silabas.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

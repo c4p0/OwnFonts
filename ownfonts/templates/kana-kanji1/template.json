@@ -1,6 +1,7 @@
 {
  "id": "kana-kanji1",
  "name": "Kana + kanji 1",
+ "name_en": "Kana + kanji 1",
  "pdf": "Plantilla-kana-kanji1.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

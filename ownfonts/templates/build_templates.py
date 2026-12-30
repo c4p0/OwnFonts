@@ -14,6 +14,7 @@ Uso (en un equipo con Pillow e ImageMagick):  python3 ownfonts/templates/build_t
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -378,7 +379,40 @@ def draw_page(base_page, cells, footer, span=1, kind='font', face=0):
     return add_site_url(img)
 
 
+def _english_template_names():
+    """Lee los nombres en inglés de las plantillas desde data/ui/en.yaml."""
+    en_yaml = os.path.join(REPO, 'data', 'ui', 'en.yaml')
+    names = {}
+    in_tpl = False
+    cur_id = None
+    with open(en_yaml, encoding='utf-8') as f:
+        for raw in f:
+            line = raw.rstrip('\r\n')
+            m_top = re.match(r'^(lig_title|cur_title|var_title):\s*"([^"]+)"', line)
+            if m_top:
+                key_map = {'lig_title': 'ligaduras', 'cur_title': 'cursiva', 'var_title': 'variantes'}
+                names[key_map[m_top.group(1)]] = m_top.group(2)
+            if line == 'tpl:':
+                in_tpl = True
+                cur_id = None
+                continue
+            if in_tpl:
+                if line and not line.startswith(' ') and not line.startswith('#'):
+                    in_tpl = False
+                    cur_id = None
+                    continue
+                m_id = re.match(r'^  ([A-Za-z0-9_-]+):\s*$', line)
+                if m_id:
+                    cur_id = m_id.group(1)
+                    continue
+                m_name = re.match(r'^    name:\s*"([^"]+)"', line)
+                if m_name and cur_id:
+                    names[cur_id] = m_name.group(1)
+    return names
+
+
 def build():
+    en_names = _english_template_names()
     data = []
     for t in TEMPLATES:
         tdir = os.path.join(HERE, t['id'])
@@ -424,6 +458,7 @@ def build():
         manifest = {
             'id': t['id'],
             'name': t['name'],
+            'name_en': en_names[t['id']],
             'pdf': pdf,
             'lowercase_from_uppercase': t.get('lowercase_from_uppercase', False),
             'kind': t.get('kind', 'font'),

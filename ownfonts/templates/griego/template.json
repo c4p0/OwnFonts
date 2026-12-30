@@ -1,6 +1,7 @@
 {
  "id": "griego",
  "name": "Griego",
+ "name_en": "Greek",
  "pdf": "Plantilla-griego.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

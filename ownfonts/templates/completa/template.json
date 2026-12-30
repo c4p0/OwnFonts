@@ -1,6 +1,7 @@
 {
  "id": "completa",
  "name": "Completa",
+ "name_en": "Complete",
  "pdf": "Plantilla.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

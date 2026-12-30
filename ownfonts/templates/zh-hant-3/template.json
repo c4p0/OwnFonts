@@ -1,6 +1,7 @@
 {
  "id": "zh-hant-3",
  "name": "Tradicional · medio",
+ "name_en": "Traditional · medium",
  "pdf": "Plantilla-zh-hant-3.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

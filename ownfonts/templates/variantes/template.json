@@ -1,6 +1,7 @@
 {
  "id": "variantes",
  "name": "Variantes",
+ "name_en": "Letter variants",
  "pdf": "Plantilla-variantes.pdf",
  "lowercase_from_uppercase": false,
  "kind": "variants",
