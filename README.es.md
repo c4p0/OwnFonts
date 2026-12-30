@@ -8,6 +8,20 @@ experimental de espaciado, kerning, ligaduras y cursiva enlazada.
 
 Sitio: https://ownfonts.org · Código: https://github.com/c4p0/OwnFonts
 
+![Una plantilla rellenada a mano y la fuente creada con ella](docs/images/template-to-font.png)
+
+*Letra real, escaneada a 300 ppp y convertida en fuente con OwnFonts.*
+
+## Capturas
+
+Ajusta el espaciado y el kerning de toda la fuente:
+
+![Editor: controles de espaciado junto a la vista previa de la fuente](docs/images/editor-spacing.png)
+
+O corrige una sola letra dibujando sobre ella o moviendo sus nodos:
+
+![Editor: la letra g con sus nodos](docs/images/editor-letters.png)
+
 ## Estructura
 
 - `server.js`, `auth.js`, `editor.js`: servidor (Node.js + Express).

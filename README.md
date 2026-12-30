@@ -11,7 +11,9 @@ handwriting stays yours.
 
 **Try it:** https://ownfonts.org
 
-![OwnFonts home page](docs/images/home.png)
+![A template filled in by hand and the font made from it](docs/images/template-to-font.png)
+
+*Real handwriting, scanned at 300 dpi and turned into a font with OwnFonts.*
 
 ## Features
 
@@ -27,6 +29,16 @@ handwriting stays yours.
 - **Interface in 18 languages.**
 - **Command-line version** (beta, Linux): the same engine without a server or
   browser, see [ownfonts/README-CLI.md](ownfonts/README-CLI.md) (in Spanish).
+
+## Screenshots
+
+Adjust the spacing and kerning of the whole font:
+
+![Editor: spacing controls next to a preview of the font](docs/images/editor-spacing.png)
+
+Or fix a single letter by drawing on it or moving its nodes:
+
+![Editor: the letter g with its nodes](docs/images/editor-letters.png)
 
 ## Use it from Claude Code
 
