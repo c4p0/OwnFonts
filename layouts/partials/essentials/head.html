@@ -26,14 +26,11 @@
 {{ partialCached "favicon" . }}
 
 
-<!-- Google Fonts (familias definidas en hugo.toml: params.variables) -->
-{{ with site.Params.variables }}
-<link rel="stylesheet" href="{{ printf "https://fonts.googleapis.com/css2?family=%s&family=%s&display=swap" .font_secondary .font_primary | safeURL }}">
-{{ end }}
-
-<!-- Bootstrap CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<!-- Fuentes, Bootstrap e iconos: los sirve OwnFonts (static/vendor/), sin CDN. Si cambias
+     las familias de hugo.toml (params.variables), añade sus archivos a webfonts/ -->
+<link rel="stylesheet" href="{{ "vendor/webfonts/webfonts.css" | relURL }}">
+<link rel="stylesheet" href="{{ "vendor/bootstrap/bootstrap-5.3.0.min.css" | relURL }}">
+<link rel="stylesheet" href="{{ "vendor/bootstrap-icons/bootstrap-icons-1.10.5.css" | relURL }}">
 
 
 <!-- manifest -->

@@ -54,6 +54,11 @@ la AGPL-3.0-or-later, igual que el resto del código.
 | Fuentes de ejemplo del probador y títulos del sitio (Caveat Brush): Allura, Architects Daughter, Caveat, Caveat Brush, Dancing Script, Gloria Hallelujah, Gochi Hand, Great Vibes, Handlee, Indie Flower, Kaushan Script, Nothing You Could Do, Pacifico, Parisienne, Patrick Hand, Playball, Playwrite ES, Reenie Beanie, Sacramento, Shadows Into Light, Mynerve, Marck Script, Pangolin, Yomogi, Gaegu, Nanum Pen Script, Long Cang | SIL Open Font License 1.1 | `static/fuentes-libres/OFL-*.txt` |
 | Fuentes de ejemplo del probador: Homemade Apple, Permanent Marker, Satisfy, Schoolbell, Yellowtail | Apache License 2.0 | `static/fuentes-libres/Apache-*.txt` |
 | Widget ALTCHA 3.8.0 (anti-bots del formulario) | MIT | `static/js/vendor/ALTCHA-LICENSE.txt` |
+| Bootstrap 5.3.0 | MIT | `static/vendor/bootstrap/LICENSE.txt` |
+| Bootstrap Icons 1.10.5 | MIT | `static/vendor/bootstrap-icons/LICENSE.txt` |
+| opentype.js 1.3.4 | MIT | `static/vendor/opentype/LICENSE.txt` |
+| Themify Icons 0.1.2 | SIL Open Font License 1.1 (fuente), MIT (código) | `static/vendor/themify/`, `assets/plugins/themify-icons/` |
+| Fuentes de la interfaz: Inter y Bricolage Grotesque | SIL Open Font License 1.1 | `static/vendor/webfonts/OFL-*.txt` |
 | Dependencias de Node.js | Las de cada paquete | `package.json` |
 
 Las fuentes que crean los usuarios no forman parte de este código: son de sus autores
