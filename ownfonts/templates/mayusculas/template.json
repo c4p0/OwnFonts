@@ -1,6 +1,7 @@
 {
  "id": "mayusculas",
  "name": "Mayúsculas",
+ "name_en": "Capitals",
  "pdf": "Plantilla-mayusculas.pdf",
  "lowercase_from_uppercase": true,
  "kind": "font",

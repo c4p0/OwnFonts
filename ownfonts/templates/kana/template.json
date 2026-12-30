@@ -1,6 +1,7 @@
 {
  "id": "kana",
  "name": "Kana",
+ "name_en": "Kana",
  "pdf": "Plantilla-kana.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

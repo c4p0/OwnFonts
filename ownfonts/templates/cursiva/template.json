@@ -1,6 +1,7 @@
 {
  "id": "cursiva",
  "name": "Cursiva",
+ "name_en": "Joined script",
  "pdf": "Plantilla-cursiva.pdf",
  "lowercase_from_uppercase": false,
  "kind": "cursive",

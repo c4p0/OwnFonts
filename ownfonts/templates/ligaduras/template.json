@@ -1,6 +1,7 @@
 {
  "id": "ligaduras",
  "name": "Ligaduras",
+ "name_en": "Ligatures",
  "pdf": "Plantilla-ligaduras.pdf",
  "lowercase_from_uppercase": false,
  "kind": "ligatures",

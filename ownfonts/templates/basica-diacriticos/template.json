@@ -1,6 +1,7 @@
 {
  "id": "basica-diacriticos",
  "name": "Básica + diacríticos",
+ "name_en": "Basic + diacritics",
  "pdf": "Plantilla-basica-diacriticos.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

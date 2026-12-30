@@ -1,6 +1,7 @@
 {
  "id": "griego-latino",
  "name": "Griego + latino",
+ "name_en": "Greek + Latin",
  "pdf": "Plantilla-griego-latino.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

@@ -25,9 +25,10 @@ latest `cli-v*` release; do not do either without asking. Below, `$OF` stands
 for the path you found: paste the real path in every command, since shell
 variables do not persist between tool calls.
 
-Then run `$OF check`. It lists each dependency as `ok` or `FALTA` (missing).
-The CLI needs Linux. If something is missing, show the user the `apt install`
-line that `check` prints and let them run it: it needs `sudo`.
+Then run `$OF check`. It lists each dependency as `ok` or `MISSING` (`FALTA`
+when the system language is Spanish). The CLI needs Linux. If something is
+missing, show the user the `apt install` line that `check` prints and let them
+run it: it needs `sudo`.
 
 ## Decide the flow
 
@@ -82,8 +83,8 @@ The error line says why; the full log path is printed after it.
 | `PLANTILLA_NO_COINCIDE\|<page>[\|<template name>\|<page>]` | Page `<page>` does not look like that template page. If a template name and page follow, the scan matches that one instead: check the template id (`$OF templates` lists names and ids) and the page order. |
 | `Falló el comando: pbm_align página <n>` | Page `<n>` could not be aligned: the sheet is cropped, blurred, too dark or not fully in the picture. Rescan it whole. |
 | `SIN_DIBUJOS` | Only with the editor templates (`ligaduras`, `variantes`, `cursiva`): nothing drawn was found. Use a black pen with a firm stroke. |
-| `la plantilla <id> tiene N página(s) y diste M` | Wrong number of pages for that template. |
-| `nombre no válido` | Fix the `-n` name. |
+| `template <id> has N page(s) and you gave M` / `la plantilla <id> tiene N página(s) y diste M` | Wrong number of pages for that template. |
+| `invalid name` / `nombre no válido` | Fix the `-n` name. |
 
 For anything else, read the log and explain the cause in plain words. Do not
 retry the same command unchanged.

@@ -1,6 +1,7 @@
 {
  "id": "zh-hant-1",
  "name": "Tradicional · básico",
+ "name_en": "Traditional · basic",
  "pdf": "Plantilla-zh-hant-1.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",

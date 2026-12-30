@@ -12,79 +12,142 @@
 set -euo pipefail
 
 VERSION="1.0.0-beta.1"
-BASE_DIR=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+SELF=$(readlink -f "$0" 2>/dev/null || python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$0")
+BASE_DIR=$(cd "$(dirname "$SELF")" && pwd)
 TEMPLATES="$BASE_DIR/templates"
 PRINTABLE="$BASE_DIR/../static/plantillas"
+
+is_spanish() {
+  local loc=${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}
+  if [[ -z $loc || $loc == C || $loc == C.* || $loc == POSIX ]]; then
+    loc=${LANGUAGE:-}
+    loc=${loc%%:*}
+  fi
+  case $loc in
+    [eE][sS]|[eE][sS][_.@-]*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+if is_spanish; then
+  ES=1
+else
+  ES=0
+fi
+
+msg() {
+  if (( ES )); then
+    printf '%s' "$1"
+  else
+    printf '%s' "$2"
+  fi
+}
 
 die() { echo "ownfonts-cli: $*" >&2; exit 1; }
 
 usage() {
-  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
-  echo
-  echo "Versión $VERSION"
+  if (( ES )); then
+    sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+    echo
+    echo "Versión $VERSION"
+  else
+    cat <<EOF
+OwnFonts for the command line: build a font from your handwriting using a
+scanned template, with the same engine as the website (OwnFonts-node.sh).
+
+  ownfonts-cli templates                     list templates
+  ownfonts-cli template <id> [folder]        copy the printable PDF
+  ownfonts-cli generate -t <id> -n <name> [-o folder] <page1> [page2 ...]
+  ownfonts-cli check                         check dependencies
+
+Pages can be PNG, JPEG or PDF; a single PDF may contain all of them.
+License: AGPL-3.0-or-later (see LICENSING.md). https://github.com/c4p0/OwnFonts
+
+Version $VERSION
+EOF
+  fi
 }
 
 manifest() { echo "$TEMPLATES/$1/template.json"; }
 
 list_templates() {
-  printf '%-18s %-7s %s\n' "ID" "PÁGINAS" "NOMBRE"
+  if (( ES )); then
+    printf '%-18s %-7s %s\n' "ID" "PÁGINAS" "NOMBRE"
+  else
+    printf '%-18s %-7s %s\n' "ID" "PAGES" "NAME"
+  fi
   for m in "$TEMPLATES"/*/template.json; do
-    python3 - "$m" <<'PY'
+    python3 - "$m" "$ES" <<'PY'
 import json, sys
-m = json.load(open(sys.argv[1]))
-extra = "  (ligaduras/variantes para el editor)" if m.get("kind", "font") != "font" else ""
-print("%-18s %-7s %s%s" % (m["id"], len(m["pages"]), m["name"], extra))
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+es = sys.argv[2] == "1"
+name = m["name"] if es else m.get("name_en", m["name"])
+if m.get("kind", "font") != "font":
+    extra = "  (ligaduras/variantes para el editor)" if es else "  (ligatures/variants for the editor)"
+else:
+    extra = ""
+print("%-18s %-7s %s%s" % (m["id"], len(m["pages"]), name, extra))
 PY
   done
 }
 
 copy_printable() {
   local id=${1:-} dest=${2:-.}
-  [[ -n $id && -f $(manifest "$id") ]] || die "plantilla desconocida: ${id:-<vacío>} (mira: ownfonts-cli plantillas)"
+  [[ -n $id && -f $(manifest "$id") ]] || die "$(msg \
+    "plantilla desconocida: ${id:-<vacío>} (mira: ownfonts-cli plantillas)" \
+    "unknown template: ${id:-<empty>} (see: ownfonts-cli templates)")"
   local pdf
-  pdf=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("pdf",""))' "$(manifest "$id")")
-  [[ -n $pdf && -f $PRINTABLE/$pdf ]] || die "no encuentro el PDF imprimible de $id ($PRINTABLE/$pdf)"
+  pdf=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("pdf",""))' "$(manifest "$id")")
+  [[ -n $pdf && -f $PRINTABLE/$pdf ]] || die "$(msg \
+    "no encuentro el PDF imprimible de $id ($PRINTABLE/$pdf)" \
+    "printable PDF for $id not found ($PRINTABLE/$pdf)")"
   mkdir -p "$dest"
   cp "$PRINTABLE/$pdf" "$dest/"
   echo "$dest/$pdf"
 }
 
 check_deps() {
-  local missing=0
+  local missing=0 miss_label
+  miss_label=$(msg "FALTA  " "MISSING")
   for c in python3 potrace convert pdftoppm pdfinfo uuidgen; do
-    if command -v "$c" >/dev/null; then echo "ok      $c"; else echo "FALTA   $c"; missing=1; fi
+    if command -v "$c" >/dev/null; then echo "ok      $c"; else echo "$miss_label $c"; missing=1; fi
   done
   for m in cv2 numpy fontforge; do
-    if python3 -c "import $m" 2>/dev/null; then echo "ok      python3: $m"; else echo "FALTA   python3: $m"; missing=1; fi
+    if python3 -c "import $m" 2>/dev/null; then echo "ok      python3: $m"; else echo "$miss_label python3: $m"; missing=1; fi
   done
   if (( missing )); then
     echo
-    echo "En Debian/Ubuntu:"
+    echo "$(msg "En Debian/Ubuntu:" "On Debian/Ubuntu:")"
     echo "  sudo apt install python3 python3-opencv python3-numpy python3-fontforge fontforge potrace imagemagick poppler-utils uuid-runtime"
     return 1
   fi
-  echo "Todo listo."
+  echo "$(msg "Todo listo." "All set.")"
 }
 
 generate() {
   local tpl="" name="" out="$PWD"
+  (( ES )) || OPTERR=0
   while getopts "t:n:o:h" opt; do
     case $opt in
       t) tpl=$OPTARG ;;
       n) name=$OPTARG ;;
       o) out=$OPTARG ;;
       h) usage; exit 0 ;;
-      *) die "opción no válida (mira: ownfonts-cli --help)" ;;
+      *) die "$(msg "opción no válida (mira: ownfonts-cli --help)" "invalid option (see: ownfonts-cli --help)")" ;;
     esac
   done
   shift $((OPTIND - 1))
-  [[ -n $tpl ]] || die "falta la plantilla: -t <id>"
-  [[ -f $(manifest "$tpl") ]] || die "plantilla desconocida: $tpl (mira: ownfonts-cli plantillas)"
-  [[ $name =~ ^[A-Za-z0-9_-]{1,64}$ ]] || die "nombre no válido: usa -n con letras, números, - o _ (máx. 64)"
-  (( $# > 0 )) || die "faltan las páginas escaneadas"
+  [[ -n $tpl ]] || die "$(msg "falta la plantilla: -t <id>" "missing template: -t <id>")"
+  [[ -f $(manifest "$tpl") ]] || die "$(msg \
+    "plantilla desconocida: $tpl (mira: ownfonts-cli plantillas)" \
+    "unknown template: $tpl (see: ownfonts-cli templates)")"
+  [[ $name =~ ^[A-Za-z0-9_-]{1,64}$ ]] || die "$(msg \
+    "nombre no válido: usa -n con letras, números, - o _ (máx. 64)" \
+    "invalid name: use -n with letters, digits, - or _ (max. 64)")"
+  (( $# > 0 )) || die "$(msg "faltan las páginas escaneadas" "missing scanned pages")"
 
   local pages_needed
-  pages_needed=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["pages"]))' "$(manifest "$tpl")")
+  pages_needed=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["pages"]))' "$(manifest "$tpl")")
   WORK=$(mktemp -d)
   trap 'rm -rf "$WORK"' EXIT
   local work=$WORK
@@ -92,53 +155,68 @@ generate() {
   # Un PDF por página o un único PDF con todas: se rasteriza a 2800 px de ancho
   # (el ancho de las plantillas), igual que en la web
   local inputs=() f
-  if (( $# == 1 )) && [[ ${1,,} == *.pdf ]]; then
-    [[ -f $1 ]] || die "no existe: $1"
+  if (( $# == 1 )); then
+    case $1 in *.[pP][dD][fF]) is_single_pdf=1 ;; *) is_single_pdf=0 ;; esac
+  else
+    is_single_pdf=0
+  fi
+  if (( is_single_pdf )); then
+    [[ -f $1 ]] || die "$(msg "no existe: $1" "not found: $1")"
     local n
     n=$(pdfinfo "$1" | awk '/^Pages:/ {print $2}')
-    (( n >= pages_needed )) || die "el PDF tiene $n página(s) y la plantilla $tpl necesita $pages_needed"
+    (( n >= pages_needed )) || die "$(msg \
+      "el PDF tiene $n página(s) y la plantilla $tpl necesita $pages_needed" \
+      "the PDF has $n page(s) and template $tpl needs $pages_needed")"
     for ((p = 1; p <= pages_needed; p++)); do
       pdftoppm -png -f "$p" -l "$p" -singlefile -scale-to-x 2800 -scale-to-y -1 "$1" "$work/p$p"
       inputs+=("$work/p$p.png")
     done
   else
-    (( $# == pages_needed )) || die "la plantilla $tpl tiene $pages_needed página(s) y diste $#"
+    (( $# == pages_needed )) || die "$(msg \
+      "la plantilla $tpl tiene $pages_needed página(s) y diste $#" \
+      "template $tpl has $pages_needed page(s) and you gave $#")"
     local i=0
     for f in "$@"; do
       i=$((i + 1))
-      [[ -f $f ]] || die "no existe: $f"
-      case ${f,,} in
-        *.png|*.jpg|*.jpeg) inputs+=("$f") ;;
-        *.pdf) pdftoppm -png -f 1 -l 1 -singlefile -scale-to-x 2800 -scale-to-y -1 "$f" "$work/p$i"; inputs+=("$work/p$i.png") ;;
-        *) die "solo PNG, JPEG o PDF: $f" ;;
+      [[ -f $f ]] || die "$(msg "no existe: $f" "not found: $f")"
+      case $f in
+        *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]) inputs+=("$f") ;;
+        *.[pP][dD][fF]) pdftoppm -png -f 1 -l 1 -singlefile -scale-to-x 2800 -scale-to-y -1 "$f" "$work/p$i"; inputs+=("$work/p$i.png") ;;
+        *) die "$(msg "solo PNG, JPEG o PDF: $f" "PNG, JPEG or PDF only: $f")" ;;
       esac
     done
   fi
 
   mkdir -p "$out"
   out=$(cd "$out" && pwd)
-  echo "Generando «$name» con la plantilla $tpl ($pages_needed página(s))... puede tardar 1-2 min."
+  echo "$(msg \
+    "Generando «$name» con la plantilla $tpl ($pages_needed página(s))... puede tardar 1-2 min." \
+    "Generating \"$name\" with template $tpl ($pages_needed page(s))... this may take 1-2 min.")"
   local result
   result=$(OWNFONTS_OUTPUT_DIR="$out" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
   if [[ -z $result || $result == ERROR:* ]]; then
-    echo "No se pudo generar la fuente: ${result#ERROR:}" >&2
+    echo "$(msg "No se pudo generar la fuente: ${result#ERROR:}" "Could not generate font: ${result#ERROR:}")" >&2
     local log
     log=$(ls -t /tmp/ownfonts_*.log 2>/dev/null | head -1 || true)
-    [[ -n $log ]] && echo "Registro completo: $log" >&2
+    [[ -n $log ]] && echo "$(msg "Registro completo: $log" "Full log: $log")" >&2
     exit 1
   fi
   # Informe de la web: caracteres de la plantilla que quedaron sin dibujar
   local report="$out/.$name.report.json"
   if [[ -f $report ]]; then
-    python3 - "$report" <<'PY' || true
+    python3 - "$report" "$ES" <<'PY' || true
 import json, sys
-r = json.load(open(sys.argv[1]))
+r = json.load(open(sys.argv[1], encoding="utf-8"))
+es = sys.argv[2] == "1"
 miss = r.get("missing") or []
-print(f"Glifos: {r.get('glyphs', '?')}." + (f" Sin dibujar ({len(miss)}): {' '.join(miss)}" if miss else ""))
+if es:
+    print(f"Glifos: {r.get('glyphs', '?')}." + (f" Sin dibujar ({len(miss)}): {' '.join(miss)}" if miss else ""))
+else:
+    print(f"Glyphs: {r.get('glyphs', '?')}." + (f" Not drawn ({len(miss)}): {' '.join(miss)}" if miss else ""))
 PY
     rm -f "$report"
   fi
-  echo "Listo:"
+  echo "$(msg "Listo:" "Done:")"
   for ext in ttf otf woff2 sfd; do
     [[ -f $out/$name.$ext ]] && echo "  $out/$name.$ext"
   done
@@ -155,5 +233,5 @@ case $cmd in
   comprobar|check) check_deps ;;
   -v|--version|version) echo "ownfonts-cli $VERSION" ;;
   -h|--help|help|ayuda) usage ;;
-  *) die "orden desconocida: $cmd (mira: ownfonts-cli --help)" ;;
+  *) die "$(msg "orden desconocida: $cmd (mira: ownfonts-cli --help)" "unknown command: $cmd (see: ownfonts-cli --help)")" ;;
 esac

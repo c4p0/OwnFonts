@@ -1,6 +1,7 @@
 {
  "id": "basica",
  "name": "Básica",
+ "name_en": "Basic",
  "pdf": "Plantilla-basica.pdf",
  "lowercase_from_uppercase": false,
  "kind": "font",
