@@ -10,6 +10,10 @@ set -euo pipefail
 # trabajos fallidos se guardan 7 días para poder revisarlos
 find /tmp -maxdepth 1 -name 'ownfonts_*.log' -user "$(id -u)" -mtime +7 -delete 2>/dev/null || true
 LOG_FILE=$(umask 077; mktemp /tmp/ownfonts_XXXXXXXX.log)
+# Si quien llama pide la ruta del log (ownfonts-cli), se la dejamos escrita
+if [[ -n ${OWNFONTS_LOG_PATH_FILE:-} ]]; then
+  printf '%s\n' "$LOG_FILE" > "$OWNFONTS_LOG_PATH_FILE"
+fi
 exec 3>&1  # Guardar stdout original
 exec > "$LOG_FILE" 2>&1
 
