@@ -217,11 +217,11 @@ generate() {
   echo "$(msg \
     "Generando «$name» con la plantilla $tpl ($pages_needed página(s))... puede tardar 1-2 min." \
     "Generating \"$name\" with template $tpl ($pages_needed page(s))... this may take 1-2 min.")"
-  
-local result
+  local result
   result=$(OWNFONTS_LANG=$(msg es en) OWNFONTS_OUTPUT_DIR="$out" OWNFONTS_LOG_PATH_FILE="$work/log-path" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
   if [[ -z $result || $result == ERROR:* ]]; then
     local reason=${result#ERROR:}
+    [[ -n $reason ]] || reason=$(msg "el motor se detuvo sin indicar el motivo" "the engine stopped without giving a reason")
     (( ES )) || reason=$(engine_error_en "$reason")
     echo "$(msg "No se pudo generar la fuente: $reason" "Could not generate font: $reason")" >&2
     local log=""
