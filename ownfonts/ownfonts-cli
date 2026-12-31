@@ -217,14 +217,15 @@ generate() {
   echo "$(msg \
     "Generando «$name» con la plantilla $tpl ($pages_needed página(s))... puede tardar 1-2 min." \
     "Generating \"$name\" with template $tpl ($pages_needed page(s))... this may take 1-2 min.")"
-  local result
-  result=$(OWNFONTS_LANG=$(msg es en) OWNFONTS_OUTPUT_DIR="$out" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
+  
+local log_marker="$work/.before-engine" result  # marca: solo un log de esta ejecución puede ser el de este fallo (#9)
+  : > "$log_marker"  ; result=$(OWNFONTS_LANG=$(msg es en) OWNFONTS_OUTPUT_DIR="$out" bash "$BASE_DIR/OwnFonts-node.sh" "$tpl" "$name" "${inputs[@]}") || true
   if [[ -z $result || $result == ERROR:* ]]; then
     local reason=${result#ERROR:}
     (( ES )) || reason=$(engine_error_en "$reason")
     echo "$(msg "No se pudo generar la fuente: $reason" "Could not generate font: $reason")" >&2
-    local log
-    log=$(ls -t /tmp/ownfonts_*.log 2>/dev/null | head -1 || true)
+    local log candidate
+    log=""; for candidate in $(ls -t /tmp/ownfonts_*.log 2>/dev/null); do [[ $candidate -nt $log_marker ]] && { log=$candidate; break; }; done
     [[ -n $log ]] && echo "$(msg "Registro completo: $log" "Full log: $log")" >&2
     exit 1
   fi
